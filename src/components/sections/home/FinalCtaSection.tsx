@@ -1,0 +1,77 @@
+import Link from "next/link";
+import { ArrowUpRight } from "@/components/ui/Icon";
+import { Heading } from "@/components/ui/Heading";
+import { cn } from "@/lib/cn";
+import type { FinalCtaContent } from "@/types/home";
+
+/** Closing call to action: a green card with a centred headline and three audience entry points. */
+export function FinalCtaSection({ content }: { content: FinalCtaContent }) {
+  return (
+    <section aria-labelledby="final-cta-title" className="bg-white pt-10 pb-16">
+      <div className="mx-auto max-w-[1320px] px-6 lg:px-0">
+        <div className="bg-green text-cream relative isolate overflow-hidden rounded-[40px] px-6 py-16 text-center sm:px-14 sm:pt-[122px] sm:pb-[100px]">
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 -z-10 bg-[radial-gradient(40%_55%_at_50%_45%,rgba(237,172,38,.32),transparent_70%)]"
+          />
+          <div
+            aria-hidden="true"
+            className="fx-orb border-yellow/25 absolute top-1/2 left-1/2 -z-10 size-[min(900px,140%)] -translate-x-1/2 -translate-y-1/2 rounded-full border border-dashed"
+          />
+          <span id="final-cta-title" className="sr-only">
+            {content.title}
+          </span>
+          <div className="mx-auto max-w-[900px]">
+            <Heading
+              size="display"
+              lines={[content.title]}
+              accent={false}
+              tone="cream"
+              className="text-cta"
+            />
+          </div>
+          <p className="mx-auto mt-6 mb-0 max-w-[640px] text-[19px] leading-[1.6] text-[#C9D6C3]">
+            {content.text}
+          </p>
+          <ul className="m-0 mx-auto mt-[44px] flex max-w-[1080px] list-none flex-col gap-4 p-0 sm:flex-row sm:justify-center">
+            {content.audiences.map((a, i) => (
+              <li key={a.kicker} className="flex-1">
+                <Link
+                  href={a.href}
+                  className={cn(
+                    "group flex items-center justify-between gap-4 rounded-[18px] px-[22px] py-[18px] text-left transition-[transform,background-color] duration-500 hover:-translate-y-1",
+                    i === 0 ? "bg-yellow text-green" : "text-cream bg-white/12 hover:bg-white/18",
+                  )}
+                >
+                  <span>
+                    <span
+                      className={cn(
+                        "block text-[11px] font-semibold tracking-[0.12em]",
+                        i === 0 && "text-green",
+                        i === 1 && "text-sage",
+                        i === 2 && "text-yellow",
+                      )}
+                    >
+                      {a.kicker}
+                    </span>
+                    <span className="mt-1 block text-[20px] leading-9 font-semibold">
+                      {a.label}
+                    </span>
+                  </span>
+                  <span
+                    className={cn(
+                      "flex size-9 flex-none items-center justify-center rounded-full transition-transform duration-500 group-hover:rotate-45",
+                      i === 2 ? "bg-yellow text-green" : "bg-green text-white",
+                    )}
+                  >
+                    <ArrowUpRight size={15} />
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+  );
+}
