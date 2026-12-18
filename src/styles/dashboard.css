@@ -1580,17 +1580,76 @@
     z-index: 40;
     width: 280px;
     transform: translateX(-102%);
-    transition: transform 0.3s;
+    visibility: hidden;
+    transition:
+      transform 0.42s cubic-bezier(0.22, 0.8, 0.2, 1),
+      visibility 0s linear 0.42s,
+      box-shadow 0.42s;
   }
   .ap-root.nav .ap-side {
     transform: none;
+    visibility: visible;
+    box-shadow: 18px 0 50px -20px rgba(11, 30, 18, 0.45);
+    transition-delay: 0s;
   }
-  .ap-root.nav .ap-scrim {
+  .ap-root .ap-scrim {
     display: block;
     position: fixed;
     inset: 0;
     z-index: 35;
     background: rgba(11, 30, 18, 0.4);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition:
+      opacity 0.35s,
+      visibility 0s linear 0.35s;
+  }
+  .ap-root.nav .ap-scrim {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transition-delay: 0s;
+  }
+  /* menu links glide in one after another when the drawer opens */
+  .ap-root .ap-side .ap-nav a {
+    opacity: 0;
+    transform: translateX(-14px);
+    transition:
+      opacity 0.3s,
+      transform 0.3s;
+  }
+  .ap-root.nav .ap-side .ap-nav a {
+    opacity: 1;
+    transform: none;
+    transition-duration: 0.45s;
+  }
+  .ap-root.nav .ap-side .ap-nav a:nth-child(1) {
+    transition-delay: 0.08s;
+  }
+  .ap-root.nav .ap-side .ap-nav a:nth-child(2) {
+    transition-delay: 0.12s;
+  }
+  .ap-root.nav .ap-side .ap-nav a:nth-child(3) {
+    transition-delay: 0.16s;
+  }
+  .ap-root.nav .ap-side .ap-nav a:nth-child(4) {
+    transition-delay: 0.2s;
+  }
+  .ap-root.nav .ap-side .ap-nav a:nth-child(5) {
+    transition-delay: 0.24s;
+  }
+  .ap-root.nav .ap-side .ap-nav a:nth-child(6) {
+    transition-delay: 0.28s;
+  }
+  .ap-root.nav .ap-side .ap-nav a:nth-child(7) {
+    transition-delay: 0.32s;
+  }
+  .ap-root.nav .ap-side .ap-nav a:nth-child(8) {
+    transition-delay: 0.36s;
+  }
+  .ap-root.nav .ap-side .ap-nav a:nth-child(n + 9) {
+    transition-delay: 0.4s;
   }
   .ap-root .ap-burger {
     display: block;
@@ -2223,4 +2282,13 @@
 .ap-root .wide {
   width: 100%;
   margin-top: 6px;
+}
+
+@media (max-width: 980px) and (prefers-reduced-motion: reduce) {
+  .ap-root .ap-side,
+  .ap-root .ap-scrim,
+  .ap-root .ap-side .ap-nav a {
+    transition-duration: 0.01s !important;
+    transition-delay: 0s !important;
+  }
 }
