@@ -1,6 +1,6 @@
 import { defineConfig, devices } from "@playwright/test";
 
-/** Set PW_CHANNEL=chrome to use an installed Chrome instead of the downloaded Chromium. */
+// Set PW_CHANNEL=chrome to use an installed Chrome instead of the downloaded Chromium
 const channel = process.env.PW_CHANNEL;
 
 export default defineConfig({

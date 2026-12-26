@@ -1,6 +1,0 @@
-import type { ReactNode } from "react";
-import { WorkspaceLayout } from "@/components/dashboard/WorkspaceLayout";
-
-export default function Layout({ children }: { children: ReactNode }) {
-  return <WorkspaceLayout kind="freelancer">{children}</WorkspaceLayout>;
-}
