@@ -129,6 +129,7 @@ export const page: PageContent = {
       cards: [
         {
           title: "Single session",
+          plan: true,
           text: "60-minute consultation.",
           list: ["Pre-session questionnaire", "Written summary", "Action plan"],
           price: {
@@ -144,6 +145,7 @@ export const page: PageContent = {
         },
         {
           title: "Strategy pack",
+          plan: true,
           text: "Three sessions over 6 weeks.",
           list: ["Three consultations", "Personal roadmap", "Email support between sessions"],
           price: {
@@ -161,6 +163,7 @@ export const page: PageContent = {
         },
         {
           title: "Offer support",
+          plan: true,
           text: "When an offer is on the table.",
           list: ["Offer evaluation", "Negotiation script", "Follow-up call"],
           price: {

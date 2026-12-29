@@ -53,16 +53,19 @@ export const page: PageContent = {
         {
           num: "01",
           title: "Great runners-up disappear",
+          tint: true,
           text: "The second-best candidate for last month’s role is lost the moment it’s filled.",
         },
         {
           num: "02",
           title: "Reactive hiring",
+          tint: true,
           text: "You only start searching when someone resigns, which is already too late.",
         },
         {
           num: "03",
           title: "No relationship",
+          tint: true,
           text: "Candidates forget you if they never hear from you between roles.",
         },
       ],
@@ -75,6 +78,7 @@ export const page: PageContent = {
       layout: "bento",
       cards: [
         {
+          photo: "/assets/images/people/p6.jpg",
           title: "Saved candidates",
           text: "Keep strong applicants and sourced profiles in one place.",
           span: 4,

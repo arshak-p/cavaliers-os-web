@@ -67,6 +67,7 @@ export const page: PageContent = {
       cards: [
         {
           title: "Attract Talent",
+          plan: true,
           sub: "Get the right people applying",
           text: "Advertise vacancies, reach relevant professionals and manage applications.",
           action: {
@@ -77,6 +78,7 @@ export const page: PageContent = {
         },
         {
           title: "Find & Hire Talent",
+          plan: true,
           sub: "Build the team you need",
           text: "Find skilled professionals through our talent marketplace or assisted recruitment services.",
           action: {
@@ -87,6 +89,7 @@ export const page: PageContent = {
         },
         {
           title: "Hire Freelancers",
+          plan: true,
           sub: "Get the skills your next project needs",
           text: "Discover freelancers and contractors for flexible, project-based work.",
           action: {
@@ -97,6 +100,7 @@ export const page: PageContent = {
         },
         {
           title: "Employ Internationally",
+          plan: true,
           sub: "Hire beyond borders",
           text: "Access EOR, payroll and employment compliance support in available markets.",
           action: {
@@ -107,6 +111,7 @@ export const page: PageContent = {
         },
         {
           title: "Outsource Work",
+          plan: true,
           sub: "Build a team for ongoing work",
           text: "Add specialists, build managed teams or outsource business operations.",
           action: {
@@ -117,6 +122,7 @@ export const page: PageContent = {
         },
         {
           title: "Manage Your Workforce",
+          plan: true,
           sub: "Your people and operations in one place",
           text: "Manage employee records, payroll, attendance, performance, projects and tasks.",
           action: {
@@ -134,6 +140,7 @@ export const page: PageContent = {
       align: "center",
     },
     {
+      after: [{ label: "Start a Talent Search", href: "/talent-search", variant: "green" }],
       type: "steps",
       tone: "cream",
       steps: [
@@ -175,6 +182,7 @@ export const page: PageContent = {
       cards: [
         {
           title: "Self-Service Hiring",
+          plan: true,
           sub: "Hire independently, with the right tools",
           text: "Post jobs, browse talent, manage applicants and track recruitment progress.",
           action: {
@@ -185,6 +193,7 @@ export const page: PageContent = {
         },
         {
           title: "Talent Search & Recruitment",
+          plan: true,
           sub: "Let us handle the search",
           text: "Get support with candidate sourcing, screening, shortlisting and interviews.",
           action: {
@@ -195,6 +204,7 @@ export const page: PageContent = {
         },
         {
           title: "Talent & Freelancer Marketplace",
+          plan: true,
           sub: "Find professionals for flexible work",
           text: "Browse profiles, review portfolios and discover freelancers or contractors.",
           action: {
@@ -205,6 +215,7 @@ export const page: PageContent = {
         },
         {
           title: "Employer of Record",
+          plan: true,
           sub: "Employ internationally with less complexity",
           text: "Access employment contracts, payroll and compliance support in supported countries.",
           action: {
@@ -215,6 +226,7 @@ export const page: PageContent = {
         },
         {
           title: "Managed Workforce & Outsourcing",
+          plan: true,
           sub: "Hand us a project and we staff it",
           text: "Build dedicated teams or outsource selected business operations.",
           action: {
@@ -240,6 +252,7 @@ export const page: PageContent = {
       cards: [
         {
           title: "AI & Machine Learning",
+          plan: true,
           text: "AI Engineers · ML Engineers · AI Researchers · Generative AI Engineers · Agentic AI Engineers · LLM Engineers",
           action: {
             label: "Hire AI Talent",
@@ -249,6 +262,7 @@ export const page: PageContent = {
         },
         {
           title: "Data & Analytics",
+          plan: true,
           text: "Data Analysts · Data Engineers · Data Scientists · BI Specialists",
           action: {
             label: "Hire Data Talent",
@@ -258,6 +272,7 @@ export const page: PageContent = {
         },
         {
           title: "Software Development",
+          plan: true,
           text: "Frontend · Backend · Full-Stack · Mobile Developers",
           action: {
             label: "Hire Developers",
@@ -267,6 +282,7 @@ export const page: PageContent = {
         },
         {
           title: "Cloud, DevOps & Cybersecurity",
+          plan: true,
           text: "DevOps Engineers · Cloud Engineers · Infrastructure Specialists · Cybersecurity Engineers",
           action: {
             label: "Hire Engineers",
@@ -276,6 +292,7 @@ export const page: PageContent = {
         },
         {
           title: "Product, Design & Business",
+          plan: true,
           text: "Product Managers · UI/UX Designers · Digital Marketers · Sales Professionals · Operations Managers",
           action: {
             label: "Browse Talent",
@@ -296,26 +313,32 @@ export const page: PageContent = {
       cards: [
         {
           title: "Access to Skilled Talent",
+          plan: true,
           text: "Find professionals across AI, data, engineering, design and business functions.",
         },
         {
           title: "Practical Talent Pipeline",
+          plan: true,
           text: "Access eligible professionals from Ayonaire Academy and other talent networks.",
         },
         {
           title: "Skills-Based Screening",
+          plan: true,
           text: "Assess relevant experience, technical skills, portfolios and role suitability.",
         },
         {
           title: "Flexible Hiring Options",
+          plan: true,
           text: "Choose permanent employees, freelancers, contractors or dedicated teams.",
         },
         {
           title: "Global Employment Support",
+          plan: true,
           text: "Explore EOR, international payroll and employment administration in supported markets.",
         },
         {
           title: "Workforce Management",
+          plan: true,
           text: "Manage employees, attendance, performance, projects and daily HR operations.",
           action: {
             label: "Work With Cavaliers OS",
@@ -336,26 +359,32 @@ export const page: PageContent = {
       cards: [
         {
           title: "Employee Management",
+          plan: true,
           text: "Organise employee records, onboarding and documentation.",
         },
         {
           title: "Time, Attendance & Leave",
+          plan: true,
           text: "Track working hours, attendance, leave requests and approvals.",
         },
         {
           title: "Payroll & Benefits",
+          plan: true,
           text: "Manage employee compensation, payroll and applicable benefits.",
         },
         {
           title: "Performance Management",
+          plan: true,
           text: "Set goals, track KPIs and conduct performance reviews.",
         },
         {
           title: "Project & Task Management",
+          plan: true,
           text: "Assign responsibilities, manage deadlines and monitor progress.",
         },
         {
           title: "HR Automation",
+          plan: true,
           text: "Simplify recurring requests, approvals and administrative workflows.",
           action: {
             label: "Explore Workforce Management",

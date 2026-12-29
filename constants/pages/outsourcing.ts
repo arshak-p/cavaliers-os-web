@@ -65,6 +65,7 @@ export const page: PageContent = {
       cards: [
         {
           title: "Staff Augmentation",
+          plan: true,
           sub: "Extra talent for your existing team",
           text: "Add skilled professionals when you need additional capacity or expertise.",
           action: {
@@ -75,6 +76,7 @@ export const page: PageContent = {
         },
         {
           title: "Managed Workforce & Dedicated Teams",
+          plan: true,
           sub: "A managed team, run by us",
           text: "Build dedicated teams with recruitment, onboarding, coordination and performance support.",
           action: {
@@ -85,6 +87,7 @@ export const page: PageContent = {
         },
         {
           title: "Business Process Outsourcing (BPO)",
+          plan: true,
           sub: "Let us handle the day-to-day",
           text: "Outsource customer support, administration, back-office operations and recurring business processes.",
           action: {
@@ -95,6 +98,7 @@ export const page: PageContent = {
         },
         {
           title: "Project-Based Outsourcing",
+          plan: true,
           sub: "A team put together for your project",
           text: "Engage specialists for defined projects, from software development to business automation.",
           action: {
@@ -105,6 +109,7 @@ export const page: PageContent = {
         },
         {
           title: "AI, Data & Technology Outsourcing",
+          plan: true,
           sub: "Technical expertise when you need it",
           text: "Access AI engineers, data specialists, developers and cloud professionals for technical projects.",
           action: {
@@ -115,6 +120,7 @@ export const page: PageContent = {
         },
         {
           title: "Virtual Assistants & Administrative Support",
+          plan: true,
           sub: "Back-office work off your plate",
           text: "Get support with scheduling, research, customer communication and daily administrative tasks.",
           action: {
@@ -194,6 +200,7 @@ export const page: PageContent = {
       title: "Work we can take on",
     },
     {
+      after: [{ label: "Get Started", href: "#apply", variant: "green" }],
       type: "steps",
       tone: "cream",
       steps: [
@@ -235,6 +242,7 @@ export const page: PageContent = {
       cards: [
         {
           title: "Staff Augmentation",
+          plan: true,
           sub: "You manage the work",
           text: "We help you find professionals who work alongside your existing team.",
           action: {
@@ -245,6 +253,7 @@ export const page: PageContent = {
         },
         {
           title: "Managed Teams",
+          plan: true,
           sub: "You set the goals, we run delivery",
           text: "Build an ongoing team with agreed supervision, coordination and reporting.",
           action: {
@@ -255,6 +264,7 @@ export const page: PageContent = {
         },
         {
           title: "Business Process Outsourcing",
+          plan: true,
           sub: "Hand over a business function",
           text: "Outsource recurring operations under an agreed scope and service standards.",
           action: {
@@ -265,6 +275,7 @@ export const page: PageContent = {
         },
         {
           title: "Project Outsourcing",
+          plan: true,
           sub: "Fixed-scope projects, delivered end to end",
           text: "Engage a specialist team with agreed milestones and deliverables.",
           action: {
@@ -415,6 +426,7 @@ export const page: PageContent = {
       cards: [
         {
           title: "Staff Augmentation",
+          plan: true,
           sub: "Role-based engagement",
           text: "Pricing depends on the professional, duration and staffing requirements.",
           action: {
@@ -425,6 +437,7 @@ export const page: PageContent = {
         },
         {
           title: "Managed Workforce",
+          plan: true,
           sub: "Custom team arrangements",
           text: "Pricing reflects team size, management responsibilities and ongoing support.",
           action: {
@@ -435,6 +448,7 @@ export const page: PageContent = {
         },
         {
           title: "Business Process Outsourcing",
+          plan: true,
           sub: "Scope-based pricing",
           text: "Costs depend on the function, workload and agreed service levels.",
           action: {
@@ -445,6 +459,7 @@ export const page: PageContent = {
         },
         {
           title: "Project Outsourcing",
+          plan: true,
           sub: "Project-based quotation",
           text: "Pricing is based on deliverables, complexity and the project timeline.",
           action: {

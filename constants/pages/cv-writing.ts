@@ -136,6 +136,7 @@ export const page: PageContent = {
       cards: [
         {
           title: "Essential",
+          plan: true,
           text: "For early-career professionals.",
           list: ["CV rewrite", "ATS check", "1 revision"],
           price: {
@@ -151,6 +152,7 @@ export const page: PageContent = {
         },
         {
           title: "Professional",
+          plan: true,
           text: "For mid-level professionals.",
           list: ["CV rewrite", "Cover letter", "LinkedIn headline & about", "2 revisions"],
           price: {
@@ -168,6 +170,7 @@ export const page: PageContent = {
         },
         {
           title: "Executive",
+          plan: true,
           text: "For senior leaders.",
           list: [
             "Executive CV",

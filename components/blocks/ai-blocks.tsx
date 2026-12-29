@@ -1,8 +1,10 @@
 "use client";
 
-import { useState } from "react";
+import Link from "next/link";
+import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { PlanRequest } from "./plan-request";
 import type {
   AiPickerBlock,
   AiPlan,
@@ -17,14 +19,19 @@ import { BlockHead, PageIcon } from "./shared";
 export const ToolGrid = ({ block }: { block: ToolGridBlock }) => {
   return (
     <>
-      <BlockHead header={block} tone={block.tone} className="mb-10" />
-      <ul className="m-0 grid list-none grid-cols-1 gap-3 p-0 sm:grid-cols-2 lg:grid-cols-3">
+      <BlockHead stacked header={block} tone={block.tone} className="mb-[26px]" />
+      <ul className="m-0 grid list-none grid-cols-1 gap-3 p-0 min-[701px]:grid-cols-2 lg:grid-cols-3">
         {block.tools.map((t) => (
           <li
             key={t.label}
-            className="border-line text-green flex items-center gap-3.5 rounded-2xl border bg-white px-[18px] py-4 text-[15.5px] font-medium"
+            data-tilt
+            className="group border-line text-green hover:border-green hover:bg-green flex items-center gap-3 rounded-[18px] border bg-white px-[18px] py-4 text-[15px] font-medium transition-colors duration-200 hover:text-white"
           >
-            <PageIcon name={t.icon} size={22} className="text-sage flex-none" />
+            <PageIcon
+              name={t.icon}
+              size={22}
+              className="text-sage group-hover:text-yellow flex-none"
+            />
             <span>{t.label}</span>
           </li>
         ))}
@@ -35,111 +42,59 @@ export const ToolGrid = ({ block }: { block: ToolGridBlock }) => {
 
 function Plan({ plan, yearly }: { plan: AiPlan; yearly: boolean }) {
   const [all, setAll] = useState(false);
-  const dark = plan.popular;
   const hasExtra = plan.features.some((f) => f.extra);
   const price = yearly && plan.price.yearly ? plan.price.yearly : plan.price.monthly;
   const billed = plan.billed ? (yearly ? plan.billed.yearly : plan.billed.monthly) : null;
+  const button = `aip-b ${plan.cta.variant === "yellow" ? "y" : "o"}`;
   return (
-    <div
-      className={cn(
-        "relative flex flex-col rounded-[26px] border p-[30px]",
-        dark ? "bg-green border-green text-cream" : "border-line bg-white",
-      )}
-    >
-      {plan.tag && (
-        <span className="bg-yellow text-green absolute top-[22px] right-[22px] rounded-[14px] px-3 py-1.5 text-[12.5px] font-semibold">
-          {plan.tag}
-        </span>
-      )}
-      <div
-        className={cn(
-          "text-[15px] font-semibold tracking-[0.04em] uppercase",
-          dark ? "text-yellow" : "text-sage",
-        )}
-      >
-        {plan.name}
+    <div className="aip-c">
+      {plan.tag && <span className="aip-tag">{plan.tag}</span>}
+      <div className="aip-nm">{plan.name}</div>
+      <div className="aip-pr">
+        <b>{price}</b>
+        <small>{plan.price.note}</small>
       </div>
-      <div
-        className={cn(
-          "mt-[18px] flex items-end gap-1.5 text-[54px] leading-none font-semibold tracking-[-0.04em]",
-          dark ? "text-white" : "text-green",
-        )}
-      >
-        <b className="font-semibold">{price}</b>
-        <small
-          className={cn(
-            "pb-2 text-[15px] font-normal tracking-normal",
-            dark ? "text-[#C9D6C3]" : "text-muted",
-          )}
-        >
-          {plan.price.note}
-        </small>
-      </div>
-      {billed && (
-        <p className={cn("m-0 mt-1.5 text-[13px]", dark ? "text-[#C9D6C3]" : "text-muted")}>
-          {billed}
-        </p>
-      )}
-      <p
-        className={cn(
-          "m-0 mt-3 text-[15px] leading-[1.55]",
-          dark ? "text-[#C9D6C3]" : "text-muted",
-        )}
-      >
-        {plan.desc}
-      </p>
-      {plan.uses && <p className="m-0 mt-4 text-sm font-semibold">{plan.uses}</p>}
-      <ul className="m-0 mt-4 flex-1 list-none p-0">
-        {plan.features.map((f) =>
-          f.extra && !all ? null : (
-            <li
-              key={f.text}
-              className={cn(
-                "flex gap-2.5 py-1.5 text-[14.5px] leading-[1.45]",
-                dark ? "text-[#E6EEE9]" : "text-[#2E3B30]",
-              )}
+      {billed && <p className="aip-bt">{billed}</p>}
+      <p className="aip-d">{plan.desc}</p>
+      {plan.uses && <p className="aip-u">{plan.uses}</p>}
+      <ul className={cn("aip-ul", hasExtra && "aip-more", all && "open")}>
+        {plan.features.map((f) => (
+          <li key={f.text} className={f.extra ? "x" : undefined}>
+            <svg
+              width="15"
+              height="15"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="#0B5224"
+              strokeWidth="2.6"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
             >
-              <svg
-                width="18"
-                height="18"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2.4"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-                className={cn("mt-0.5 flex-none", dark ? "text-yellow" : "text-sage")}
-              >
-                <path d="M20 6 9 17l-5-5" />
-              </svg>
-              <span>{f.text}</span>
-            </li>
-          ),
-        )}
+              <path d="M20 6 9 17l-5-5" />
+            </svg>
+            <span>{f.text}</span>
+          </li>
+        ))}
       </ul>
       {hasExtra && plan.showAll && (
         <button
           type="button"
           aria-expanded={all}
           onClick={() => setAll((v) => !v)}
-          className="text-yellow mt-2 cursor-pointer self-start text-sm font-semibold underline"
+          className="aip-mbtn"
         >
           {all ? "Show fewer tools" : plan.showAll}
         </button>
       )}
-      {plan.footnote && (
-        <p className={cn("m-0 mt-3 text-[13px]", dark ? "text-[#C9D6C3]" : "text-muted")}>
-          {plan.footnote}
-        </p>
+      {plan.footnote && <p className="aip-x">{plan.footnote}</p>}
+      {plan.cta.request ? (
+        <PlanRequest cta={plan.cta} className={button} />
+      ) : (
+        <Link href={plan.cta.href ?? "/contact"} className={button}>
+          {plan.cta.label}
+        </Link>
       )}
-      <Button
-        href={plan.cta.href ?? "/contact"}
-        variant={plan.cta.variant}
-        className="mt-[26px] justify-between"
-      >
-        {plan.cta.label}
-      </Button>
     </div>
   );
 }
@@ -150,14 +105,10 @@ export const AiPlans = ({ block }: { block: AiPlansBlock }) => {
   const hasYearly = block.plans.some((p) => p.price.yearly);
   return (
     <>
-      <div className="mb-12 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-        <BlockHead header={block} tone={block.tone} />
+      <div className="aip-hd">
+        <BlockHead stacked header={block} tone={block.tone} />
         {hasYearly && (
-          <div
-            role="group"
-            aria-label="Billing period"
-            className="border-line bg-cream inline-flex self-start rounded-full border p-1.5"
-          >
+          <div role="group" aria-label="Billing period" className="aip-bill">
             {(
               [
                 [false, "Monthly"],
@@ -169,32 +120,29 @@ export const AiPlans = ({ block }: { block: AiPlansBlock }) => {
                 type="button"
                 aria-pressed={yearly === val}
                 onClick={() => setYearly(val)}
-                className={cn(
-                  "cursor-pointer rounded-full px-5 py-2.5 text-[15px] font-semibold transition-colors",
-                  yearly === val ? "bg-green text-white" : "text-green",
-                )}
+                className={yearly === val ? "on" : undefined}
               >
                 {label}
-                {val && <em className="text-yellow ml-1.5 text-xs not-italic">Save 20%</em>}
+                {val && <em>Save 20%</em>}
               </button>
             ))}
           </div>
         )}
       </div>
-      <div className="grid gap-5 lg:grid-cols-3">
+      <div className="aip-g">
         {block.plans.map((p) => (
           <Plan key={p.name} plan={p} yearly={yearly} />
         ))}
       </div>
       {block.strip && (
-        <div className="bg-cream border-line mt-8 flex flex-col items-start justify-between gap-5 rounded-3xl border p-7 md:flex-row md:items-center">
+        <div className="aip-strip">
           <div>
-            <b className="text-green text-xl">{block.strip.title}</b>
-            <p className="text-muted m-0 mt-1.5">{block.strip.text}</p>
+            <b>{block.strip.title}</b>
+            <p>{block.strip.text}</p>
           </div>
           <div className="flex flex-wrap gap-2.5">
             {block.strip.actions.map((a) => (
-              <Button key={a.label} href={a.href} variant={a.variant}>
+              <Button key={a.label} href={a.href} variant={a.variant} arrow>
                 {a.label}
               </Button>
             ))}
@@ -209,41 +157,57 @@ export const AiPlans = ({ block }: { block: AiPlansBlock }) => {
 export const AiPicker = ({ block }: { block: AiPickerBlock }) => {
   const [active, setActive] = useState(block.picks[0]?.id ?? "");
   const current = block.picks.find((p) => p.id === active);
+
+  // A link such as /ai-pricing#resume opens that category
+  useEffect(() => {
+    const id = window.location.hash.slice(1);
+    if (!block.picks.some((p) => p.id === id)) return;
+    const timer = setTimeout(() => setActive(id), 300);
+    return () => clearTimeout(timer);
+  }, [block.picks]);
+
+  const pick = (id: string) => {
+    setActive(id);
+    const plans = document.getElementById("plans");
+    if (plans)
+      window.scrollTo({
+        top: plans.getBoundingClientRect().top + window.scrollY - 100,
+        behavior: "smooth",
+      });
+    window.history.replaceState(null, "", `#${id}`);
+  };
+
   return (
     <>
-      <BlockHead header={block} tone={block.tone} className="mb-10" />
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <BlockHead stacked header={block} tone={block.tone} className="mb-10" />
+      <div className="grid gap-3.5 min-[1001px]:grid-cols-3">
         {block.picks.map((p) => {
           const on = p.id === active;
           return (
             <button
               key={p.id}
               type="button"
+              data-tilt
               aria-pressed={on}
-              onClick={() => setActive(p.id)}
+              onClick={() => pick(p.id)}
               className={cn(
-                "flex cursor-pointer flex-col items-start gap-2 rounded-[22px] border p-6 text-left transition-colors",
-                on
-                  ? "bg-green border-green text-cream"
-                  : "border-line text-green hover:border-sage bg-white",
+                "group border-line hover:border-green hover:bg-green flex cursor-pointer flex-col items-start gap-1.5 rounded-[22px] border-[1.5px] bg-white p-[22px] text-left transition-colors duration-200",
+                on && "border-green shadow-[inset_0_0_0_1px_#0B5224]",
               )}
             >
-              <span className="flex w-full items-center justify-between">
-                <PageIcon name={p.icon} size={26} className={on ? "text-yellow" : "text-sage"} />
-                <small className={on ? "text-yellow" : "text-sage"}>{p.num}</small>
+              <span className="mb-1.5 grid size-11 place-items-center rounded-[14px] bg-[#F4F1E4]">
+                <PageIcon name={p.icon} size={26} className="text-sage" />
               </span>
-              <b className="text-[18px] font-semibold">{p.title}</b>
-              <span
-                className={cn("text-[14.5px] leading-[1.5]", on ? "text-[#C9D6C3]" : "text-muted")}
-              >
+              <small className="text-xs font-semibold tracking-[0.08em] text-[#8A7A4A] group-hover:text-white">
+                {p.num}
+              </small>
+              <b className="text-green text-lg leading-tight font-semibold group-hover:text-white">
+                {p.title}
+              </b>
+              <span className="text-muted text-sm leading-normal group-hover:text-[#C9D6C3]">
                 {p.text}
               </span>
-              <em
-                className={cn(
-                  "text-[13px] font-semibold not-italic",
-                  on ? "text-yellow" : "text-sage",
-                )}
-              >
+              <em className="text-green group-hover:text-yellow mt-auto pt-2 text-[13px] font-semibold not-italic">
                 {p.note}
               </em>
             </button>
@@ -265,7 +229,7 @@ export const AiTabs = ({ block }: { block: AiTabsBlock }) => {
   const tab = block.tabs.find((t) => t.id === active);
   return (
     <>
-      <BlockHead header={block} tone={block.tone} className="mb-8" />
+      <BlockHead stacked header={block} tone={block.tone} className="mb-8" />
       <div role="tablist" className="mb-8 flex flex-wrap gap-2">
         {block.tabs.map((t) => (
           <button
@@ -275,10 +239,10 @@ export const AiTabs = ({ block }: { block: AiTabsBlock }) => {
             aria-selected={t.id === active}
             onClick={() => setActive(t.id)}
             className={cn(
-              "cursor-pointer rounded-full border px-[18px] py-2.5 text-[14.5px] font-medium transition-colors",
+              "cursor-pointer rounded-full border px-4 py-2.5 text-sm font-semibold",
               t.id === active
                 ? "bg-green border-green text-white"
-                : "border-line text-green bg-white",
+                : "border-line bg-white text-[#2F3D31]",
             )}
           >
             {t.label}
@@ -309,7 +273,7 @@ export const AiTabs = ({ block }: { block: AiTabsBlock }) => {
 export const Allowances = ({ block }: { block: AllowancesBlock }) => {
   return (
     <>
-      <BlockHead header={block} tone={block.tone} className="mb-10" />
+      <BlockHead stacked header={block} tone={block.tone} className="mb-10" />
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {block.items.map((it) => (
           <div key={it.num} className="border-line rounded-[22px] border bg-white p-6">

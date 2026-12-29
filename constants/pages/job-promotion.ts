@@ -53,16 +53,19 @@ export const page: PageContent = {
         {
           num: "01",
           title: "Lost in the feed",
+          tint: true,
           text: "New listings drop out of sight within days on busy job boards.",
         },
         {
           num: "02",
           title: "Wrong audience",
+          tint: true,
           text: "Your ad reaches people who can’t do the job, and misses those who can.",
         },
         {
           num: "03",
           title: "No idea what works",
+          tint: true,
           text: "Without data, you can’t tell which channels bring good applicants.",
         },
       ],
@@ -75,6 +78,7 @@ export const page: PageContent = {
       layout: "bento",
       cards: [
         {
+          photo: "/assets/images/people/p2.jpg",
           title: "Audience targeting",
           text: "Choose skills, experience level, location, remote preference and availability.",
           span: 4,
@@ -147,6 +151,7 @@ export const page: PageContent = {
       cards: [
         {
           title: "Boost",
+          plan: true,
           text: "Seven days of extra visibility.",
           list: ["Featured in category", "Matched alerts", "Basic analytics"],
           price: {
@@ -162,6 +167,7 @@ export const page: PageContent = {
         },
         {
           title: "Targeted",
+          plan: true,
           text: "Fourteen days, precisely targeted.",
           list: [
             "Everything in Boost",
@@ -184,6 +190,7 @@ export const page: PageContent = {
         },
         {
           title: "Spotlight",
+          plan: true,
           text: "Thirty days on every channel.",
           list: [
             "Everything in Targeted",

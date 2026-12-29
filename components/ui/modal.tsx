@@ -1,7 +1,8 @@
 "use client";
 
 import * as Dialog from "@radix-ui/react-dialog";
-import type { ReactNode } from "react";
+import { useEffect, type ReactNode } from "react";
+import { getLenis } from "@/components/animations/smooth-scroll";
 
 interface ModalProps {
   open: boolean;
@@ -14,11 +15,18 @@ interface ModalProps {
 
 // Dialog with focus trap, Escape to close and scroll lock, from Radix
 export const Modal = ({ open, onOpenChange, title, hideTitle, children }: ModalProps) => {
+  // The smooth scroller would keep moving the page behind the dialog
+  useEffect(() => {
+    if (!open) return;
+    getLenis()?.stop();
+    return () => getLenis()?.start();
+  }, [open]);
+
   return (
     <Dialog.Root open={open} onOpenChange={onOpenChange}>
       <Dialog.Portal>
         <Dialog.Overlay className="modal-overlay" />
-        <Dialog.Content className="modal-box" aria-describedby={undefined}>
+        <Dialog.Content className="modal-box" aria-describedby={undefined} data-lenis-prevent>
           <Dialog.Close
             aria-label="Close"
             className="bg-cream focus-visible:ring-green absolute top-4 right-4 flex size-11 cursor-pointer items-center justify-center rounded-full outline-none focus-visible:ring-2"

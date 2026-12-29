@@ -1,10 +1,12 @@
 import Image from "next/image";
 import Link from "next/link";
+import { HERO_PANELS } from "@/constants/hero-panels";
 import { MockApp } from "@/components/product/mock-app";
 import { Chip } from "@/components/ui/chip";
 import { Heading } from "@/components/ui/heading";
 import { cn } from "@/lib/utils";
 import type { HeroBlock as HeroData, HeroFloat } from "@/types/page";
+import { ScoreRing } from "./score-ring";
 import { Actions, RichText } from "./shared";
 
 function Float({ f }: { f: HeroFloat }) {
@@ -15,27 +17,31 @@ function Float({ f }: { f: HeroFloat }) {
       className={cn(
         "fx-float absolute z-[2] min-w-[220px] rounded-[20px] border px-5 py-[18px] shadow-[0_24px_50px_-24px_rgba(11,82,36,.45)]",
         dark ? "bg-green text-cream border-transparent" : "border-line bg-white",
+        // Cards pinned to the middle are centred on it, or they hang out of the section
+        f.top === "50%" && "-translate-y-1/2",
       )}
       style={pos}
     >
-      {f.label && (
-        <div
-          className={cn(
-            "text-xs font-semibold tracking-[0.08em] uppercase",
-            dark ? "text-yellow" : "text-sage",
+      <div className={cn(f.ring !== undefined && "flex items-center gap-4")}>
+        {f.ring !== undefined && <ScoreRing value={f.ring} />}
+        <div>
+          {f.label && (
+            <div
+              className={cn(
+                "text-xs font-semibold tracking-[0.08em] uppercase",
+                dark ? "text-yellow" : "text-sage",
+              )}
+            >
+              {f.label}
+            </div>
           )}
-        >
-          {f.label}
+          {f.value && (
+            <div className={cn("mt-1.5 text-xl font-semibold", dark ? "text-white" : "text-green")}>
+              {f.value}
+            </div>
+          )}
         </div>
-      )}
-      {f.value && (
-        <div className={cn("mt-1.5 text-xl font-semibold", dark ? "text-white" : "text-green")}>
-          {f.value}
-        </div>
-      )}
-      {f.ring !== undefined && (
-        <div className="text-green mt-2 text-3xl font-semibold">{f.ring}%</div>
-      )}
+      </div>
       {f.progress !== undefined && (
         <div className="bg-cream mt-3 h-1.5 overflow-hidden rounded-[3px]">
           <i className="bg-yellow block h-full rounded-[3px]" style={{ width: `${f.progress}%` }} />
@@ -55,13 +61,15 @@ function Float({ f }: { f: HeroFloat }) {
 }
 
 // Page hero: breadcrumb, headline, buttons and an optional picture with floating cards
-export const HeroBlock = ({ block }: { block: HeroData }) => {
+export const HeroBlock = ({ block, slug }: { block: HeroData; slug: string }) => {
   const center = block.variant === "center";
   const dark = block.dark;
+  // the HR product pages hold their two columns a little longer
+  const hr = slug === "hr" || slug.startsWith("hr-");
   return (
     <section
       className={cn(
-        "relative overflow-hidden pt-[150px] pb-16",
+        "relative overflow-hidden pt-[120px] pb-12 min-[701px]:pt-[150px] min-[701px]:pb-16",
         dark ? "bg-green" : "bg-white",
         center && "text-center",
       )}
@@ -81,8 +89,12 @@ export const HeroBlock = ({ block }: { block: HeroData }) => {
       <div
         className={cn(
           "relative mx-auto w-[min(var(--w),calc(100%-48px))]",
-          !center && block.image && "grid items-center gap-14 lg:grid-cols-[1.1fr_.9fr]",
-          !center && block.mock && "grid items-center gap-14 lg:grid-cols-[1fr_1.08fr]",
+          !center &&
+            block.image &&
+            (hr
+              ? "grid items-center gap-14 min-[1001px]:grid-cols-[1fr_1.08fr]"
+              : "grid items-center gap-14 lg:grid-cols-[1.1fr_.9fr]"),
+          !center && block.mock && "grid items-center gap-14 min-[1001px]:grid-cols-[1fr_1.08fr]",
         )}
       >
         <div>
@@ -158,8 +170,13 @@ export const HeroBlock = ({ block }: { block: HeroData }) => {
           )}
         </div>
         {block.image && !center && (
-          <div className="relative min-h-[420px] lg:min-h-[520px]">
-            <div className="absolute top-0 right-0 h-full w-[86%] overflow-hidden rounded-[32px] bg-[#cfdcc9]">
+          <div className="relative min-h-[440px] lg:min-h-[520px]">
+            <div
+              className={cn(
+                "absolute top-0 right-0 h-full overflow-hidden rounded-[32px] bg-[#cfdcc9]",
+                HERO_PANELS[slug] ? "w-[70%]" : "w-[86%]",
+              )}
+            >
               <Image
                 src={block.image}
                 alt=""
@@ -173,9 +190,17 @@ export const HeroBlock = ({ block }: { block: HeroData }) => {
                 className="absolute inset-0 bg-[linear-gradient(180deg,rgba(11,82,36,0)_40%,rgba(11,82,36,.6))]"
               />
             </div>
-            {block.floats?.map((f, i) => (
-              <Float key={i} f={f} />
-            ))}
+            {HERO_PANELS[slug] ? (
+              <div
+                aria-hidden="true"
+                className="absolute top-1/2 left-0 z-[2] w-[min(420px,92%)] -translate-y-1/2"
+              >
+                {/* fixed markup taken from the design, nothing from visitors reaches it */}
+                <div className="ui" dangerouslySetInnerHTML={{ __html: HERO_PANELS[slug] }} />
+              </div>
+            ) : (
+              block.floats?.map((f, i) => <Float key={i} f={f} />)
+            )}
           </div>
         )}
         {block.mock && !center && (

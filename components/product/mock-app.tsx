@@ -1,6 +1,6 @@
 "use client";
 
-import * as RadixTabs from "@radix-ui/react-tabs";
+import * as RadixTabs from "@/components/ui/tab-parts";
 import { cn } from "@/lib/utils";
 import type { MockApp as MockAppData } from "@/types/mock";
 import { MockWidgetView } from "./mock-widgets";

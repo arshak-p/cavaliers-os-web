@@ -63,6 +63,7 @@ export const page: PageContent = {
         {
           icon: "i149ad4",
           title: "Data analyst",
+          tint: true,
           text: "Junior to principal level, full-time or contract.",
           link: {
             label: "Hire now",
@@ -72,6 +73,7 @@ export const page: PageContent = {
         {
           icon: "ia1aaca",
           title: "BI developer",
+          tint: true,
           text: "Junior to principal level, full-time or contract.",
           link: {
             label: "Hire now",
@@ -81,6 +83,7 @@ export const page: PageContent = {
         {
           icon: "i2554ca",
           title: "Analytics engineer",
+          tint: true,
           text: "Junior to principal level, full-time or contract.",
           link: {
             label: "Hire now",
@@ -90,6 +93,7 @@ export const page: PageContent = {
         {
           icon: "i720570",
           title: "Data engineer",
+          tint: true,
           text: "Junior to principal level, full-time or contract.",
           link: {
             label: "Hire now",
@@ -99,6 +103,7 @@ export const page: PageContent = {
         {
           icon: "ic6f087",
           title: "Data scientist",
+          tint: true,
           text: "Junior to principal level, full-time or contract.",
           link: {
             label: "Hire now",
@@ -108,6 +113,7 @@ export const page: PageContent = {
         {
           icon: "i44f264",
           title: "Big data engineer",
+          tint: true,
           text: "Junior to principal level, full-time or contract.",
           link: {
             label: "Hire now",
@@ -117,6 +123,7 @@ export const page: PageContent = {
         {
           icon: "i0177c0",
           title: "Data architect",
+          tint: true,
           text: "Junior to principal level, full-time or contract.",
           link: {
             label: "Hire now",
@@ -126,6 +133,7 @@ export const page: PageContent = {
         {
           icon: "i016f3d",
           title: "Head of data",
+          tint: true,
           text: "Junior to principal level, full-time or contract.",
           link: {
             label: "Hire now",

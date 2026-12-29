@@ -85,16 +85,19 @@ export const page: PageContent = {
         {
           num: "01",
           title: "Endless scrolling",
+          tint: true,
           text: "Hours spent on boards, mostly on roles that don’t fit.",
         },
         {
           num: "02",
           title: "Rewriting the same CV",
+          tint: true,
           text: "Tailoring every application properly takes forever.",
         },
         {
           num: "03",
           title: "Losing track",
+          tint: true,
           text: "Which roles did you apply to? Who replied? When should you follow up?",
         },
       ],
@@ -107,6 +110,7 @@ export const page: PageContent = {
       layout: "bento",
       cards: [
         {
+          photo: "/assets/images/photos/in2.jpg",
           title: "Daily AI matches",
           text: "Fresh, relevant roles every morning, ranked by fit.",
           span: 4,
@@ -485,6 +489,11 @@ export const page: PageContent = {
       lead: [
         "From finding opportunities to managing applications and preparing for interviews, choose the support that works for you.",
       ],
+      strip: {
+        title: "Custom Job OS",
+        text: "Tailored packages for career centres, academies, universities and organisations supporting many job seekers.",
+        actions: [{ label: "Build a custom package", href: "/#custom-job-os", variant: "outline" }],
+      },
       plans: [
         {
           name: "Free",
@@ -556,6 +565,14 @@ export const page: PageContent = {
           ],
           cta: {
             label: "Get Pro",
+            request: {
+              kind: "pro",
+              name: "Job Search Pro",
+              title: "Get Job Search Pro",
+              text: "Choose how you’d like to pay. Your monthly allowances reset every month.",
+              monthly: "$9",
+              yearly: "$86.40",
+            },
             href: "/get-started",
             variant: "yellow",
           },
@@ -599,6 +616,14 @@ export const page: PageContent = {
           ],
           cta: {
             label: "Get Complete",
+            request: {
+              kind: "pro",
+              name: "Complete Job OS",
+              title: "Get Complete Job OS",
+              text: "Choose how you’d like to pay. Your monthly allowances reset every month.",
+              monthly: "$19",
+              yearly: "$182.40",
+            },
             href: "/get-started",
             variant: "outline",
           },

@@ -125,6 +125,7 @@ export const page: PageContent = {
       cards: [
         {
           title: "Starter",
+          plan: true,
           text: "Two sessions.",
           list: ["Goal-setting session", "Follow-up session", "Action plan"],
           price: {
@@ -140,6 +141,7 @@ export const page: PageContent = {
         },
         {
           title: "Momentum",
+          plan: true,
           text: "Six sessions over three months.",
           list: ["Six coaching sessions", "Unlimited messaging", "Progress reviews"],
           price: {
@@ -157,6 +159,7 @@ export const page: PageContent = {
         },
         {
           title: "Leadership",
+          plan: true,
           text: "For managers and senior professionals.",
           list: ["Ten sessions", "360° feedback debrief", "Leadership plan"],
           price: {

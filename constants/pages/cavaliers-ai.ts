@@ -364,31 +364,37 @@ export const page: PageContent = {
         {
           num: "01",
           title: "AI & ML professionals",
+          tint: true,
           text: "Explore roles in AI engineering, machine learning, generative AI and research.",
         },
         {
           num: "02",
           title: "Technical specialists",
+          tint: true,
           text: "Discover opportunities in software engineering, data, cloud and AI infrastructure.",
         },
         {
           num: "03",
           title: "Domain experts",
+          tint: true,
           text: "Explore suitable projects requiring professional expertise in law, finance, healthcare and other fields.",
         },
         {
           num: "04",
           title: "Language specialists",
+          tint: true,
           text: "Contribute to language evaluation, translation and cultural assessment projects.",
         },
         {
           num: "05",
           title: "AI evaluators & contributors",
+          tint: true,
           text: "Explore model evaluation, human feedback and dataset quality projects.",
         },
         {
           num: "06",
           title: "Independent professionals",
+          tint: true,
           text: "Find freelance, contract and project-based opportunities.",
         },
       ],

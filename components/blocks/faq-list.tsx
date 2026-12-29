@@ -14,6 +14,7 @@ export const FaqList = ({ items }: { items: { q: string; a: string[] }[] }) => {
       className="border-line border-t"
       itemClassName="border-b border-line"
       triggerClassName="justify-between gap-5 py-6 text-[19px] font-semibold text-green"
+      markerClassName="acc-pm border-green border-[1.5px]"
       bodyClassName="pr-[60px] pb-[26px] text-base leading-[1.65] text-muted"
       items={items.map((it, i) => ({
         value: String(i),

@@ -81,194 +81,191 @@ export const RegistrationFlow = () => {
         ))}
       </div>
 
-      {step === 1 && (
-        <div>
-          <h1 className={heading}>{registration.step1.title}</h1>
-          <p className="text-lead text-muted mt-3 mb-0">{registration.step1.lead}</p>
-          <div className="mt-7 grid gap-3.5" role="radiogroup" aria-label="Account type">
-            {registration.step1.accounts.map((a) => (
-              <label
-                key={a.value}
-                className={cn(
-                  "flex cursor-pointer items-start gap-4 rounded-[20px] border-[1.5px] bg-white p-5 transition-colors",
-                  type === a.value ? "border-green bg-cream" : "border-line",
-                )}
-              >
-                <input
-                  type="radio"
-                  value={a.value}
-                  className="sr-only"
-                  {...register("accountType")}
-                />
-                <span className="grid gap-1">
-                  <b className="text-green text-lg font-semibold">{a.title}</b>
-                  <span className="text-muted text-[14.5px] leading-[1.55]">{a.text}</span>
-                </span>
-                <span
-                  aria-hidden="true"
-                  className={cn(
-                    "mt-1 ml-auto size-5 flex-none rounded-full border-2",
-                    type === a.value
-                      ? "border-green bg-green shadow-[inset_0_0_0_3px_#F8F5E9]"
-                      : "border-line",
-                  )}
-                />
-              </label>
-            ))}
-          </div>
-          <Button className="mt-[22px] w-full justify-between" onClick={next} magnetic>
-            Continue
-          </Button>
-          <p className="border-line bg-cream text-muted mt-5 mb-0 rounded-2xl border p-4 text-[14px] leading-[1.55]">
-            <b className="text-green">{registration.step1.invite.title}</b>{" "}
-            {registration.step1.invite.text}
-          </p>
-        </div>
-      )}
-
-      {step === 2 && (
-        <div>
-          {back}
-          <h2 className={heading}>{copy.title}</h2>
-          <p className="text-lead text-muted mt-2.5 mb-0">{registration.step2.lead}</p>
-          <div className="mt-6 grid gap-2.5">
-            {copy.goals.map((g) => {
-              const on = goals.includes(g);
-              return (
+      <div key={step} className="wkin-35">
+        {step === 1 && (
+          <div>
+            <h1 className={heading}>{registration.step1.title}</h1>
+            <p className="text-lead text-muted mt-3 mb-0">{registration.step1.lead}</p>
+            <div className="mt-7 grid gap-3.5" role="radiogroup" aria-label="Account type">
+              {registration.step1.accounts.map((a) => (
                 <label
-                  key={g}
+                  key={a.value}
                   className={cn(
-                    "flex cursor-pointer items-center gap-3.5 rounded-2xl border-[1.5px] bg-white px-[18px] py-3.5 text-[15.5px] transition-colors",
-                    on ? "border-green text-green" : "border-line",
+                    "flex cursor-pointer items-start gap-4 rounded-[20px] border-[1.5px] bg-white p-5 transition-colors",
+                    type === a.value ? "border-green bg-cream" : "border-line",
                   )}
                 >
                   <input
-                    type="checkbox"
-                    checked={on}
-                    onChange={() => toggleGoal(g)}
+                    type="radio"
+                    value={a.value}
                     className="sr-only"
+                    {...register("accountType")}
                   />
+                  <span className="grid gap-1">
+                    <b className="text-green text-lg font-semibold">{a.title}</b>
+                    <span className="text-muted text-[14.5px] leading-[1.55]">{a.text}</span>
+                  </span>
                   <span
                     aria-hidden="true"
                     className={cn(
-                      "grid size-5 flex-none place-items-center rounded-md border-2",
-                      on ? "bg-green border-green text-white" : "border-line",
+                      "mt-1 ml-auto size-5 flex-none rounded-full border-2",
+                      type === a.value
+                        ? "border-green bg-green shadow-[inset_0_0_0_3px_#F8F5E9]"
+                        : "border-line",
+                    )}
+                  />
+                </label>
+              ))}
+            </div>
+            <Button className="mt-[22px] w-full justify-between" onClick={next}>
+              Continue
+            </Button>
+            <p className="border-line bg-cream text-muted mt-5 mb-0 rounded-2xl border p-4 text-[14px] leading-[1.55]">
+              <b className="text-green">{registration.step1.invite.title}</b>{" "}
+              {registration.step1.invite.text}
+            </p>
+          </div>
+        )}
+
+        {step === 2 && (
+          <div>
+            {back}
+            <h2 className={heading}>{copy.title}</h2>
+            <p className="text-lead text-muted mt-2.5 mb-0">{registration.step2.lead}</p>
+            <div className="mt-6 grid gap-2.5">
+              {copy.goals.map((g) => {
+                const on = goals.includes(g);
+                return (
+                  <label
+                    key={g}
+                    className={cn(
+                      "flex cursor-pointer items-center gap-3.5 rounded-2xl border-[1.5px] bg-white px-[18px] py-3.5 text-[15.5px] transition-colors",
+                      on ? "border-green text-green" : "border-line",
                     )}
                   >
-                    {on && (
-                      <svg
-                        width="12"
-                        height="12"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="3.4"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      >
-                        <path d="M20 6 9 17l-5-5" />
-                      </svg>
-                    )}
-                  </span>
-                  {g}
-                </label>
-              );
-            })}
+                    <input
+                      type="checkbox"
+                      checked={on}
+                      onChange={() => toggleGoal(g)}
+                      className="sr-only"
+                    />
+                    <span
+                      aria-hidden="true"
+                      className={cn(
+                        "grid size-5 flex-none place-items-center rounded-md border-2",
+                        on ? "bg-green border-green text-white" : "border-line",
+                      )}
+                    >
+                      {on && (
+                        <svg
+                          width="12"
+                          height="12"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="3.4"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        >
+                          <path d="M20 6 9 17l-5-5" />
+                        </svg>
+                      )}
+                    </span>
+                    {g}
+                  </label>
+                );
+              })}
+            </div>
+            <Button className="mt-[22px] w-full justify-between" onClick={next}>
+              Continue
+            </Button>
           </div>
-          <Button className="mt-[22px] w-full justify-between" onClick={next} magnetic>
-            Continue
-          </Button>
-        </div>
-      )}
+        )}
 
-      {step === 3 && (
-        <div>
-          {back}
-          <h2 className={heading}>{registration.step3.title}</h2>
-          <p className="text-lead text-muted mt-2.5 mb-0">
-            {type === "talent" ? registration.step3.talentLead : registration.step3.orgLead}
-          </p>
-          <div className="mt-[22px] grid gap-4">
-            <Field label="Full name" error={errors.name?.message}>
-              <Input placeholder="Ada Okafor" autoComplete="name" {...register("name")} />
-            </Field>
-            <Field label="Email address" error={errors.email?.message}>
-              <Input
-                type="email"
-                placeholder="you@email.com"
-                autoComplete="email"
-                {...register("email")}
-              />
-            </Field>
-            {type === "org" && (
-              <Field label="Organisation name" error={errors.orgName?.message}>
+        {step === 3 && (
+          <div>
+            {back}
+            <h2 className={heading}>{registration.step3.title}</h2>
+            <p className="text-lead text-muted mt-2.5 mb-0">
+              {type === "talent" ? registration.step3.talentLead : registration.step3.orgLead}
+            </p>
+            <div className="mt-[22px] grid gap-4">
+              <Field label="Full name" error={errors.name?.message}>
+                <Input placeholder="Ada Okafor" autoComplete="name" {...register("name")} />
+              </Field>
+              <Field label="Email address" error={errors.email?.message}>
                 <Input
-                  placeholder="ABC Technologies"
-                  autoComplete="organization"
-                  {...register("orgName")}
+                  type="email"
+                  placeholder="you@email.com"
+                  autoComplete="email"
+                  {...register("email")}
                 />
               </Field>
+              {type === "org" && (
+                <Field label="Organisation name" error={errors.orgName?.message}>
+                  <Input
+                    placeholder="ABC Technologies"
+                    autoComplete="organization"
+                    {...register("orgName")}
+                  />
+                </Field>
+              )}
+              <Field label="Password" error={errors.password?.message}>
+                <Input
+                  type="password"
+                  placeholder="At least 8 characters"
+                  autoComplete="new-password"
+                  {...register("password")}
+                />
+              </Field>
+            </div>
+            <label className="text-muted mt-5 flex items-start gap-2.5 text-[14.5px]">
+              <input type="checkbox" className="accent-green mt-1 size-4" {...register("agree")} />
+              <span>
+                I agree to the{" "}
+                <Link href="/terms" className="text-green font-semibold">
+                  Terms
+                </Link>{" "}
+                and{" "}
+                <Link href="/privacy" className="text-green font-semibold">
+                  Privacy Policy
+                </Link>
+                .
+              </span>
+            </label>
+            {errors.agree && (
+              <p role="alert" className="mt-1.5 mb-0 text-[13px] text-[#A33A24]">
+                {errors.agree.message}
+              </p>
             )}
-            <Field label="Password" error={errors.password?.message}>
-              <Input
-                type="password"
-                placeholder="At least 8 characters"
-                autoComplete="new-password"
-                {...register("password")}
-              />
-            </Field>
+            <Button type="submit" className="mt-5 w-full justify-between" disabled={isSubmitting}>
+              {isSubmitting ? "Creating…" : "Create Account"}
+            </Button>
           </div>
-          <label className="text-muted mt-5 flex items-start gap-2.5 text-[14.5px]">
-            <input type="checkbox" className="accent-green mt-1 size-4" {...register("agree")} />
-            <span>
-              I agree to the{" "}
-              <Link href="/terms" className="text-green font-semibold">
-                Terms
-              </Link>{" "}
-              and{" "}
-              <Link href="/privacy" className="text-green font-semibold">
-                Privacy Policy
-              </Link>
-              .
-            </span>
-          </label>
-          {errors.agree && (
-            <p role="alert" className="mt-1.5 mb-0 text-[13px] text-[#A33A24]">
-              {errors.agree.message}
-            </p>
-          )}
-          <Button
-            type="submit"
-            className="mt-5 w-full justify-between"
-            disabled={isSubmitting}
-            magnetic
-          >
-            {isSubmitting ? "Creating…" : "Create Account"}
-          </Button>
-        </div>
-      )}
+        )}
 
-      {step === 4 && (
-        <div className="py-10 text-center" role="status">
-          <div className="bg-green mx-auto mb-5 grid size-16 place-items-center rounded-full text-white">
-            <svg
-              width="28"
-              height="28"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2.6"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M20 6 9 17l-5-5" />
-            </svg>
+        {step === 4 && (
+          <div className="py-10 text-center" role="status">
+            <div className="bg-green mx-auto mb-5 grid size-16 place-items-center rounded-full text-white">
+              <svg
+                width="28"
+                height="28"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.6"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M20 6 9 17l-5-5" />
+              </svg>
+            </div>
+            <h3 className="text-green m-0 text-[28px] font-semibold">{registration.done.title}</h3>
+            <p className="text-lead text-muted mx-auto mt-2.5 mb-0">{registration.done.text}</p>
           </div>
-          <h3 className="text-green m-0 text-[28px] font-semibold">{registration.done.title}</h3>
-          <p className="text-lead text-muted mx-auto mt-2.5 mb-0">{registration.done.text}</p>
-        </div>
-      )}
+        )}
+      </div>
 
       <p className="text-muted mt-[22px] mb-0 text-[14.5px]">
         Already have an account?{" "}

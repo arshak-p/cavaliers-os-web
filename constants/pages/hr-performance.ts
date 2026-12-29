@@ -189,20 +189,24 @@ export const page: PageContent = {
         {
           icon: "i7595b6",
           title: "Clearer goals",
+          tint: true,
           text: "Help employees understand priorities and expectations.",
         },
         {
           icon: "i149ad4",
           title: "Better performance visibility",
+          tint: true,
           text: "Keep progress, achievements and challenges in view.",
         },
         {
           icon: "i893406",
           title: "Meaningful employee development",
+          tint: true,
           text: "Turn feedback into practical opportunities for growth.",
         },
       ],
       eyebrow: "THE VALUE",
+      titleWidth: 900,
       title: "Great performance starts with clear expectations",
       lead: [
         "Give employees a clearer understanding of what success looks like while helping managers track progress, recognise contributions and support improvement.",
@@ -873,6 +877,7 @@ export const page: PageContent = {
       type: "ecosystem",
       tone: "cream",
       eyebrow: "CONNECTED PEOPLE & PERFORMANCE",
+      titleWidth: 900,
       title: "See the bigger picture behind employee performance",
       lead: [
         "Bring performance information closer to the work employees do and the development opportunities available to them through Cavaliers OS.",
@@ -924,6 +929,7 @@ export const page: PageContent = {
     {
       type: "split",
       tone: "white",
+      titleWidth: 1240,
       title: "Questions about employee performance management",
       lead: ["Can’t find what you’re looking for? Our team is happy to help."],
       actions: [
@@ -1001,6 +1007,11 @@ export const page: PageContent = {
       type: "split",
       tone: "cream",
       eyebrow: "REQUEST A DEMO",
+      points: [
+        "Explore the performance management workspace.",
+        "Discuss your goals and employee review processes.",
+        "Understand the proposed configuration and implementation options.",
+      ],
       title: "See how Cavaliers OS can help your people perform better",
       lead: [
         "Discover a more connected way to align goals, manage performance and support employee development.",

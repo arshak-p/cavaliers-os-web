@@ -1,6 +1,5 @@
 import Link from "next/link";
 import type { ButtonHTMLAttributes, ReactNode } from "react";
-import { Magnetic } from "@/components/animations/magnetic";
 import { cn } from "@/lib/utils";
 import { isExternalHref } from "@/lib/external";
 import { ArrowUpRight } from "./icon";
@@ -12,8 +11,6 @@ interface CommonProps {
   size?: "md" | "sm";
   // Show the round arrow circle (default)
   arrow?: boolean;
-  // Pull toward the pointer on hover (pointer-fine devices only)
-  magnetic?: boolean;
   className?: string;
   children: ReactNode;
 }
@@ -49,15 +46,7 @@ const arrowColor: Record<ButtonVariant, string> = {
 
 // Site button
 export const Button = (props: ButtonProps) => {
-  const {
-    variant = "green",
-    size = "md",
-    arrow = true,
-    magnetic = false,
-    className,
-    children,
-    ...rest
-  } = props;
+  const { variant = "green", size = "md", arrow = true, className, children, ...rest } = props;
   const classes = cn(
     "btn",
     variantClass[variant],
@@ -98,5 +87,5 @@ export const Button = (props: ButtonProps) => {
       </button>
     );
   }
-  return magnetic ? <Magnetic>{node}</Magnetic> : node;
+  return node;
 };

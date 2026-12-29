@@ -1,8 +1,7 @@
 "use client";
 
-import * as RadixAccordion from "@radix-ui/react-accordion";
-import type { ReactNode } from "react";
-import { cn } from "@/lib/utils";
+import { useState, type ReactNode } from "react";
+import { Disclosure } from "./disclosure";
 
 export interface AccordionItem {
   value: string;
@@ -10,43 +9,31 @@ export interface AccordionItem {
   answer: ReactNode;
 }
 
-// One-open-at-a-time accordion
+// Plain question list with one answer open at a time
 export const Accordion = ({
   items,
-  defaultValue,
+  defaultValue = "",
   className,
 }: {
   items: AccordionItem[];
   defaultValue?: string;
   className?: string;
 }) => {
+  const [open, setOpen] = useState(defaultValue);
   return (
-    <RadixAccordion.Root
-      type="single"
-      collapsible
-      defaultValue={defaultValue}
+    <Disclosure
+      value={open}
+      onValueChange={setOpen}
       className={className}
-    >
-      {items.map((item) => (
-        <RadixAccordion.Item key={item.value} value={item.value} className="border-line border-b">
-          <RadixAccordion.Header className="m-0">
-            <RadixAccordion.Trigger className="group text-green focus-visible:ring-green flex w-full cursor-pointer items-center justify-between gap-5 py-6 text-left text-[19px] font-semibold outline-none focus-visible:ring-2">
-              {item.question}
-              <span
-                aria-hidden="true"
-                className="acc-pm border-green relative size-9 flex-none rounded-full border-[1.5px] transition-[background,transform,translate,scale,rotate] duration-500"
-              />
-            </RadixAccordion.Trigger>
-          </RadixAccordion.Header>
-          <RadixAccordion.Content forceMount className="acc-panel">
-            <div>
-              <div className={cn("text-muted pr-[60px] pb-[26px] text-base leading-[1.65]")}>
-                {item.answer}
-              </div>
-            </div>
-          </RadixAccordion.Content>
-        </RadixAccordion.Item>
-      ))}
-    </RadixAccordion.Root>
+      itemClassName="border-line border-b"
+      triggerClassName="justify-between gap-5 py-6 text-[19px] font-semibold text-green focus-visible:ring-2 focus-visible:ring-green"
+      markerClassName="acc-pm border-green border-[1.5px]"
+      bodyClassName="pr-[60px] pb-[26px] text-base leading-[1.65] text-muted"
+      items={items.map((it) => ({
+        value: it.value,
+        trigger: <span className="flex-1">{it.question}</span>,
+        content: it.answer,
+      }))}
+    />
   );
 };

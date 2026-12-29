@@ -2,6 +2,7 @@ import Image from "next/image";
 import { Heading } from "@/components/ui/heading";
 import { Button } from "@/components/ui/button";
 import { Marquee } from "@/components/animations/marquee";
+import { HeroActions } from "./hero-actions";
 import type { HeroContent } from "@/types/home";
 
 const SHIELD =
@@ -11,7 +12,12 @@ const SHIELD =
 // scrolling strapline
 export const HeroSection = ({ content }: { content: HeroContent }) => {
   return (
-    <section aria-label="Introduction" className="relative overflow-clip bg-white pt-[118px] pb-10">
+    <section
+      data-hero
+      aria-label="Introduction"
+      className="relative overflow-clip bg-white pt-[118px] pb-10 max-[700px]:pt-[120px] max-[700px]:pb-12"
+    >
+      <div aria-hidden="true" className="fx-glow" />
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -top-40 -right-40 size-[720px] rounded-full bg-[radial-gradient(circle,rgba(237,172,38,.16),transparent_62%)]"
@@ -21,7 +27,7 @@ export const HeroSection = ({ content }: { content: HeroContent }) => {
         className="pointer-events-none absolute top-[420px] -left-48 size-[520px] rounded-full bg-[radial-gradient(circle,rgba(85,131,76,.16),transparent_65%)]"
       />
       <div className="relative mx-auto grid w-[min(var(--w),calc(100%-48px))] items-center gap-12 lg:min-h-[500px] lg:grid-cols-[minmax(0,1fr)_544px] lg:gap-10">
-        <div className="pt-6 lg:pt-0">
+        <div className="pt-6 lg:pt-8">
           <Heading
             as="h1"
             size="display"
@@ -30,20 +36,20 @@ export const HeroSection = ({ content }: { content: HeroContent }) => {
             reveal="immediate"
             className="text-hero max-w-[640px]"
           />
-          <p className="text-muted mt-6 mb-0 max-w-[520px] text-[18px] leading-[1.6]">
+          <p className="mt-6 mb-0 max-w-[540px] text-[18px] leading-[1.6] text-[#2E3B30]">
             {content.lead}
           </p>
-          <div className="mt-8 flex flex-wrap gap-3.5">
-            <Button href={content.buttons[0].href} variant="green" magnetic>
+          <HeroActions className="mt-8 flex flex-wrap gap-3.5 lg:mb-8">
+            <Button href={content.buttons[0].href} variant="green">
               {content.buttons[0].label}
             </Button>
-            <Button href={content.buttons[1].href} variant="outline" magnetic>
+            <Button href={content.buttons[1].href} variant="outline">
               {content.buttons[1].label}
             </Button>
-          </div>
+          </HeroActions>
         </div>
 
-        <div className="relative mx-auto h-[500px] w-full max-w-[544px]">
+        <div data-hero-visual className="relative mx-auto h-[500px] w-full max-w-[544px]">
           <div className="absolute top-0 right-0 h-full w-[min(460px,100%)] overflow-hidden rounded-[32px] bg-[#cfdcc9]">
             <Image
               src={content.image}
@@ -51,11 +57,15 @@ export const HeroSection = ({ content }: { content: HeroContent }) => {
               fill
               priority
               sizes="(min-width: 1024px) 460px, 90vw"
-              className="object-cover"
+              // the design leaves the photo zoomed in once its entrance has played
+              className="!top-[-8%] !h-[116%] [transform:scale(1.4)] object-cover"
             />
           </div>
 
-          <div className="fx-float absolute top-12 left-0 z-10 flex h-[136px] w-[288px] flex-col rounded-[20px] bg-white px-[19px] pt-[18px] shadow-[0_24px_50px_-24px_rgba(11,82,36,.45)]">
+          <div
+            data-notilt
+            className="absolute top-12 left-0 z-10 flex h-[136px] w-[288px] flex-col rounded-[20px] bg-white px-[19px] pt-[18px] shadow-[0_24px_50px_-24px_rgba(11,82,36,.45)]"
+          >
             <p className="text-sage m-0 text-[11px] font-semibold tracking-[0.14em]">
               {content.shortlist.eyebrow}
             </p>
@@ -76,7 +86,10 @@ export const HeroSection = ({ content }: { content: HeroContent }) => {
             </div>
           </div>
 
-          <div className="fx-float fx-float-2 bg-green absolute top-[355px] left-[30px] z-10 w-[310px] max-w-[calc(100%-30px)] rounded-[20px] px-5 py-[18px] text-white shadow-[0_24px_50px_-24px_rgba(11,82,36,.7)]">
+          <div
+            data-notilt
+            className="bg-green absolute top-[355px] left-[30px] z-10 w-[310px] max-w-[calc(100%-30px)] rounded-[20px] px-5 py-[18px] text-white shadow-[0_24px_50px_-24px_rgba(11,82,36,.7)]"
+          >
             <p className="text-yellow m-0 flex items-center gap-2 text-[11px] font-semibold tracking-[0.14em]">
               <svg
                 width="15"
@@ -89,12 +102,15 @@ export const HeroSection = ({ content }: { content: HeroContent }) => {
               </svg>
               {content.approval.eyebrow}
             </p>
-            <p className="m-0 mt-2 text-[14.5px] leading-[1.5] text-[#E6EEE9]">
+            <p className="m-0 mt-2 text-[15px] leading-[1.5] text-[#E6EEE9]">
               {content.approval.text}
             </p>
           </div>
 
-          <div className="fx-float fx-float-3 bg-yellow text-green absolute top-[472px] right-6 z-10 flex h-[42px] items-center rounded-[22px] px-5 text-sm font-semibold shadow-[0_18px_36px_-18px_rgba(237,172,38,.9)]">
+          <div
+            data-notilt
+            className="bg-yellow text-green absolute top-[472px] right-6 z-10 flex h-[42px] items-center rounded-[22px] px-5 text-sm font-semibold shadow-[0_18px_36px_-18px_rgba(237,172,38,.9)]"
+          >
             {content.pill}
           </div>
         </div>
@@ -106,7 +122,7 @@ export const HeroSection = ({ content }: { content: HeroContent }) => {
           duration={60}
           className="w-full"
           items={content.marquee.flatMap((line, i) => [
-            <span key={`t${i}`} className="text-green text-[22px] font-medium">
+            <span key={`t${i}`} className="text-green text-[22px] font-normal">
               {line}
             </span>,
             <span key={`s${i}`} aria-hidden="true" className="text-yellow text-[18px]">

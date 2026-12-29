@@ -126,6 +126,7 @@ export const page: PageContent = {
       title: "What’s included when you post",
     },
     {
+      after: [{ label: "Post Your First Job", href: "/post-job", variant: "green" }],
       type: "steps",
       tone: "cream",
       steps: [
@@ -157,26 +158,32 @@ export const page: PageContent = {
       cards: [
         {
           title: "AI & Machine Learning",
+          plan: true,
           text: "AI Engineers · ML Engineers · LLM Engineers · AI Researchers",
         },
         {
           title: "Data & Analytics",
+          plan: true,
           text: "Data Analysts · Data Scientists · Data Engineers · BI Analysts",
         },
         {
           title: "Software & Engineering",
+          plan: true,
           text: "Frontend · Backend · Full-Stack · DevOps · Cloud · Cybersecurity",
         },
         {
           title: "Product & Design",
+          plan: true,
           text: "Product Managers · UI/UX Designers · Product Designers",
         },
         {
           title: "Marketing & Sales",
+          plan: true,
           text: "Digital Marketers · Growth Managers · Sales Professionals",
         },
         {
           title: "Business & Operations",
+          plan: true,
           text: "Project Managers · Operations Professionals · Customer Support · Virtual Assistants",
           action: {
             label: "Browse Talent Categories",
@@ -197,6 +204,7 @@ export const page: PageContent = {
       cards: [
         {
           title: "Standard Job Listing",
+          plan: true,
           sub: "Get your vacancy published",
           text: "Post a job, receive applications and manage candidates.",
           action: {
@@ -207,6 +215,7 @@ export const page: PageContent = {
         },
         {
           title: "Promoted Job Listing",
+          plan: true,
           sub: "Give your vacancy more visibility",
           text: "Explore additional promotion for roles requiring greater exposure.",
           action: {
@@ -217,6 +226,7 @@ export const page: PageContent = {
         },
         {
           title: "Assisted Recruitment",
+          plan: true,
           sub: "Need help finding qualified candidates?",
           text: "Get professional sourcing, screening and shortlisting support.",
           action: {

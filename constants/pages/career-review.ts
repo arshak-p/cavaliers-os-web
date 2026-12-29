@@ -134,6 +134,7 @@ export const page: PageContent = {
       cards: [
         {
           title: "Single review",
+          plan: true,
           text: "One review of your choice.",
           list: ["Written feedback", "Priority fixes list", "3-day turnaround"],
           price: {
@@ -149,6 +150,7 @@ export const page: PageContent = {
         },
         {
           title: "Review bundle",
+          plan: true,
           text: "CV, LinkedIn and portfolio.",
           list: ["Three reviews", "30-min feedback call", "Before/after checklist"],
           price: {
@@ -166,6 +168,7 @@ export const page: PageContent = {
         },
         {
           title: "Full profile",
+          plan: true,
           text: "Everything employers see.",
           list: ["All seven reviews", "Two feedback calls", "Re-review after changes"],
           price: {

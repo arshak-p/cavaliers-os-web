@@ -276,20 +276,24 @@ export const page: PageContent = {
         {
           icon: "i66f7a7",
           title: "Better attendance visibility",
+          tint: true,
           text: "Know who's working, absent or on leave.",
         },
         {
           icon: "i48cd29",
           title: "Easier leave management",
+          tint: true,
           text: "Keep requests, balances and approvals organised.",
         },
         {
           icon: "i7f7c37",
           title: "Less HR administration",
+          tint: true,
           text: "Reduce manual records and repetitive processes.",
         },
       ],
       eyebrow: "TIME AND ATTENDANCE",
+      titleWidth: 900,
       title: "Attendance and leave that tracks itself",
       lead: [
         "Give HR teams and managers a simpler way to manage working hours, employee availability and time-off requests without spreadsheets or manual follow-ups.",
@@ -301,6 +305,7 @@ export const page: PageContent = {
       id: "features",
       tone: "white",
       eyebrow: "EXPLORE THE SOLUTIONS",
+      titleWidth: 900,
       title: "Time, attendance and leave in one place",
       lead: [
         "From daily attendance to planned time off, keep employee schedules and time records organised.",
@@ -1512,6 +1517,7 @@ export const page: PageContent = {
       type: "ecosystem",
       tone: "cream",
       eyebrow: "CONNECTED WORKFORCE OPERATIONS",
+      titleWidth: 900,
       title: "Attendance and leave data that works across your business",
       lead: [
         "Bring employee time information closer to the HR and workforce processes that depend on it.",
@@ -1561,6 +1567,7 @@ export const page: PageContent = {
       },
     },
     {
+      after: [{ label: "Request a Demo", href: "#apply", variant: "green" }],
       type: "steps",
       tone: "white",
       steps: [
@@ -1586,11 +1593,13 @@ export const page: PageContent = {
         },
       ],
       eyebrow: "HOW IT WORKS",
+      titleWidth: 720,
       title: "Managing employee time doesn't have to be complicated",
     },
     {
       type: "split",
       tone: "cream",
+      titleWidth: 1240,
       title: "Questions about attendance and leave management",
       lead: ["Can’t find what you’re looking for? Our team is happy to help."],
       actions: [
@@ -1666,6 +1675,11 @@ export const page: PageContent = {
       type: "split",
       tone: "white",
       eyebrow: "REQUEST A DEMO",
+      points: [
+        "Explore the relevant product capabilities.",
+        "Discuss your organisation’s workforce needs.",
+        "Understand the proposed implementation options.",
+      ],
       title: "See time and attendance with your team",
       lead: [
         "Tell us about your organisation and the attendance or leave processes you'd like to improve.",

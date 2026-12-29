@@ -62,6 +62,7 @@ export const page: PageContent = {
       side: {
         kind: "form",
         form: {
+          segments: ["Job seeker", "Freelancer", "Both"],
           rows: [
             [
               {

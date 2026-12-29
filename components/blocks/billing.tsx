@@ -25,7 +25,7 @@ export const BillingScope = ({ children, label }: { children: ReactNode; label?:
         >
           <span
             className={cn(
-              "absolute top-1 left-1 size-5 rounded-full bg-white transition-transform",
+              "ease-brand absolute top-1 left-1 size-5 rounded-full bg-white transition-transform duration-[400ms]",
               yearly && "translate-x-6",
             )}
           />
@@ -42,5 +42,11 @@ export const BillingScope = ({ children, label }: { children: ReactNode; label?:
 // Price that follows the surrounding billing switch
 export const PlanPrice = ({ monthly, yearly }: { monthly: string; yearly?: string }) => {
   const isYearly = useContext(BillingContext);
-  return <span>{isYearly && yearly ? yearly : monthly}</span>;
+  const price = isYearly && yearly ? yearly : monthly;
+  // A new key replays the slide-in whenever the price changes
+  return (
+    <span key={price} className="fx-price">
+      {price}
+    </span>
+  );
 };

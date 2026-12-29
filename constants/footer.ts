@@ -429,3 +429,15 @@ export const footerBottom = {
     },
   ] as NavLink[],
 };
+
+// The Home page footer differs: no call to action, its own statement, a motto for the legal links
+export const footerHome = {
+  statement: "Helping people build careers and businesses build teams",
+  text: "A career, talent and workforce technology company connecting professionals with opportunities and helping organisations attract, hire, employ and manage people.",
+  motto:
+    "Build Careers · Discover Opportunities · Attract Talent · Hire People · Employ Globally · Manage Workforces",
+  columns: footerColumns.map((col) => ({
+    ...col,
+    links: col.links.filter((l) => l.label !== "How We Work"),
+  })),
+};

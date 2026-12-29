@@ -9,7 +9,10 @@ export const FinalCtaSection = ({ content }: { content: FinalCtaContent }) => {
   return (
     <section aria-labelledby="final-cta-title" className="bg-white pt-10 pb-16">
       <div className="mx-auto max-w-[1320px] px-6 lg:px-0">
-        <div className="bg-green text-cream relative isolate overflow-hidden rounded-[40px] px-6 py-16 text-center sm:px-14 sm:pt-[122px] sm:pb-[100px]">
+        <div
+          data-grow
+          className="bg-green text-cream relative isolate overflow-hidden rounded-[40px] px-6 py-16 text-center sm:px-14 sm:pt-[122px] sm:pb-[100px]"
+        >
           <div
             aria-hidden="true"
             className="absolute inset-0 -z-10 bg-[radial-gradient(40%_55%_at_50%_45%,rgba(237,172,38,.32),transparent_70%)]"
@@ -21,7 +24,7 @@ export const FinalCtaSection = ({ content }: { content: FinalCtaContent }) => {
           <span id="final-cta-title" className="sr-only">
             {content.title}
           </span>
-          <div className="mx-auto max-w-[900px]">
+          <div className="mx-auto max-w-[820px]">
             <Heading
               size="display"
               lines={[content.title]}
@@ -33,14 +36,16 @@ export const FinalCtaSection = ({ content }: { content: FinalCtaContent }) => {
           <p className="mx-auto mt-6 mb-0 max-w-[640px] text-[19px] leading-[1.6] text-[#C9D6C3]">
             {content.text}
           </p>
-          <ul className="m-0 mx-auto mt-[44px] flex max-w-[1080px] list-none flex-col gap-4 p-0 sm:flex-row sm:justify-center">
+          <ul className="m-0 mx-auto mt-[44px] flex max-w-[1076px] list-none flex-col gap-4 p-0 sm:flex-row sm:justify-center">
             {content.audiences.map((a, i) => (
-              <li key={a.kicker} className="flex-1">
+              <li data-notilt key={a.kicker} className="flex-1">
                 <Link
                   href={a.href}
                   className={cn(
-                    "group flex items-center justify-between gap-4 rounded-[18px] px-[22px] py-[18px] text-left transition-[transform,translate,scale,rotate,background-color] duration-500 hover:-translate-y-1",
-                    i === 0 ? "bg-yellow text-green" : "text-cream bg-white/12 hover:bg-white/18",
+                    "group flex items-center justify-between gap-4 rounded-3xl px-6 py-[22px] text-left transition-[background-color,box-shadow] duration-500 hover:shadow-[0_40px_70px_-40px_rgba(11,82,36,.55)]",
+                    i === 0 && "bg-yellow text-green",
+                    i === 1 && "bg-cream text-green",
+                    i === 2 && "text-cream border border-white/25 hover:bg-white/10",
                   )}
                 >
                   <span>

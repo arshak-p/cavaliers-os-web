@@ -70,6 +70,7 @@ export const page: PageContent = {
       layout: "bento",
       cards: [
         {
+          photo: "/assets/images/people/p1.jpg",
           title: "Employers come to you",
           text: "Approved profiles are visible to vetted companies hiring across Africa, Europe and North America.",
           span: 4,
@@ -105,6 +106,7 @@ export const page: PageContent = {
           span: 3,
         },
         {
+          photo: "/assets/images/photos/in2.jpg",
           title: "Track every application",
           text: "One dashboard for applications, interviews and offers.",
           span: 3,

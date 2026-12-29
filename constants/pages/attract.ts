@@ -70,16 +70,19 @@ export const page: PageContent = {
         {
           num: "01",
           title: "The right people never see the ad",
+          tint: true,
           text: "Strong candidates are busy in their current jobs. Generic job boards rarely reach them.",
         },
         {
           num: "02",
           title: "Volume without fit",
+          tint: true,
           text: "Hundreds of applications arrive, and only a handful match what you need.",
         },
         {
           num: "03",
           title: "Starting from zero every time",
+          tint: true,
           text: "Each new vacancy begins with an empty list, even if you met great people last quarter.",
         },
       ],

@@ -145,20 +145,24 @@ export const page: PageContent = {
         {
           icon: "i24bf81",
           title: "Less administrative work",
+          tint: true,
           text: "Replace scattered documents and manual follow-ups with organised workflows.",
         },
         {
           icon: "i893406",
           title: "A better employee experience",
+          tint: true,
           text: "Give employees clear information and expectations at every stage.",
         },
         {
           icon: "i149ad4",
           title: "Nothing gets overlooked",
+          tint: true,
           text: "Keep responsibilities, deadlines and outstanding activities visible.",
         },
       ],
       eyebrow: "THE VALUE",
+      titleWidth: 900,
       title: "A better employee experience shouldn't create more work for HR",
       lead: [
         "From the moment someone accepts an offer to the day they leave, make every step easier for the people managing the process and the employees going through it.",
@@ -170,6 +174,7 @@ export const page: PageContent = {
       id: "features",
       tone: "white",
       eyebrow: "OUR EMPLOYEE LIFECYCLE SOLUTIONS",
+      titleWidth: 900,
       title: "From offer letter to last day",
       lead: [
         "Whether someone's joining, changing roles or leaving, keep the people, documents and processes involved organised.",
@@ -565,6 +570,7 @@ export const page: PageContent = {
       type: "productTabs",
       tone: "white",
       eyebrow: "HR & MANAGER COORDINATION",
+      titleWidth: 900,
       title: "Everyone knows their part in each new start",
       lead: [
         "Onboarding involves more than HR. Give managers, operations teams and new employees a clearer way to work together.",
@@ -941,6 +947,7 @@ export const page: PageContent = {
       type: "ecosystem",
       tone: "white",
       eyebrow: "CONNECTED HR & WORKFORCE MANAGEMENT",
+      titleWidth: 900,
       title: "Employee information that stays useful beyond onboarding",
       lead: [
         "With Cavaliers OS, employee lifecycle management is designed to work alongside the wider HR and workforce management suite.",
@@ -984,6 +991,7 @@ export const page: PageContent = {
       },
     },
     {
+      after: [{ label: "Request a Demo", href: "#apply", variant: "green" }],
       type: "steps",
       tone: "cream",
       steps: [
@@ -1009,11 +1017,13 @@ export const page: PageContent = {
         },
       ],
       eyebrow: "HOW IT WORKS",
+      titleWidth: 720,
       title: "Get new hires started without getting buried in admin",
     },
     {
       type: "split",
       tone: "white",
+      titleWidth: 1240,
       title: "Common questions",
       lead: ["Can’t find what you’re looking for? Our team is happy to help."],
       actions: [
@@ -1089,6 +1099,11 @@ export const page: PageContent = {
       type: "split",
       tone: "cream",
       eyebrow: "REQUEST A DEMO",
+      points: [
+        "Explore the relevant product capabilities.",
+        "Discuss your organisation’s workforce needs.",
+        "Understand the proposed implementation options.",
+      ],
       title: "Let's make employee transitions easier",
       lead: ["Tell us about your organisation and the HR processes you'd like to improve."],
       side: {

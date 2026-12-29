@@ -50,15 +50,20 @@ function toneOf(block: PageBlock | undefined): Tone | "free" {
   return block.tone;
 }
 
-// Vertical rhythm  (.sec): 96px padding, 64px for the closing call to action
+// Vertical rhythm (.sec): 96px padding, 64px on phones and for the closing call to action
 function padTop(block: PageBlock, prev: PageBlock | undefined): string {
-  if (block.type === "cta") return "pt-16";
   const tone = toneOf(block);
   const before = toneOf(prev);
-  if (before === "free") return prev?.type === "hero" ? "pt-8" : "pt-24";
-  if (tone === "green") return "pt-0";
+  if ("spaced" in block && block.spaced) return "pt-16 min-[701px]:pt-24";
+  // the closing call to action is a tight section, flush after a white one
+  if (block.type === "cta") return before === "white" ? "pt-0" : "pt-16";
+  // only a white section closes up under the hero
+  if (before === "free")
+    return prev?.type === "hero" && !prev.dark && tone === "white"
+      ? "pt-8"
+      : "pt-16 min-[701px]:pt-24";
   if (tone === before) return "pt-0";
-  return "pt-24";
+  return "pt-16 min-[701px]:pt-24";
 }
 
 function renderBody(block: PageBlock, slug: string) {
@@ -156,7 +161,7 @@ export const PageRenderer = async ({ page }: { page: PageContent }) => {
       {matchJobs && <LayoutMatch jobs={matchJobs} />}
       {page.blocks.map((block, i) => {
         const key = `${block.type}-${i}`;
-        if (block.type === "hero") return <HeroBlock key={key} block={block} />;
+        if (block.type === "hero") return <HeroBlock key={key} block={block} slug={page.slug} />;
         if (block.type === "marquee") return <MarqueeStrip key={key} block={block} />;
         if (block.type === "note") return <Note key={key} block={block} />;
         if (block.type === "layout")
@@ -179,8 +184,7 @@ export const PageRenderer = async ({ page }: { page: PageContent }) => {
             key={key}
             id={id}
             className={cn(
-              "pb-24",
-              block.type === "cta" && "pb-16",
+              block.type === "cta" ? "pb-16" : "pb-16 min-[701px]:pb-24",
               tone !== "free" && sectionClass[tone],
               padTop(block, prev),
             )}

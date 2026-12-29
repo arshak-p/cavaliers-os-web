@@ -108,9 +108,30 @@ function Side({ block, slug }: { block: SplitData; slug: string }) {
 // the right
 export const SplitBlock = ({ block, slug }: { block: SplitData; slug: string }) => {
   return (
-    <div className="grid items-start gap-12 lg:grid-cols-[.9fr_1.1fr] lg:gap-[70px]">
+    <div className="grid items-start gap-[70px] lg:grid-cols-[.9fr_1.1fr]">
       <div className="min-w-0 lg:sticky lg:top-[130px]">
-        <BlockHead header={block} tone={block.tone} withActions />
+        <BlockHead stacked header={block} tone={block.tone} withActions />
+        {block.points?.map((point) => (
+          <div key={point} className="wk-pt">
+            <span className="ck">
+              <svg
+                width="15"
+                height="15"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.4"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+                className="text-sage"
+              >
+                <path d="M20 6 9 17l-5-5" />
+              </svg>
+            </span>
+            {point}
+          </div>
+        ))}
         {block.image && (
           <div className="relative mt-10 h-[300px] overflow-hidden rounded-[26px] bg-[#cfdcc9]">
             <Image src={block.image} alt="" fill sizes="520px" className="object-cover" />

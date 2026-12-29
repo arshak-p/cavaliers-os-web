@@ -3,13 +3,15 @@
 import { useMemo, useState } from "react";
 import { Avatar } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
+import { ArrowUpRight } from "@/components/ui/icon";
 import { Modal } from "@/components/ui/modal";
 import { useToast } from "@/components/ui/toast";
 import { cn } from "@/lib/utils";
 import type { DirectoryItem, DirectorySpec } from "@/types/directory";
+import { SelectMenu } from "@/components/ui/select-menu";
 
 const pillClass =
-  "border-line text-green cursor-pointer rounded-full border bg-white px-[18px] py-2.5 text-[14.5px] font-medium transition-colors";
+  "border-line text-green cursor-pointer rounded-full border bg-white px-[18px] py-2.5 text-[14.5px] font-medium pill-fill";
 
 function Tags({ tags }: { tags: string[] }) {
   return (
@@ -70,9 +72,10 @@ function Card({ item, onOpen }: { item: DirectoryItem; onOpen: () => void }) {
             <button
               type="button"
               onClick={onOpen}
-              className="text-green cursor-pointer font-semibold"
+              className="text-green inline-flex cursor-pointer items-center gap-1 font-semibold"
             >
-              Details &amp; apply →
+              Details &amp; apply
+              <ArrowUpRight size={14} />
             </button>
           </div>
         </>
@@ -185,7 +188,8 @@ export const Directory = ({ spec, items }: { spec: DirectorySpec; items: Directo
           />
         </label>
         {spec.selects.map((s) => (
-          <select
+          <SelectMenu
+            filter
             key={s.key}
             aria-label={s.options[0]?.label}
             value={selects[s.key] ?? ""}
@@ -197,7 +201,7 @@ export const Directory = ({ spec, items }: { spec: DirectorySpec; items: Directo
                 {o.label}
               </option>
             ))}
-          </select>
+          </SelectMenu>
         ))}
       </div>
       <div className="mb-5 flex flex-wrap gap-2.5" role="group" aria-label="Category">
@@ -210,7 +214,7 @@ export const Directory = ({ spec, items }: { spec: DirectorySpec; items: Directo
               type="button"
               aria-pressed={on}
               onClick={() => setPill(value)}
-              className={cn(pillClass, on && "bg-green border-green text-white")}
+              className={cn(pillClass, on && "bg-green border-green text-cream")}
             >
               {p}
             </button>
@@ -221,7 +225,10 @@ export const Directory = ({ spec, items }: { spec: DirectorySpec; items: Directo
         <b className="text-green">{shown.length}</b> {spec.count}
       </p>
       {shown.length ? (
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div
+          key={JSON.stringify([pill, selects, query])}
+          className="tcards-in grid gap-5 sm:grid-cols-2 lg:grid-cols-3"
+        >
           {shown.map((it) => (
             <Card key={it.id} item={it} onOpen={() => setOpen(it)} />
           ))}

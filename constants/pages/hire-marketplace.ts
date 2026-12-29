@@ -114,6 +114,8 @@ export const page: PageContent = {
     {
       type: "talentShowcase",
       tone: "white",
+      footnote:
+        "Verification badges reflect completed checks only. Not every marketplace profile is vetted by default.",
       eyebrow: "MEET THE TALENT",
       title: "Meet the people behind great work",
       lead: ["Real professionals. Demonstrated skills. Portfolios you can explore."],

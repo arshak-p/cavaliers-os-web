@@ -65,20 +65,24 @@ export const page: PageContent = {
         {
           icon: "i893406",
           title: "Simpler people management",
+          tint: true,
           text: "Keep employee records, requests and HR processes organised.",
         },
         {
           icon: "i0177c0",
           title: "Better workforce operations",
+          tint: true,
           text: "Manage attendance, payroll, tasks and employee performance.",
         },
         {
           icon: "id89e2e",
           title: "A better employee experience",
+          tint: true,
           text: "Give employees access to the information and tools they need.",
         },
       ],
       eyebrow: "WHO WE ARE",
+      titleWidth: 900,
       title: "Why we built Cavaliers OS WORK",
       lead: [
         "We help businesses manage their people, payroll, performance and everyday workforce operations from one platform.",
@@ -102,26 +106,31 @@ export const page: PageContent = {
         {
           icon: "i24cfea",
           title: "People deserve better work experiences",
+          tint: true,
           text: "Employees should have the support and tools they need to thrive.",
         },
         {
           icon: "ic2e545",
           title: "Managing people should be simple",
+          tint: true,
           text: "HR processes shouldn't slow down the people they're meant to support.",
         },
         {
           icon: "i893406",
           title: "Great teams need clear direction",
+          tint: true,
           text: "Employees perform better when responsibilities and expectations are clear.",
         },
         {
           icon: "id89e2e",
           title: "Businesses need room to grow",
+          tint: true,
           text: "Workforce systems should support growth without adding unnecessary complexity.",
         },
         {
           icon: "iecd9a7",
           title: "Trust matters",
+          tint: true,
           text: "Employee information and business records deserve responsible management.",
         },
       ],
@@ -135,6 +144,7 @@ export const page: PageContent = {
       type: "productTabs",
       tone: "white",
       eyebrow: "WHAT WE DO",
+      titleWidth: 900,
       title: "HR, payroll and projects in one system",
       lead: [
         "From everyday HR administration to payroll and performance, Cavaliers OS WORK brings the tools businesses need into one workforce management platform.",
@@ -558,31 +568,37 @@ export const page: PageContent = {
         {
           icon: "i127047",
           title: "Startups & small businesses",
+          tint: true,
           text: "Organise employee records and everyday people operations.",
         },
         {
           icon: "i5b37d4",
           title: "Growing companies",
+          tint: true,
           text: "Manage payroll, attendance, approvals and team responsibilities.",
         },
         {
           icon: "i61f0c3",
           title: "Large organisations",
+          tint: true,
           text: "Coordinate HR processes, departments, performance and workforce information.",
         },
         {
           icon: "i893406",
           title: "HR & people teams",
+          tint: true,
           text: "Reduce repetitive administration and improve employee support.",
         },
         {
           icon: "ia1aaca",
           title: "Managers & business leaders",
+          tint: true,
           text: "Gain better visibility into people, projects and performance.",
         },
         {
           icon: "iecd9a7",
           title: "Distributed & global teams",
+          tint: true,
           text: "Explore solutions for managing workforce operations across locations.",
         },
       ],
@@ -596,6 +612,7 @@ export const page: PageContent = {
       type: "statement",
       tone: "white",
       eyebrow: "THE PEOPLE BEHIND THE PLATFORM",
+      titleWidth: 900,
       title: "A team that understands the work behind every business",
       lead: [
         "Cavaliers OS WORK is being built by people focused on solving practical workforce challenges through technology, product development and business expertise.",

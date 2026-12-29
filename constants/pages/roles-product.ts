@@ -63,6 +63,7 @@ export const page: PageContent = {
         {
           icon: "i7595b6",
           title: "Product manager",
+          tint: true,
           text: "Junior to principal level, full-time or contract.",
           link: {
             label: "Hire now",
@@ -72,6 +73,7 @@ export const page: PageContent = {
         {
           icon: "ia1aaca",
           title: "Senior / group PM",
+          tint: true,
           text: "Junior to principal level, full-time or contract.",
           link: {
             label: "Hire now",
@@ -81,6 +83,7 @@ export const page: PageContent = {
         {
           icon: "icfb6f0",
           title: "Product designer",
+          tint: true,
           text: "Junior to principal level, full-time or contract.",
           link: {
             label: "Hire now",
@@ -90,6 +93,7 @@ export const page: PageContent = {
         {
           icon: "i99789d",
           title: "UX researcher",
+          tint: true,
           text: "Junior to principal level, full-time or contract.",
           link: {
             label: "Hire now",
@@ -99,6 +103,7 @@ export const page: PageContent = {
         {
           icon: "i24cfea",
           title: "UI designer",
+          tint: true,
           text: "Junior to principal level, full-time or contract.",
           link: {
             label: "Hire now",
@@ -108,6 +113,7 @@ export const page: PageContent = {
         {
           icon: "i149ad4",
           title: "Product analyst",
+          tint: true,
           text: "Junior to principal level, full-time or contract.",
           link: {
             label: "Hire now",
@@ -117,6 +123,7 @@ export const page: PageContent = {
         {
           icon: "i893406",
           title: "Product marketing manager",
+          tint: true,
           text: "Junior to principal level, full-time or contract.",
           link: {
             label: "Hire now",
@@ -126,6 +133,7 @@ export const page: PageContent = {
         {
           icon: "i016f3d",
           title: "Head of product",
+          tint: true,
           text: "Junior to principal level, full-time or contract.",
           link: {
             label: "Hire now",

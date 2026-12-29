@@ -31,6 +31,7 @@ export const page: PageContent = {
       side: {
         kind: "form",
         form: {
+          segments: ["I’m hiring", "I’m a professional", "Partnership"],
           rows: [
             [
               {

@@ -230,20 +230,24 @@ export const page: PageContent = {
         {
           icon: "ibb9987",
           title: "Simpler global payroll",
+          tint: true,
           text: "Manage payroll information across countries from one place.",
         },
         {
           icon: "i471246",
           title: "More flexible payments",
+          tint: true,
           text: "Coordinate employee and contractor payments in supported currencies.",
         },
         {
           icon: "i7b79ad",
           title: "Better compliance oversight",
+          tint: true,
           text: "Keep statutory requirements, deadlines and records organised.",
         },
       ],
       eyebrow: "THE VALUE",
+      titleWidth: 900,
       title: "Managing an international team shouldn't mean managing more complexity",
       lead: [
         "Bring international payroll, payment records and country-specific obligations together, with less administrative work for your HR and finance teams.",
@@ -854,6 +858,8 @@ export const page: PageContent = {
     },
     {
       type: "spotlight",
+      footnote:
+        "Supported calculations, filing and remittance functionality will be confirmed per jurisdiction before launch.",
       tone: "cream",
       eyebrow: "STATUTORY COMPLIANCE & REMITTANCES",
       title: "Keep statutory obligations from becoming a payroll burden",
@@ -1431,6 +1437,7 @@ export const page: PageContent = {
       type: "ecosystem",
       tone: "white",
       eyebrow: "CONNECTED GLOBAL WORKFORCE MANAGEMENT",
+      titleWidth: 900,
       title: "Your international payroll should work with the rest of your business",
       lead: [
         "Keep payroll connected to the employee information, workforce processes and global employment services that support your organisation.",
@@ -1488,6 +1495,7 @@ export const page: PageContent = {
     {
       type: "split",
       tone: "cream",
+      titleWidth: 1240,
       title: "Questions about global payroll & workforce compliance",
       lead: ["Can’t find what you’re looking for? Our team is happy to help."],
       actions: [
@@ -1567,6 +1575,11 @@ export const page: PageContent = {
       type: "split",
       tone: "white",
       eyebrow: "REQUEST A DEMO",
+      points: [
+        "Discuss the countries where your team works.",
+        "Explore payroll and payment requirements.",
+        "Understand suitable workforce and compliance arrangements.",
+      ],
       title: "Let's make managing international payroll easier",
       lead: [
         "Tell us where your team works and what you need help managing. We'll discuss the payroll, payment and compliance solutions relevant to your organisation.",

@@ -1,5 +1,11 @@
 @import "tailwindcss";
 @import "./effects.css";
+@import "./dropdown.css";
+@import "./ai-plans.css";
+@import "./project-detail.css";
+@import "./cursor.css";
+@import "./hero-panel.css";
+@import "./touch.css";
 @import "./auth.css";
 @import "./mock.css";
 @import "./boards.css";
@@ -22,6 +28,13 @@
 }
 
 /* Map the tokens into the Tailwind theme */
+/* the design stacks its layouts at 700px and 1060px */
+@theme {
+  --breakpoint-sm: 701px;
+  --breakpoint-md: 701px;
+  --breakpoint-lg: 1061px;
+}
+
 @theme inline {
   --color-green: var(--g);
   --color-green-hover: var(--g2);
@@ -35,6 +48,14 @@
   --container-content: var(--w);
   --ease-brand: var(--ease);
   --font-sans: var(--font-outfit), system-ui, sans-serif;
+
+  /* the small Tailwind sizes must not bring their own line height either */
+  --text-xs--line-height: normal;
+  --text-sm--line-height: normal;
+  --text-base--line-height: normal;
+  --text-lg--line-height: normal;
+  --text-xl--line-height: normal;
+  --text-2xl--line-height: normal;
 
   /* Type scale (.h1,.h2,.lead,.eyb) */
   --text-display: clamp(42px, 6.2vw, 82px);
@@ -70,6 +91,8 @@ body {
   background: #fff;
   color: var(--ink);
   font-family: var(--font-outfit), system-ui, sans-serif;
+  /* as in the design, text keeps the font's own line height unless a rule sets one */
+  line-height: normal;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
 }
@@ -88,5 +111,15 @@ body {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+}
+
+/* every heading is semibold unless a class says otherwise, as in the design */
+@layer base {
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-weight: 600;
   }
 }

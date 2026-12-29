@@ -63,6 +63,7 @@ export const page: PageContent = {
         {
           icon: "ia769e1",
           title: "Backend engineer",
+          tint: true,
           text: "Junior to principal level, full-time or contract.",
           link: {
             label: "Hire now",
@@ -72,6 +73,7 @@ export const page: PageContent = {
         {
           icon: "i2554ca",
           title: "Frontend engineer",
+          tint: true,
           text: "Junior to principal level, full-time or contract.",
           link: {
             label: "Hire now",
@@ -81,6 +83,7 @@ export const page: PageContent = {
         {
           icon: "i7ad64d",
           title: "Full-stack engineer",
+          tint: true,
           text: "Junior to principal level, full-time or contract.",
           link: {
             label: "Hire now",
@@ -90,6 +93,7 @@ export const page: PageContent = {
         {
           icon: "i94e7e0",
           title: "Mobile engineer",
+          tint: true,
           text: "Junior to principal level, full-time or contract.",
           link: {
             label: "Hire now",
@@ -99,6 +103,7 @@ export const page: PageContent = {
         {
           icon: "ie80c45",
           title: "DevOps engineer",
+          tint: true,
           text: "Junior to principal level, full-time or contract.",
           link: {
             label: "Hire now",
@@ -108,6 +113,7 @@ export const page: PageContent = {
         {
           icon: "i7f7c37",
           title: "Cloud engineer",
+          tint: true,
           text: "Junior to principal level, full-time or contract.",
           link: {
             label: "Hire now",
@@ -117,6 +123,7 @@ export const page: PageContent = {
         {
           icon: "id79c73",
           title: "Site reliability engineer",
+          tint: true,
           text: "Junior to principal level, full-time or contract.",
           link: {
             label: "Hire now",
@@ -126,6 +133,7 @@ export const page: PageContent = {
         {
           icon: "i24bf81",
           title: "Security engineer",
+          tint: true,
           text: "Junior to principal level, full-time or contract.",
           link: {
             label: "Hire now",
@@ -135,6 +143,7 @@ export const page: PageContent = {
         {
           icon: "i57bd25",
           title: "QA / test engineer",
+          tint: true,
           text: "Junior to principal level, full-time or contract.",
           link: {
             label: "Hire now",
@@ -144,6 +153,7 @@ export const page: PageContent = {
         {
           icon: "i893406",
           title: "Engineering manager",
+          tint: true,
           text: "Junior to principal level, full-time or contract.",
           link: {
             label: "Hire now",

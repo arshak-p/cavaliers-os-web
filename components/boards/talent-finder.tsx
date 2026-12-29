@@ -9,6 +9,7 @@ import { findTalentPage } from "@/constants/boards";
 import { cn } from "@/lib/utils";
 import type { FinderJob, FinderTalent } from "@/types/board";
 import { FilterGlyph, GridGlyph, SearchGlyph, SparkGlyph } from "./icons";
+import { SelectMenu } from "@/components/ui/select-menu";
 
 type Mode = "browse" | "match";
 type Sort = "rt" | "lo" | "hi";
@@ -426,7 +427,7 @@ export const TalentFinder = ({ talent, jobs }: { talent: FinderTalent[]; jobs: F
                     ? `${rows.length} freelancers ranked for “${job.title}”`
                     : `${rows.length} freelancer${rows.length === 1 ? "" : "s"} found`}
                 </span>
-                <select
+                <SelectMenu
                   aria-label="Sort freelancers"
                   value={sort}
                   onChange={(e) => setSort(e.target.value as Sort)}
@@ -437,7 +438,7 @@ export const TalentFinder = ({ talent, jobs }: { talent: FinderTalent[]; jobs: F
                   <option value="fit" hidden>
                     Best Fit
                   </option>
-                </select>
+                </SelectMenu>
               </div>
 
               <div className="ft-cards" hidden={!showCards}>

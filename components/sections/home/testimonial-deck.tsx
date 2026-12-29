@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useCallback, useRef, useState, type PointerEvent } from "react";
+import { useCallback, useLayoutEffect, useRef, useState, type PointerEvent } from "react";
 import { cn } from "@/lib/utils";
 import type { Testimonial } from "@/types/home";
 
@@ -12,28 +12,47 @@ interface Pose {
   z: number;
 }
 
-// Stable pseudo-random number in [-1, 1] so server and client agree on the starting layout
+interface Size {
+  w: number;
+  h: number;
+}
+
+// Stable pseudo-random number in [-0.5, 0.5] for a card and a shuffle round
 function noise(i: number, seed: number) {
   const v = Math.sin(i * 12.9898 + seed * 78.233) * 43758.5453;
-  return (v - Math.floor(v)) * 2 - 1;
+  return v - Math.floor(v) - 0.5;
 }
 
-function fan(count: number, seed: number): Pose[] {
-  return Array.from({ length: count }, (_, i) => ({
-    x: Math.round(noise(i, seed) * 190),
-    y: Math.round(noise(i + 40, seed) * 70),
-    r: Math.round(noise(i + 80, seed) * 13),
-    z: i + 1,
-  }));
+const clamp = (v: number, min: number, max: number) => Math.max(min, Math.min(max, v));
+
+// Cards spread over the whole desk in rows, each a little off its spot and tilted
+function scatter(cards: Size[], desk: Size, seed: number): Pose[] {
+  const count = cards.length;
+  const cols = Math.min(count, count > 6 ? 5 : 3);
+  const rows = Math.ceil(count / cols);
+  return cards.map((card, i) => {
+    const cx = (((i % cols) + 0.5) / cols) * desk.w;
+    const cy = 70 + ((Math.floor(i / cols) + 0.5) / rows) * (desk.h - 90);
+    return {
+      x: clamp(cx - card.w / 2 + noise(i, seed) * 90, 18, desk.w - card.w - 18),
+      y: clamp(cy - card.h / 2 + noise(i + 40, seed) * 60, 64, desk.h - card.h - 18),
+      r: noise(i + 80, seed) * 18,
+      z: i + 1,
+    };
+  });
 }
 
-function pile(count: number): Pose[] {
-  return Array.from({ length: count }, (_, i) => ({
-    x: (i % 3) * 4 - 4,
-    y: i * 3 - count * 1.5,
-    r: ((i % 3) - 1) * 1.6,
-    z: i + 1,
-  }));
+// One neat pile in the middle
+function pile(cards: Size[], desk: Size): Pose[] {
+  return cards.map((card, i) => {
+    const side = i % 2 ? 1 : -1;
+    return {
+      x: desk.w / 2 - card.w / 2 + side * i * 3,
+      y: desk.h / 2 - card.h / 2 + 20 - i * 3,
+      r: side * (2 + i * 0.6),
+      z: i + 1,
+    };
+  });
 }
 
 const toneClass = {
@@ -48,78 +67,76 @@ function Card({ item }: { item: Testimonial }) {
   return (
     <figure
       className={cn(
-        "m-0 flex h-full flex-col gap-6 rounded-[28px] p-7 shadow-[0_24px_60px_-28px_rgba(11,82,36,.35)] sm:p-10 md:flex-row md:gap-12 md:px-11",
+        "m-0 flex h-full flex-col rounded-[28px] px-[30px] pt-7 pb-[26px] shadow-[0_18px_40px_-24px_rgba(11,82,36,.45)]",
         toneClass[item.tone],
       )}
     >
-      <div className="flex flex-col md:flex-[1.05]">
-        <p
-          className={cn(
-            "m-0 text-xs font-semibold tracking-[0.12em]",
-            sage ? "text-cream" : gold ? "text-green" : "text-sage",
-          )}
-        >
-          {item.tag}
-        </p>
-        <span
-          aria-hidden="true"
-          className={cn(
-            "mt-1.5 text-[90px] leading-[0.9] font-semibold",
-            gold ? "text-green" : "text-yellow",
-          )}
-        >
-          “
-        </span>
-        <blockquote
-          className={cn(
-            "m-0 text-[24px] leading-[1.15] font-semibold tracking-[-0.02em] md:text-[30px]",
-            sage ? "text-white" : "text-green",
-          )}
-        >
-          {item.headline}
-        </blockquote>
-      </div>
-      <div className="flex flex-col md:flex-1 md:pt-7">
-        <p
-          className={cn(
-            "m-0 text-[16.5px] leading-[1.65]",
-            sage ? "text-[#EEF3EC]" : gold ? "text-[#2E4A20]" : "text-muted",
-          )}
-        >
-          {item.text}
-        </p>
-        <figcaption className="mt-auto flex items-center gap-3 pt-6">
-          <Image
-            src={item.image}
-            alt=""
-            width={44}
-            height={44}
-            className="size-11 rounded-full object-cover"
-          />
-          <span>
-            <b className={cn("block text-[15px]", sage ? "text-white" : "text-green")}>
-              {item.name}
-            </b>
-            <span
-              className={cn(
-                "text-[13px]",
-                sage ? "text-[#DCE6D7]" : gold ? "text-[#2E4A20]" : "text-muted",
-              )}
-            >
-              {item.role}
-            </span>
+      <p
+        className={cn(
+          "m-0 text-xs font-semibold tracking-[0.12em]",
+          sage ? "text-cream" : gold ? "text-green" : "text-sage",
+        )}
+      >
+        {item.tag}
+      </p>
+      <span
+        aria-hidden="true"
+        className={cn(
+          "mt-0.5 text-[60px] leading-[0.9] font-semibold",
+          gold ? "text-green" : "text-yellow",
+        )}
+      >
+        “
+      </span>
+      <blockquote
+        className={cn(
+          "m-0 text-[22px] leading-[1.2] font-semibold tracking-[-0.02em]",
+          sage ? "text-white" : "text-green",
+        )}
+      >
+        {item.headline}
+      </blockquote>
+      <p
+        className={cn(
+          "m-0 mt-3 text-[14.5px] leading-[1.6]",
+          sage ? "text-[#EEF3EC]" : gold ? "text-[#2E4A20]" : "text-muted",
+        )}
+      >
+        {item.text}
+      </p>
+      <figcaption className="mt-auto flex items-center gap-3 pt-[18px]">
+        <Image
+          src={item.image}
+          alt=""
+          width={44}
+          height={44}
+          className="size-11 rounded-full object-cover"
+        />
+        <span>
+          <b className={cn("block text-[15px]", sage ? "text-white" : "text-green")}>{item.name}</b>
+          <span
+            className={cn(
+              "text-[13px]",
+              sage ? "text-[#DCE6D7]" : gold ? "text-[#2E4A20]" : "text-muted",
+            )}
+          >
+            {item.role}
           </span>
-        </figcaption>
-      </div>
+        </span>
+      </figcaption>
     </figure>
   );
 }
 
+const DESK_BUTTON =
+  "text-green border-green hover:bg-green cursor-pointer rounded-full border-[1.5px] bg-white px-4 py-[8px] text-sm leading-[19px] font-semibold transition-colors hover:text-white";
+
 // A desk of testimonial cards you can drag, throw, shuffle or stack (wide screens)
 export const TestimonialDeck = ({ items }: { items: Testimonial[] }) => {
-  const [poses, setPoses] = useState<Pose[]>(() => fan(items.length, 1));
-  const [seed, setSeed] = useState(1);
+  const desk = useRef<HTMLDivElement>(null);
+  const [poses, setPoses] = useState<Pose[]>([]);
   const [dragging, setDragging] = useState<number | null>(null);
+  const seed = useRef(1);
   const drag = useRef<{
     index: number;
     px: number;
@@ -133,13 +150,44 @@ export const TestimonialDeck = ({ items }: { items: Testimonial[] }) => {
   const raf = useRef(0);
   const top = useRef(items.length + 1);
 
-  const shuffle = useCallback(() => {
-    const next = seed + 1;
-    setSeed(next);
-    setPoses(fan(items.length, next));
-  }, [items.length, seed]);
+  const measure = useCallback(() => {
+    const el = desk.current;
+    if (!el || !el.clientWidth) return null;
+    const cards = Array.from(el.querySelectorAll<HTMLElement>("li"), (li) => ({
+      w: li.offsetWidth,
+      h: li.offsetHeight,
+    }));
+    return { cards, size: { w: el.clientWidth, h: el.clientHeight } };
+  }, []);
 
-  const stack = useCallback(() => setPoses(pile(items.length)), [items.length]);
+  const shuffle = useCallback(() => {
+    const m = measure();
+    if (!m) return;
+    seed.current += 1;
+    setPoses(scatter(m.cards, m.size, seed.current));
+  }, [measure]);
+
+  const stack = useCallback(() => {
+    const m = measure();
+    if (m) setPoses(pile(m.cards, m.size));
+  }, [measure]);
+
+  // Cards need their real size before they can be laid out; redo it when the desk changes width
+  useLayoutEffect(() => {
+    const el = desk.current;
+    if (!el) return;
+    const lay = () => {
+      const m = measure();
+      if (m) setPoses(scatter(m.cards, m.size, seed.current));
+    };
+    lay();
+    const watcher = new ResizeObserver(lay);
+    watcher.observe(el);
+    return () => {
+      watcher.disconnect();
+      cancelAnimationFrame(raf.current);
+    };
+  }, [measure]);
 
   function down(e: PointerEvent<HTMLLIElement>, index: number) {
     cancelAnimationFrame(raf.current);
@@ -175,22 +223,24 @@ export const TestimonialDeck = ({ items }: { items: Testimonial[] }) => {
     const d = drag.current;
     drag.current = null;
     setDragging(null);
-    if (!d) return;
+    const m = measure();
+    if (!d || !m) return;
     let { vx, vy } = d;
+    const card = m.cards[d.index];
+    // A thrown card slides on and bounces off the edges of the desk
     const step = () => {
-      vx *= 0.92;
-      vy *= 0.92;
+      vx *= 0.94;
+      vy *= 0.94;
       if (Math.abs(vx) + Math.abs(vy) < 0.6) return;
       setPoses((p) =>
-        p.map((pose, i) =>
-          i === d.index
-            ? {
-                ...pose,
-                x: Math.max(-420, Math.min(420, pose.x + vx)),
-                y: Math.max(-180, Math.min(180, pose.y + vy)),
-              }
-            : pose,
-        ),
+        p.map((pose, i) => {
+          if (i !== d.index) return pose;
+          const x = clamp(pose.x + vx, -card.w * 0.35, m.size.w - card.w * 0.65);
+          const y = clamp(pose.y + vy, 40, m.size.h - card.h * 0.6);
+          if (x !== pose.x + vx) vx *= -0.6;
+          if (y !== pose.y + vy) vy *= -0.6;
+          return { ...pose, x, y };
+        }),
       );
       raf.current = requestAnimationFrame(step);
     };
@@ -207,28 +257,25 @@ export const TestimonialDeck = ({ items }: { items: Testimonial[] }) => {
         ))}
       </ul>
 
-      <div className="bg-cream relative hidden overflow-hidden rounded-[36px] border border-[#EFE9D6] bg-[radial-gradient(rgba(11,82,36,.12)_1px,transparent_1.2px)] [background-size:22px_22px] md:block">
-        <div className="relative z-[100] flex items-center justify-between p-5">
-          <span className="text-green border-line rounded-full border bg-white px-3.5 py-2 text-xs font-medium">
+      <div
+        ref={desk}
+        data-notilt
+        className="bg-cream relative hidden h-[680px] overflow-hidden rounded-[32px] border border-[#EEE9D6] bg-[radial-gradient(circle,rgba(11,82,36,.13)_1.2px,transparent_1.3px)] [background-size:26px_26px] shadow-[inset_0_2px_30px_rgba(11,82,36,.05)] md:block"
+      >
+        <div className="pointer-events-none absolute inset-x-5 top-[18px] z-[2000] flex items-center justify-between">
+          <span className="text-green border-line rounded-full border bg-white/85 px-3.5 py-2 text-[13.5px] leading-[18px] font-medium backdrop-blur-md">
             Drag, throw or pinch the cards
           </span>
-          <span className="flex gap-2">
-            {[
-              ["Shuffle", shuffle],
-              ["Stack", stack],
-            ].map(([label, fn]) => (
-              <button
-                key={label as string}
-                type="button"
-                onClick={fn as () => void}
-                className="text-green border-green hover:bg-green cursor-pointer rounded-full border bg-white px-4 py-2 text-xs font-semibold transition hover:text-white"
-              >
-                {label as string}
-              </button>
-            ))}
+          <span className="pointer-events-auto flex gap-2">
+            <button type="button" onClick={shuffle} className={DESK_BUTTON}>
+              Shuffle
+            </button>
+            <button type="button" onClick={stack} className={DESK_BUTTON}>
+              Stack
+            </button>
           </span>
         </div>
-        <ul className="relative m-0 h-[560px] list-none p-0">
+        <ul className="m-0 list-none p-0">
           {items.map((item, i) => {
             const pose = poses[i];
             return (
@@ -238,12 +285,13 @@ export const TestimonialDeck = ({ items }: { items: Testimonial[] }) => {
                 onPointerMove={move}
                 onPointerUp={up}
                 onPointerCancel={up}
-                className="absolute top-[70px] left-1/2 h-[340px] w-[min(900px,92%)] cursor-grab touch-none select-none active:cursor-grabbing"
+                className="absolute top-0 left-0 w-[min(380px,70%)] cursor-grab touch-none select-none active:cursor-grabbing"
                 style={{
-                  zIndex: pose.z,
-                  transform: `translate(calc(-50% + ${pose.x}px), ${pose.y}px) rotate(${pose.r}deg)`,
-                  transformOrigin: "50% 100%",
-                  transition: dragging === i ? "none" : "transform .6s var(--ease)",
+                  zIndex: pose?.z,
+                  transform: pose
+                    ? `translate3d(${pose.x}px, ${pose.y}px, 0) rotate(${pose.r}deg)`
+                    : "translate3d(0, 70px, 0)",
+                  transition: dragging === i || !pose ? "none" : "transform .6s var(--ease)",
                 }}
               >
                 <Card item={item} />

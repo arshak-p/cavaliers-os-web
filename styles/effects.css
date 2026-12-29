@@ -33,116 +33,6 @@
   }
 }
 
-/* custom cursor: team-mate arrow (pointer-fine only; <Cursor> adds html.has-cursor) */
-html.has-cursor,
-html.has-cursor a,
-html.has-cursor button,
-html.has-cursor label,
-html.has-cursor summary,
-html.has-cursor [role="button"],
-html.has-cursor [role="tab"] {
-  cursor: none;
-}
-html.has-cursor input,
-html.has-cursor textarea {
-  cursor: text;
-}
-/* Above dialogs, or the pointer would vanish behind a popup */
-.fx-cursor,
-.fx-cursor-arrow {
-  position: fixed;
-  top: 0;
-  left: 0;
-  z-index: 2147483000;
-  width: 0;
-  height: 0;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 0.2s;
-}
-html.cursor-on .fx-cursor,
-html.cursor-on .fx-cursor-arrow {
-  opacity: 1;
-}
-html.cursor-on .fx-cursor[data-mood="text"],
-html.cursor-on .fx-cursor-arrow[data-mood="text"] {
-  opacity: 0;
-}
-.fx-cursor-arrow svg {
-  display: block;
-  margin: -3px 0 0 -3px;
-  max-width: none;
-  fill: var(--g);
-  stroke: #fff;
-  stroke-width: 1.6;
-  stroke-linejoin: round;
-  filter: drop-shadow(0 3px 4px rgba(11, 30, 18, 0.35));
-  transform-origin: 3px 3px;
-  transition:
-    fill 0.2s,
-    stroke 0.2s,
-    rotate 0.25s cubic-bezier(0.2, 1.6, 0.4, 1),
-    scale 0.25s cubic-bezier(0.2, 1.6, 0.4, 1);
-}
-.fx-cursor-arrow[data-mood]:not([data-mood="idle"]) svg {
-  fill: var(--y);
-  stroke: var(--g);
-  rotate: -12deg;
-  scale: 1.18;
-}
-.fx-cursor-arrow.is-down svg {
-  scale: 0.82;
-}
-.fx-cursor-tag {
-  position: absolute;
-  top: 18px;
-  left: 16px;
-  padding: 6px 12px;
-  border: 1.5px solid #fff;
-  border-radius: 4px 99px 99px 99px;
-  background: var(--g);
-  box-shadow: 0 8px 18px -8px rgba(11, 30, 18, 0.6);
-  color: #fff;
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  white-space: nowrap;
-  opacity: 0;
-  scale: 0.4;
-  transform-origin: top left;
-  transition:
-    opacity 0.2s,
-    scale 0.3s cubic-bezier(0.2, 1.5, 0.4, 1);
-}
-.fx-cursor-tag:not(:empty) {
-  opacity: 1;
-  scale: 1;
-}
-.fx-cursor.is-flipped .fx-cursor-tag {
-  right: 6px;
-  left: auto;
-  border-radius: 99px 4px 99px 99px;
-  transform-origin: top right;
-}
-.fx-ripple {
-  position: fixed;
-  z-index: 2147483000;
-  width: 16px;
-  height: 16px;
-  border: 2px solid var(--y);
-  border-radius: 50%;
-  translate: -50% -50%;
-  pointer-events: none;
-  animation: fx-ripple 0.55s cubic-bezier(0.2, 0.7, 0.3, 1) forwards;
-}
-@keyframes fx-ripple {
-  to {
-    width: 70px;
-    height: 70px;
-    opacity: 0;
-  }
-}
-
 /* back to top */
 .fx-totop {
   position: fixed;
@@ -159,7 +49,7 @@ html.cursor-on .fx-cursor-arrow[data-mood="text"] {
   box-shadow: 0 16px 30px -12px rgba(11, 82, 36, 0.6);
   opacity: 0;
   visibility: hidden;
-  transform: translateY(20px);
+  transform: translateY(20px) rotate(-90deg);
   transition:
     opacity 0.4s,
     transform 0.4s var(--ease),
@@ -294,6 +184,108 @@ html.cursor-on .fx-cursor-arrow[data-mood="text"] {
   background: var(--y);
 }
 
+/* Home has its own button hover: a soft circle grows from the pointer, no colour sweep */
+body:has([data-page="home"]) .btn::before {
+  inset: auto;
+  left: var(--bx, 50%);
+  top: var(--by, 50%);
+  z-index: 0;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.18);
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  transition:
+    width 0.5s,
+    height 0.5s;
+}
+body:has([data-page="home"]) .btn:hover::before,
+body:has([data-page="home"]) .btn:focus-visible::before {
+  width: 420px;
+  height: 420px;
+}
+body:has([data-page="home"]) .btn .btn-i {
+  transition: transform 0.5s var(--ease);
+}
+body:has([data-page="home"]) .btn:hover .btn-i,
+body:has([data-page="home"]) .btn:focus-visible .btn-i {
+  transform: rotate(45deg) scale(1.08);
+}
+
+/* two Home buttons swap colours on hover and lift a little */
+body:has([data-page="home"]) .btn.btn-swap {
+  transition:
+    transform 0.25s,
+    box-shadow 0.25s,
+    background-color 0.25s,
+    color 0.25s;
+}
+body:has([data-page="home"]) .btn.btn-swap::before {
+  display: none;
+}
+.btn.btn-swap:hover {
+  transform: translateY(-2px);
+}
+.btn-green.btn-swap:hover {
+  background: var(--y);
+  color: #0b2a14;
+  box-shadow: 0 16px 30px -16px rgba(237, 172, 38, 0.9);
+}
+.btn-yellow.btn-swap:hover {
+  background: var(--g);
+  color: #fff;
+  box-shadow: 0 16px 30px -16px rgba(11, 82, 36, 0.8);
+}
+
+/* the Home form has its own field shape */
+.home-fields :is(input:not([type="checkbox"]), textarea, select, button[role="combobox"]) {
+  border-radius: 16px;
+  border-width: 1px;
+  font-size: 15px;
+  color: var(--g);
+}
+
+/* the yellow band above the footer turns its buttons the other way round */
+.footer-cta .btn-yellow {
+  background: var(--g);
+  color: var(--c);
+}
+.footer-cta .btn-yellow::before {
+  background: #13662e;
+}
+.footer-cta .btn-yellow .btn-i {
+  background: rgba(248, 245, 233, 0.16);
+}
+.footer-cta .btn-ghost {
+  border-color: var(--g);
+  color: var(--g);
+}
+.footer-cta .btn-ghost::before {
+  background: rgba(11, 82, 36, 0.08);
+}
+.footer-cta .btn-ghost .btn-i {
+  background: #fff;
+}
+.footer-cta .btn-ghost .btn-i svg {
+  color: #0a0a0a;
+}
+
+/* plan options: hovering the card lights its button */
+.group:hover .btn.btn-option,
+.btn.btn-option:focus-visible {
+  border-color: var(--y);
+  background: var(--y);
+  color: var(--g);
+}
+.group:hover .btn.btn-option .btn-i {
+  background: var(--g);
+}
+
+.btn.btn-option {
+  font-size: 14.5px;
+}
+
 /* card: spotlight glow that follows the pointer (set by useSpotlight) */
 .fx-card {
   position: relative;
@@ -337,7 +329,7 @@ html.cursor-on .fx-cursor-arrow[data-mood="text"] {
   will-change: transform;
 }
 
-/* accordion height via grid rows (Radix sets data-state) */
+/* accordion height slides through grid rows */
 .acc-panel {
   display: grid;
   grid-template-rows: 0fr;
@@ -348,6 +340,11 @@ html.cursor-on .fx-cursor-arrow[data-mood="text"] {
 }
 .acc-panel > div {
   overflow: hidden;
+}
+.acc-pm {
+  transition:
+    background 0.3s,
+    transform 0.5s var(--ease);
 }
 .acc-pm::before,
 .acc-pm::after {
@@ -397,14 +394,8 @@ html.cursor-on .fx-cursor-arrow[data-mood="text"] {
 .nav-link[aria-current="page"]::after {
   transform: scaleX(1);
 }
-@keyframes fx-fadeup {
-  from {
-    opacity: 0;
-    transform: translateY(16px);
-  }
-}
 .mega-in > * {
-  animation: fx-fadeup 0.55s var(--ease) both;
+  animation: fadeup 0.55s var(--ease) backwards;
 }
 .mega-in > *:nth-child(2) {
   animation-delay: 0.04s;
@@ -422,12 +413,111 @@ html.cursor-on .fx-cursor-arrow[data-mood="text"] {
   animation-delay: 0.2s;
 }
 
-/* closed accordion content must not be focusable or read out */
-.acc-panel[data-state="closed"] {
-  visibility: hidden;
+/* content that changes with a tab, filter or step (values from the design) */
+@keyframes fadeup {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+@keyframes wkin {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.tpanel-in {
+  animation: fadeup 0.6s var(--ease);
+}
+.svd-in {
+  animation: fadeup 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.aud-in {
+  animation: fadeup 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.tcards-in > * {
+  animation: fadeup 0.5s var(--ease) both;
+}
+.wkin-35 {
+  animation: wkin 0.35s ease;
+}
+.wkin-40 {
+  animation: wkin 0.4s ease;
+}
+
+/* segmented choice above a form (design .seg) */
+.seg {
+  display: flex;
+  gap: 6px;
+  padding: 5px;
+  border-radius: 16px;
+  background: var(--c);
+  margin-bottom: 20px;
+}
+.seg button {
+  flex: 1;
+  cursor: pointer;
+  border: 0;
+  background: transparent;
+  padding: 11px;
+  border-radius: 12px;
+  font: inherit;
+  font-weight: 600;
+  color: var(--g);
+  font-size: 14.5px;
+}
+.seg button.on {
+  background: var(--g);
+  color: #fff;
+}
+
+.modal-overlay[data-state="closed"] {
+  animation: fx-fade-out 0.35s both;
+}
+.modal-box[data-state="closed"] {
+  animation: fx-pop-out 0.35s var(--ease) both;
+}
+@keyframes fx-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes fx-pop-out {
+  to {
+    opacity: 0;
+    transform: translate(-50%, calc(-50% + 20px)) scale(0.97);
+  }
+}
+
+/* filter chip: the green fill rises from the bottom (design .pill) */
+.pill-fill {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
   transition:
-    grid-template-rows 0.5s var(--ease),
-    visibility 0s 0.5s;
+    color 0.4s 0.06s,
+    border-color 0.4s;
+}
+.pill-fill::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: #0b5224;
+  transform: scaleY(0);
+  transform-origin: 50% 100%;
+  transition: transform 0.5s cubic-bezier(0.65, 0, 0.35, 1);
+}
+.pill-fill:hover::after {
+  transform: scaleY(1);
+}
+.pill-fill:hover {
+  color: #f8f5e9;
+  border-color: #0b5224;
 }
 
 /* toast */
@@ -501,10 +591,8 @@ html.cursor-on .fx-cursor-arrow[data-mood="text"] {
   border-radius: 50%;
   border: 1px solid var(--l);
   transition:
-    transform 0.5s var(--ease),
-    background 0.4s,
-    border-color 0.4s,
-    color 0.4s;
+    background 0.3s,
+    transform 0.5s var(--ease);
 }
 .pm::before,
 .pm::after {
@@ -517,6 +605,9 @@ html.cursor-on .fx-cursor-arrow[data-mood="text"] {
   margin: -0.9px 0 0 -6px;
   border-radius: 2px;
   background: currentColor;
+  transition:
+    transform 0.4s var(--ease),
+    background 0.3s;
 }
 .pm::after {
   transform: rotate(90deg);
@@ -637,4 +728,108 @@ html.cursor-on .fx-cursor-arrow[data-mood="text"] {
     transition-duration: 0.01s !important;
     transition-delay: 0s !important;
   }
+}
+
+/* page change curtain */
+.fx-veil {
+  position: fixed;
+  inset: 0;
+  z-index: 97;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--g);
+  pointer-events: none;
+  transform: scaleY(0);
+  transform-origin: 50% 0;
+}
+.fx-veil.is-out {
+  transform: scaleY(1);
+  transform-origin: 50% 100%;
+  transition: transform 0.55s cubic-bezier(0.7, 0, 0.3, 1);
+}
+.fx-veil.is-in {
+  animation: fx-veil-in 0.8s cubic-bezier(0.7, 0, 0.3, 1) both;
+}
+@keyframes fx-veil-in {
+  from {
+    transform: scaleY(1);
+  }
+  to {
+    transform: scaleY(0);
+  }
+}
+
+/* light that follows the pointer over the home hero */
+.fx-glow {
+  position: absolute;
+  top: 30%;
+  left: 70%;
+  width: 520px;
+  height: 520px;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(circle, rgba(237, 172, 38, 0.28), rgba(237, 172, 38, 0) 62%);
+  transform: translate(-50%, -50%);
+  transition:
+    left 0.8s var(--ease),
+    top 0.8s var(--ease);
+}
+
+/* page dims behind an open mega menu */
+.fx-dim {
+  position: fixed;
+  inset: 0;
+  z-index: 58;
+  background: rgba(11, 82, 36, 0.12);
+  backdrop-filter: blur(3px);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.4s,
+    visibility 0.4s;
+}
+.fx-dim.is-on {
+  opacity: 1;
+  visibility: visible;
+}
+@media (max-width: 1060px) {
+  .fx-dim {
+    display: none;
+  }
+}
+
+/* content swapped by tabs and toggles slides up */
+.fx-swap {
+  animation: fadeup 0.6s var(--ease);
+}
+.fx-price {
+  display: inline-block;
+  animation: fx-price 0.45s var(--ease);
+}
+@keyframes fx-price {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+/* stage the pipeline has reached */
+[data-stage].is-on {
+  border-color: var(--g);
+  background: var(--g);
+  color: #fff;
+}
+
+/* cards waiting to rise are a touch wider than their column */
+main {
+  overflow-x: clip;
+}
+
+/* hero buttons on Home slide back into place at the design's speed */
+.hero-actions .btn {
+  transition:
+    transform 0.3s,
+    box-shadow 0.3s;
+  will-change: transform;
 }

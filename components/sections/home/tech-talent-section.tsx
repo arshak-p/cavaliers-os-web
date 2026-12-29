@@ -14,17 +14,17 @@ import type { TechContent } from "@/types/home";
 export const TechTalentSection = ({ content }: { content: TechContent }) => {
   const [open, setOpen] = useState(0);
   return (
-    <section aria-labelledby="tech-title" className="bg-cream py-16 sm:py-24">
+    <section aria-labelledby="tech-title" className="bg-cream py-16 sm:pt-24 sm:pb-[86px]">
       <Container className="grid gap-12 lg:grid-cols-[minmax(0,520px)_minmax(0,1fr)] lg:justify-between lg:gap-20">
-        <div className="lg:sticky lg:top-28 lg:self-start lg:pt-14">
+        <div className="lg:sticky lg:top-28 lg:self-start lg:pt-4">
           <span id="tech-title" className="sr-only">
             {content.heading}
           </span>
           <Heading lines={[content.heading]} accent={false} className="text-section" />
-          <p className="text-muted mt-5 mb-0 max-w-[460px] text-[17px] leading-[1.6]">
+          <p className="text-muted mt-5 mb-0 max-w-[520px] text-[18px] leading-[1.6]">
             {content.lead}
           </p>
-          <Button href={content.cta.href} variant="green" magnetic className="mt-8">
+          <Button href={content.cta.href} variant="green" className="mt-8">
             {content.cta.label}
           </Button>
         </div>
@@ -33,6 +33,7 @@ export const TechTalentSection = ({ content }: { content: TechContent }) => {
             const isOpen = open === i;
             return (
               <li
+                data-notilt
                 key={row.num}
                 className="border-line relative border-b"
                 onMouseEnter={() => {
@@ -48,7 +49,7 @@ export const TechTalentSection = ({ content }: { content: TechContent }) => {
                 >
                   <span
                     className={cn(
-                      "w-8 flex-none pt-3 text-sm transition-colors",
+                      "w-8 flex-none pt-3 text-sm transition-colors sm:mr-6",
                       isOpen ? "text-yellow font-semibold" : "text-sage",
                     )}
                   >
@@ -58,7 +59,7 @@ export const TechTalentSection = ({ content }: { content: TechContent }) => {
                     <span className="text-green block text-[clamp(26px,2.6vw,34px)] leading-tight font-semibold tracking-[-0.02em] transition-transform duration-500 group-hover:translate-x-2">
                       {row.title}
                     </span>
-                    <span className="text-muted mt-2 block text-[17px] leading-[1.5]">
+                    <span className="mt-2 block text-[17px] leading-[1.5] text-[#3D4A3F]">
                       {row.quote}
                     </span>
                   </span>
@@ -78,7 +79,7 @@ export const TechTalentSection = ({ content }: { content: TechContent }) => {
                   data-state={isOpen ? "open" : "closed"}
                 >
                   <div>
-                    <div className="pr-4 pb-7 pl-14">
+                    <div className="-mt-3 pr-4 pb-7 pl-14 sm:pr-[54px] sm:pl-20">
                       <p className="text-muted m-0 text-[15px] leading-[1.6]">{row.text}</p>
                       <div className="mt-4 flex flex-wrap gap-2.5">
                         {row.tags.map((tag) => (

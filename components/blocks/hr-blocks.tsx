@@ -37,9 +37,9 @@ function Tick({ size = 26, icon }: { size?: number; icon?: string }) {
 // A feature list beside a product preview
 export const Spotlight = ({ block }: { block: SpotlightBlock }) => {
   return (
-    <div className="grid items-center gap-10 lg:grid-cols-[1fr_1.05fr] lg:gap-16">
-      <div className={cn("min-w-0", block.flip && "lg:order-2")}>
-        <BlockHead header={block} tone={block.tone} />
+    <div className="grid items-center gap-16 min-[1001px]:grid-cols-[1fr_1.05fr]">
+      <div className={cn("min-w-0", block.flip && "min-[1001px]:order-2")}>
+        <BlockHead stacked header={block} tone={block.tone} />
         <Reveal
           stagger
           className={cn("mt-7 grid gap-3.5", block.columns === 2 && "sm:grid-cols-2")}
@@ -61,6 +61,9 @@ export const Spotlight = ({ block }: { block: SpotlightBlock }) => {
           </div>
         ))}
         {block.actions && <Actions actions={block.actions} className="mt-[30px]" />}
+        {block.footnote && (
+          <p className="m-0 mt-[18px] text-[13px] text-[#6B7A6D]">{block.footnote}</p>
+        )}
       </div>
       <Reveal className="min-w-0">
         <MockApp app={block.app} />
@@ -74,7 +77,7 @@ export const Ecosystem = ({ block }: { block: EcosystemBlock }) => {
   return (
     <>
       <BlockHead header={block} tone={block.tone} className="mb-12" />
-      <div className="grid items-center gap-8 lg:grid-cols-[240px_1fr]">
+      <div className="grid items-center gap-8 min-[1001px]:grid-cols-[240px_1fr]">
         <Reveal>
           <div className="mx-auto flex aspect-square w-[200px] flex-col items-center justify-center rounded-full bg-[radial-gradient(circle_at_30%_30%,#1d6b37,#0b5224)] text-white shadow-[0_0_0_14px_rgba(11,82,36,.08),0_0_0_30px_rgba(11,82,36,.04)] lg:w-full">
             <span className="bg-yellow mb-2.5 size-10 rounded-xl" aria-hidden="true" />
@@ -109,7 +112,7 @@ export const Ecosystem = ({ block }: { block: EcosystemBlock }) => {
       </div>
       {block.action && (
         <div className="mt-10 text-center">
-          <Button href={block.action.href} variant={block.action.variant} magnetic>
+          <Button href={block.action.href} variant={block.action.variant}>
             {block.action.label}
           </Button>
         </div>
@@ -123,7 +126,7 @@ export const Band = ({ block }: { block: BandBlock }) => {
   return (
     <Reveal className="border-line flex flex-col items-start justify-between gap-10 rounded-[32px] border bg-white px-6 py-10 md:flex-row md:items-center md:px-[50px] md:py-11">
       <div>
-        <BlockHead header={block} tone="white" />
+        <BlockHead stacked header={block} tone="white" />
         {block.note && <p className="text-muted mt-[18px] mb-0 text-[13px]">{block.note}</p>}
       </div>
       {block.actions && <Actions actions={block.actions} className="mt-0 shrink-0" />}
@@ -134,7 +137,7 @@ export const Band = ({ block }: { block: BandBlock }) => {
 // Mission statement with a picture
 export const Mission = ({ block }: { block: MissionBlock }) => {
   return (
-    <div className="grid items-center gap-10 lg:grid-cols-[1.1fr_.9fr] lg:gap-[60px]">
+    <div className="grid items-center gap-10 min-[1001px]:grid-cols-[1.1fr_.9fr] min-[1001px]:gap-[60px]">
       <div>
         {block.eyebrow && <Eyebrow>{block.eyebrow}</Eyebrow>}
         <Heading as="h2" lines={[block.title]} accent={false} tone="green" className="text-title" />

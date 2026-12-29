@@ -259,20 +259,24 @@ export const page: PageContent = {
         {
           icon: "i893406",
           title: "Manage people",
+          tint: true,
           text: "Employee records, attendance, leave and everyday HR in one place.",
         },
         {
           icon: "i7ad64d",
           title: "Organise work",
+          tint: true,
           text: "Projects, tasks and deadlines your teams can follow.",
         },
         {
           icon: "i7595b6",
           title: "Track performance",
+          tint: true,
           text: "Goals, reviews and development connected to the work.",
         },
       ],
       eyebrow: "WHAT THE PLATFORM COVERS",
+      titleWidth: 900,
       title: "Everything your business needs to manage people and work",
       lead: [
         "From employee records to project delivery, keep your teams, operations and business priorities connected.",
@@ -284,6 +288,7 @@ export const page: PageContent = {
       id: "features",
       tone: "white",
       eyebrow: "EXPLORE OUR WORKFORCE SOLUTIONS",
+      titleWidth: 900,
       title: "What’s in the HR platform",
       lead: [
         "Explore the tools that help you manage employees, organise work and run everyday operations.",
@@ -1283,6 +1288,7 @@ export const page: PageContent = {
       type: "productTabs",
       tone: "cream",
       eyebrow: "WORKSPACES BY ROLE",
+      titleWidth: 900,
       title: "Give everyone the tools they need",
       align: "center",
       panes: [
@@ -1469,6 +1475,7 @@ export const page: PageContent = {
       ],
     },
     {
+      after: [{ label: "Request a Demo", href: "#apply", variant: "green" }],
       type: "steps",
       tone: "white",
       steps: [
@@ -1500,6 +1507,7 @@ export const page: PageContent = {
       type: "split",
       tone: "green",
       eyebrow: "WHY CAVALIERS OS?",
+      titleWidth: 1240,
       title: "Less time on HR admin",
       actions: [
         {
@@ -1553,26 +1561,31 @@ export const page: PageContent = {
         {
           icon: "idfd41e",
           title: "Startups & SMEs",
+          tint: true,
           text: "Organise HR, projects and everyday operations.",
         },
         {
           icon: "id89e2e",
           title: "Enterprises",
+          tint: true,
           text: "Coordinate workforce processes across departments.",
         },
         {
           icon: "iecd9a7",
           title: "Remote teams",
+          tint: true,
           text: "Keep people and work connected across locations.",
         },
         {
           icon: "ic6f087",
           title: "Agencies & professional services",
+          tint: true,
           text: "Manage projects, employees and client deliverables.",
         },
         {
           icon: "i893406",
           title: "HR & operations teams",
+          tint: true,
           text: "Simplify employee administration and workforce processes.",
         },
       ],
@@ -1583,6 +1596,7 @@ export const page: PageContent = {
       type: "journey",
       tone: "white",
       eyebrow: "FROM HIRING TO MANAGING YOUR WORKFORCE",
+      titleWidth: 900,
       title: "One partner for every stage of your workforce",
       align: "center",
       tabs: [
@@ -1625,6 +1639,7 @@ export const page: PageContent = {
       type: "band",
       tone: "cream",
       eyebrow: "PRICING",
+      titleWidth: 640,
       title: "Choose the workforce solutions your business needs",
       lead: [
         "Explore HR, work management, performance and payroll solutions that fit your organisation.",
@@ -1725,6 +1740,11 @@ export const page: PageContent = {
       type: "split",
       tone: "cream",
       eyebrow: "REQUEST A DEMO",
+      points: [
+        "Explore the relevant product capabilities.",
+        "Discuss your organisation’s workforce needs.",
+        "Understand the proposed implementation options.",
+      ],
       title: "Find the right workforce solutions for your team",
       lead: ["Tell us about your organisation and what you want to manage better."],
       side: {

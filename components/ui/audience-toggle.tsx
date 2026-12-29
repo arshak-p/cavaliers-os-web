@@ -39,7 +39,7 @@ export const AudienceToggle = ({
         className={cn(
           "tg-pill absolute top-[5px] bottom-[5px] left-[5px] z-0 w-[calc(50%-5px)] rounded-[25px]",
           dark ? "bg-yellow" : "bg-green",
-          value === "candidate" && "translate-x-full",
+          value === "candidate" && "[transform:translateX(100%)]",
         )}
       />
       {options.map((option, i) => {

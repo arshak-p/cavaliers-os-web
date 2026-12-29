@@ -63,6 +63,7 @@ export const page: PageContent = {
         {
           icon: "id89e2e",
           title: "Sales development rep",
+          tint: true,
           text: "Junior to principal level, full-time or contract.",
           link: {
             label: "Hire now",
@@ -72,6 +73,7 @@ export const page: PageContent = {
         {
           icon: "ie41bf0",
           title: "Account executive",
+          tint: true,
           text: "Junior to principal level, full-time or contract.",
           link: {
             label: "Hire now",
@@ -81,6 +83,7 @@ export const page: PageContent = {
         {
           icon: "idfd41e",
           title: "Account manager",
+          tint: true,
           text: "Junior to principal level, full-time or contract.",
           link: {
             label: "Hire now",
@@ -90,6 +93,7 @@ export const page: PageContent = {
         {
           icon: "i48cd29",
           title: "Partnerships manager",
+          tint: true,
           text: "Junior to principal level, full-time or contract.",
           link: {
             label: "Hire now",
@@ -99,6 +103,7 @@ export const page: PageContent = {
         {
           icon: "icd4dbc",
           title: "Growth marketer",
+          tint: true,
           text: "Junior to principal level, full-time or contract.",
           link: {
             label: "Hire now",
@@ -108,6 +113,7 @@ export const page: PageContent = {
         {
           icon: "i149ad4",
           title: "Performance marketer",
+          tint: true,
           text: "Junior to principal level, full-time or contract.",
           link: {
             label: "Hire now",
@@ -117,6 +123,7 @@ export const page: PageContent = {
         {
           icon: "i471246",
           title: "Content marketer",
+          tint: true,
           text: "Junior to principal level, full-time or contract.",
           link: {
             label: "Hire now",
@@ -126,6 +133,7 @@ export const page: PageContent = {
         {
           icon: "ic6f087",
           title: "Customer success manager",
+          tint: true,
           text: "Junior to principal level, full-time or contract.",
           link: {
             label: "Hire now",
@@ -135,6 +143,7 @@ export const page: PageContent = {
         {
           icon: "i7ad64d",
           title: "Head of sales",
+          tint: true,
           text: "Junior to principal level, full-time or contract.",
           link: {
             label: "Hire now",

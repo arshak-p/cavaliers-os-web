@@ -72,31 +72,37 @@ export const page: PageContent = {
         {
           num: "01",
           title: "No local entity",
+          tint: true,
           text: "Hire internationally without establishing a company in every market.",
         },
         {
           num: "02",
           title: "Different employment laws",
+          tint: true,
           text: "Navigate country-specific contracts, benefits and employment requirements.",
         },
         {
           num: "03",
           title: "Complicated payroll",
+          tint: true,
           text: "Manage salaries, deductions and payments across different markets.",
         },
         {
           num: "04",
           title: "Slow market expansion",
+          tint: true,
           text: "Reduce the need for lengthy company registration before hiring.",
         },
         {
           num: "05",
           title: "Employment compliance",
+          tint: true,
           text: "Address local employment obligations and statutory requirements.",
         },
         {
           num: "06",
           title: "Workforce administration",
+          tint: true,
           text: "Simplify employee onboarding, documentation and ongoing HR processes.",
         },
       ],

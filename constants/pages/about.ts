@@ -107,6 +107,7 @@ export const page: PageContent = {
       cards: [
         {
           title: "Attract",
+          plan: true,
           sub: "Help employers reach the right candidates",
           text: "Job advertising, applicant attraction and recruitment pipelines.",
           action: {
@@ -117,6 +118,7 @@ export const page: PageContent = {
         },
         {
           title: "Discover",
+          plan: true,
           sub: "Help professionals find the right opportunities",
           text: "Jobs, internships, freelance opportunities and AI-powered job search tools.",
           action: {
@@ -127,6 +129,7 @@ export const page: PageContent = {
         },
         {
           title: "Hire",
+          plan: true,
           sub: "Make finding and hiring talent easier",
           text: "Talent search, specialist recruitment, freelancer marketplaces and dedicated teams.",
           action: {
@@ -137,6 +140,7 @@ export const page: PageContent = {
         },
         {
           title: "Employ",
+          plan: true,
           sub: "Make employment across borders simpler",
           text: "Employer of Record, payroll, contractor management and outsourcing solutions.",
           action: {
@@ -147,6 +151,7 @@ export const page: PageContent = {
         },
         {
           title: "Manage",
+          plan: true,
           sub: "Bring people and work together",
           text: "HR management, attendance, leave, performance, projects and workforce operations.",
           action: {
@@ -157,6 +162,7 @@ export const page: PageContent = {
         },
         {
           title: "Build",
+          plan: true,
           sub: "Help professionals grow and succeed",
           text: "AI Career Support Agents, human career services, interview preparation, job readiness and practical experience.",
           action: {
@@ -178,6 +184,7 @@ export const page: PageContent = {
       cards: [
         {
           title: "Professionals & Job Seekers",
+          plan: true,
           sub: "Your career deserves more opportunities",
           text: "Discover jobs, build your professional profile, prepare for interviews and access tools that support career growth.",
           action: {
@@ -188,6 +195,7 @@ export const page: PageContent = {
         },
         {
           title: "Freelancers & Independent Talent",
+          plan: true,
           sub: "Your skills can take you further",
           text: "Build your portfolio, discover freelance projects and access tools to grow your independent career.",
           action: {
@@ -198,6 +206,7 @@ export const page: PageContent = {
         },
         {
           title: "Employers & Businesses",
+          plan: true,
           sub: "Great teams start with the right people",
           text: "Advertise jobs, recruit professionals, hire specialists and manage your workforce.",
           action: {
@@ -208,6 +217,7 @@ export const page: PageContent = {
         },
         {
           title: "Startups & Enterprises",
+          plan: true,
           sub: "Build, expand and operate with confidence",
           text: "Access recruitment, outsourcing, employment and workforce solutions as your organisation grows.",
           action: {

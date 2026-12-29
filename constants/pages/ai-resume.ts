@@ -168,6 +168,14 @@ export const page: PageContent = {
       lead: [
         "Create professional résumés, improve job applications and prepare documents tailored to the roles you want.",
       ],
+      strip: {
+        title: "Want everything?",
+        text: "Get all six categories and 90 AI tools with the Complete Suite for $29 a month.",
+        actions: [
+          { label: "Get the Complete Suite", href: "/ai-complete", variant: "yellow" },
+          { label: "Compare all plans", href: "/ai-pricing", variant: "outline" },
+        ],
+      },
       plans: [
         {
           name: "Free",
@@ -274,6 +282,14 @@ export const page: PageContent = {
           footnote: "Also includes saved documents, available templates and PDF exports.",
           cta: {
             label: "Get Pro",
+            request: {
+              kind: "pro",
+              name: "Résumé & job application AI",
+              title: "Get Résumé & job application AI Pro",
+              text: "5 uses of every tool in this category, every month.",
+              monthly: "$9",
+              yearly: "$86.40",
+            },
             href: "/get-started",
             variant: "yellow",
           },
@@ -315,6 +331,7 @@ export const page: PageContent = {
           ],
           cta: {
             label: "Build My Plan",
+            request: { kind: "custom", name: "Résumé & job application AI" },
             href: null,
             variant: "outline",
           },

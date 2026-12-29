@@ -1,8 +1,11 @@
 import { BackToTop } from "@/components/animations/back-to-top";
-import { Cursor } from "@/components/animations/cursor";
+import { CardTilt } from "@/components/animations/card-tilt";
 import { PageLoader } from "@/components/animations/page-loader";
+import { PageVeil } from "@/components/animations/page-veil";
+import { ScrollEffects } from "@/components/animations/scroll-effects";
 import { ScrollProgress } from "@/components/animations/scroll-progress";
 import { SmoothScroll } from "@/components/animations/smooth-scroll";
+import { RouteFooter } from "@/components/layout/route-footer";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { ToastProvider } from "@/components/ui/toast";
@@ -13,8 +16,10 @@ export default function MarketingLayout({ children }: { children: React.ReactNod
     <ToastProvider>
       <PageLoader />
       <ScrollProgress />
-      <Cursor />
       <SmoothScroll />
+      <CardTilt />
+      <PageVeil />
+      <ScrollEffects />
       <a
         href="#main"
         className="focus:bg-yellow focus:text-green sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[200] focus:rounded-full focus:px-5 focus:py-3 focus:font-semibold"
@@ -23,7 +28,7 @@ export default function MarketingLayout({ children }: { children: React.ReactNod
       </a>
       <SiteHeader />
       <main id="main">{children}</main>
-      <SiteFooter />
+      <RouteFooter home={<SiteFooter home />} inner={<SiteFooter />} />
       <BackToTop />
     </ToastProvider>
   );

@@ -36,6 +36,76 @@ function Checklist({ items }: { items: { text: string; done: boolean }[] }) {
   );
 }
 
+type BoardColumns = Extract<MockWidget, { kind: "board" }>["columns"];
+
+// Task board: cards can be dragged from one column to another
+function Board({ columns }: { columns: BoardColumns }) {
+  const [cols, setCols] = useState(columns);
+  const [dragged, setDragged] = useState<string | null>(null);
+  const [over, setOver] = useState<string | null>(null);
+
+  const drop = (target: string) => {
+    setOver(null);
+    const card = cols.flatMap((c) => c.cards).find((c) => c.title === dragged);
+    const from = cols.find((c) => c.cards.some((x) => x.title === dragged));
+    if (!card || !from || from.title === target) return;
+    setCols((list) =>
+      list.map((col) => {
+        const cards =
+          col.title === target
+            ? [...col.cards, card]
+            : col.cards.filter((x) => x.title !== card.title);
+        // The shown total can be larger than the cards on screen, so only the difference moves
+        const count = String(Number(col.count) + cards.length - col.cards.length);
+        return { ...col, cards, count };
+      }),
+    );
+  };
+
+  return (
+    <div className="mock-board">
+      {cols.map((col) => (
+        <div
+          key={col.title}
+          className={cn("mock-bcol", over === col.title && "is-over")}
+          onDragOver={(e) => {
+            e.preventDefault();
+            setOver(col.title);
+          }}
+          onDragLeave={() => setOver(null)}
+          onDrop={(e) => {
+            e.preventDefault();
+            drop(col.title);
+          }}
+        >
+          <div className="mock-bh">
+            {col.title} <span>{col.count}</span>
+          </div>
+          {col.cards.map((c) => (
+            <div
+              key={c.title}
+              className="mock-card"
+              draggable
+              onDragStart={(e) => {
+                e.dataTransfer.setData("text/plain", c.title);
+                setDragged(c.title);
+              }}
+              onDragEnd={() => setOver(null)}
+            >
+              <b>{c.title}</b>
+              <div className="mock-cm">
+                {c.avatar && <Av a={c.avatar} />}
+                {c.pill && <Pill p={c.pill} />}
+                <small>{c.date}</small>
+              </div>
+            </div>
+          ))}
+        </div>
+      ))}
+    </div>
+  );
+}
+
 // Draws one piece of a pretend app screen from data
 export const MockWidgetView = ({ w }: { w: MockWidget }) => {
   switch (w.kind) {
@@ -263,27 +333,7 @@ export const MockWidgetView = ({ w }: { w: MockWidget }) => {
         </div>
       );
     case "board":
-      return (
-        <div className="mock-board">
-          {w.columns.map((col) => (
-            <div key={col.title} className="mock-bcol">
-              <div className="mock-bh">
-                {col.title} <span>{col.count}</span>
-              </div>
-              {col.cards.map((c) => (
-                <div key={c.title} className="mock-card">
-                  <b>{c.title}</b>
-                  <div className="mock-cm">
-                    {c.avatar && <Av a={c.avatar} />}
-                    {c.pill && <Pill p={c.pill} />}
-                    <small>{c.date}</small>
-                  </div>
-                </div>
-              ))}
-            </div>
-          ))}
-        </div>
-      );
+      return <Board columns={w.columns} />;
     case "form":
       return (
         <div className="mock-form">

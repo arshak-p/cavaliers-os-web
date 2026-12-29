@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ButtonRipple } from "@/components/animations/button-ripple";
 import { JsonLd } from "@/components/seo/json-ld";
 import { organizationSchema, pageMetadata } from "@/lib/seo";
 import { CaseStudiesSection } from "@/components/sections/home/case-studies-section";
@@ -35,6 +36,11 @@ export default async function HomePage() {
   return (
     <>
       <JsonLd data={organizationSchema} />
+      {/* marks the page for the styles that only the Home design has */}
+      <span data-page="home" hidden />
+      {/* the Home design fades content up from further down than other pages */}
+      <style>{`@keyframes fadeup{from{opacity:0;transform:translateY(24px)}}`}</style>
+      <ButtonRipple />
       <HeroSection content={content.hero} />
       <TrustedBySection content={content.trusted} />
       <NeedsSection content={content.needs} />

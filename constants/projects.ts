@@ -157,7 +157,7 @@ export const projects: Project[] = [
       role: "Senior ML Engineer",
       experience: "7+ YEARS EXP",
     },
-    code: '**agent** = graph.compile() agent.invoke({"msg": ticket}) → route: **refund_tool**',
+    code: '**agent** = graph.compile()\nagent.invoke({"msg": ticket})\n→ route: **refund_tool**',
     membership: {
       title: "Premium membership",
       text: "Industry projects with live expert guidance. Every published project, plus live sessions with subject matter experts.",
@@ -346,7 +346,7 @@ export const projects: Project[] = [
       role: "MLOps Lead",
       experience: "8+ YEARS EXP",
     },
-    code: "on: **push** jobs: test → build → deploy → status: **passing** · 4m 12s",
+    code: "on: **push**\njobs: test → build → deploy\n→ status: **passing** · 4m 12s",
     membership: {
       title: "Premium membership",
       text: "Industry projects with live expert guidance. Every published project, plus live sessions with subject matter experts.",
@@ -535,7 +535,7 @@ export const projects: Project[] = [
       role: "MLOps Lead",
       experience: "8+ YEARS EXP",
     },
-    code: "recs = **recommend**(user_id) → top_k=10 · p95 38ms → deployed: **aws**",
+    code: "recs = **recommend**(user_id)\n→ top_k=10 · p95 38ms\n→ deployed: **aws**",
     membership: {
       title: "Premium membership",
       text: "Industry projects with live expert guidance. Every published project, plus live sessions with subject matter experts.",
@@ -724,7 +724,7 @@ export const projects: Project[] = [
       role: "AI Engineer",
       experience: "6+ YEARS EXP",
     },
-    code: "img = camera.**frame()** pred = model(img) → defect: **0.94**",
+    code: "img = camera.**frame()**\npred = model(img)\n→ defect: **0.94**",
     membership: {
       title: "Premium membership",
       text: "Industry projects with live expert guidance. Every published project, plus live sessions with subject matter experts.",
@@ -913,7 +913,7 @@ export const projects: Project[] = [
       role: "AI Engineer",
       experience: "6+ YEARS EXP",
     },
-    code: "model.fit(X_train, y_train) roc_auc = **0.87** → top driver: **failed payments**",
+    code: "model.fit(X_train, y_train)\nroc_auc = **0.87**\n→ top driver: **failed payments**",
     membership: {
       title: "Premium membership",
       text: "Industry projects with live expert guidance. Every published project, plus live sessions with subject matter experts.",
@@ -1102,7 +1102,7 @@ export const projects: Project[] = [
       role: "Senior ML Engineer",
       experience: "7+ YEARS EXP",
     },
-    code: '**docs** = load_pdfs("contracts/") index.add(embed(chunks)) → answer + **[source p.4]**',
+    code: '**docs** = load_pdfs("contracts/")\nindex.add(embed(chunks))\n→ answer + **[source p.4]**',
     membership: {
       title: "Premium membership",
       text: "Industry projects with live expert guidance. Every published project, plus live sessions with subject matter experts.",
@@ -1291,7 +1291,7 @@ export const projects: Project[] = [
       role: "AI Engineer",
       experience: "6+ YEARS EXP",
     },
-    code: "load_incremental(**since**=last_run) checks: 14 passed · 0 failed → rows loaded: **1,204,551**",
+    code: "load_incremental(**since**=last_run)\nchecks: 14 passed · 0 failed\n→ rows loaded: **1,204,551**",
     membership: {
       title: "Premium membership",
       text: "Industry projects with live expert guidance. Every published project, plus live sessions with subject matter experts.",
@@ -1480,7 +1480,7 @@ export const projects: Project[] = [
       role: "MLOps Lead",
       experience: "8+ YEARS EXP",
     },
-    code: "GET /jobs?**q**=react&loc=lagos → 200 OK · 38 results → p95 **120ms**",
+    code: "GET /jobs?**q**=react&loc=lagos\n→ 200 OK · 38 results\n→ p95 **120ms**",
     membership: {
       title: "Premium membership",
       text: "Industry projects with live expert guidance. Every published project, plus live sessions with subject matter experts.",
@@ -1669,7 +1669,7 @@ export const projects: Project[] = [
       role: "Senior ML Engineer",
       experience: "7+ YEARS EXP",
     },
-    code: "supervisor.**plan**(task) → research · draft · review → **await approval**",
+    code: "supervisor.**plan**(task)\n→ research · draft · review\n→ **await approval**",
     membership: {
       title: "Premium membership",
       text: "Industry projects with live expert guidance. Every published project, plus live sessions with subject matter experts.",
@@ -1859,7 +1859,7 @@ export const projects: Project[] = [
       role: "Senior ML Engineer",
       experience: "7+ YEARS EXP",
     },
-    code: "**pipeline**.ingest().validate() model = train(X, y) → **mlflow**.register(model)",
+    code: "**pipeline**.ingest().validate()\nmodel = train(X, y)\n→ **mlflow**.register(model)",
     membership: {
       title: "Premium membership",
       text: "Industry projects with live expert guidance. Every published project, plus live sessions with subject matter experts.",
@@ -2048,7 +2048,7 @@ export const projects: Project[] = [
       role: "AI Engineer",
       experience: "6+ YEARS EXP",
     },
-    code: "Revenue YoY % = DIVIDE([Revenue] - [Revenue LY], [Revenue LY]) → **+12.4%**",
+    code: "Revenue YoY % =\nDIVIDE([Revenue] - [Revenue LY],\n       [Revenue LY]) → **+12.4%**",
     membership: {
       title: "Premium membership",
       text: "Industry projects with live expert guidance. Every published project, plus live sessions with subject matter experts.",
@@ -2237,7 +2237,7 @@ export const projects: Project[] = [
       role: "MLOps Lead",
       experience: "8+ YEARS EXP",
     },
-    code: "rule: **failed_logins** > 10 / 5m → alert: HIGH · user 4821 → ticket **INC-2041** opened",
+    code: "rule: **failed_logins** > 10 / 5m\n→ alert: HIGH · user 4821\n→ ticket **INC-2041** opened",
     membership: {
       title: "Premium membership",
       text: "Industry projects with live expert guidance. Every published project, plus live sessions with subject matter experts.",

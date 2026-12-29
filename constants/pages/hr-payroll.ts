@@ -282,20 +282,24 @@ export const page: PageContent = {
         {
           icon: "ia1aaca",
           title: "Less manual work",
+          tint: true,
           text: "Reduce repetitive calculations, spreadsheets and administrative tasks.",
         },
         {
           icon: "ibb9987",
           title: "Greater payroll accuracy",
+          tint: true,
           text: "Keep salaries, allowances, deductions and adjustments organised.",
         },
         {
           icon: "iecd9a7",
           title: "Better financial control",
+          tint: true,
           text: "Review payroll costs and approvals before closing each cycle.",
         },
       ],
       eyebrow: "WHY CAVALIERS OS",
+      titleWidth: 900,
       title: "Spend less time preparing payroll and more time running your business",
       lead: [
         "Simplify payroll calculations, reduce repetitive administration and keep employee pay information organised in one place.",
@@ -1440,6 +1444,7 @@ export const page: PageContent = {
       type: "ecosystem",
       tone: "cream",
       eyebrow: "CONNECTED HR & WORKFORCE MANAGEMENT",
+      titleWidth: 900,
       title: "Your payroll works better when everything is connected",
       lead: [
         "Keep employee records, attendance, leave and compensation information connected through the wider Cavaliers OS workforce management platform.",
@@ -1497,6 +1502,7 @@ export const page: PageContent = {
     {
       type: "split",
       tone: "white",
+      titleWidth: 1240,
       title: "Payroll questions",
       lead: ["Can’t find what you’re looking for? Our team is happy to help."],
       actions: [
@@ -1576,6 +1582,11 @@ export const page: PageContent = {
       type: "split",
       tone: "cream",
       eyebrow: "REQUEST A DEMO",
+      points: [
+        "Explore the payroll and compensation workspace.",
+        "Discuss your current payroll processes and requirements.",
+        "Understand the available configurations and implementation options.",
+      ],
       title: "See how much easier payroll could be",
       lead: [
         "Discover how Cavaliers OS can help your team manage employee salaries, compensation, calculations and payroll approvals.",

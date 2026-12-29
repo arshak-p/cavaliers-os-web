@@ -1,13 +1,14 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { usePathname } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
 import { getGsap } from "@/lib/gsap";
 import { LogoMark } from "@/components/ui/logo-mark";
 
-const SEEN_KEY = "cav_loader_seen";
-
-// Green intro screen with spinning logo and a percentage counter
+// Green intro screen with spinning logo and a percentage counter. Only when a visit starts on Home.
 export const PageLoader = () => {
+  const pathname = usePathname();
+  const [onHome] = useState(pathname === "/");
   const root = useRef<HTMLDivElement>(null);
   const counter = useRef<HTMLElement>(null);
   const inner = useRef<HTMLDivElement>(null);
@@ -17,17 +18,15 @@ export const PageLoader = () => {
     const num = counter.current;
     if (!el || !num) return;
 
-    let seen = false;
-    try {
-      seen = sessionStorage.getItem(SEEN_KEY) === "1";
-    } catch {
-      seen = false;
-    }
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (seen || reduce) {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       el.style.display = "none";
       return;
     }
+
+    // never leave the visitor behind the loader, even if the browser holds back animation frames
+    const safety = window.setTimeout(() => {
+      el.style.display = "none";
+    }, 6000);
 
     let p = 0;
     const timer = window.setInterval(() => {
@@ -42,11 +41,6 @@ export const PageLoader = () => {
     const { gsap } = getGsap();
     let tl: gsap.core.Timeline | undefined;
     function finish() {
-      try {
-        sessionStorage.setItem(SEEN_KEY, "1");
-      } catch {
-        // storage unavailable: loader simply shows again next visit
-      }
       tl = gsap
         .timeline()
         .to(inner.current, { y: -40, opacity: 0, duration: 0.5, ease: "power2.in" })
@@ -56,9 +50,12 @@ export const PageLoader = () => {
 
     return () => {
       window.clearInterval(timer);
+      window.clearTimeout(safety);
       tl?.kill();
     };
   }, []);
+
+  if (!onHome) return null;
 
   return (
     <div ref={root} className="fx-loader" role="status" aria-label="Loading">

@@ -102,6 +102,7 @@ export const page: PageContent = {
       layout: "bento",
       cards: [
         {
+          photo: "/assets/images/photos/eng.jpg",
           title: "Practical work experience",
           text: "Real tasks, real deadlines.",
           span: 4,
@@ -215,6 +216,7 @@ export const page: PageContent = {
       side: {
         kind: "form",
         form: {
+          segments: ["Virtual", "Physical", "AI agency"],
           rows: [
             [
               {

@@ -141,6 +141,7 @@ export const page: PageContent = {
       cards: [
         {
           title: "Single mock",
+          plan: true,
           text: "One mock interview of your choice.",
           list: ["60-minute session", "Recorded feedback", "Scorecard"],
           price: {
@@ -156,6 +157,7 @@ export const page: PageContent = {
         },
         {
           title: "Interview sprint",
+          plan: true,
           text: "Three mocks over two weeks.",
           list: ["Technical, behavioural and HM", "Improvement plan", "Final readiness check"],
           price: {
@@ -173,6 +175,7 @@ export const page: PageContent = {
         },
         {
           title: "Role-specific",
+          plan: true,
           text: "For a specific upcoming interview.",
           list: ["Company & role research", "Tailored mock", "Question bank"],
           price: {

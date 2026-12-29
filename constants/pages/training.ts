@@ -462,31 +462,37 @@ export const page: PageContent = {
         {
           num: "01",
           title: "AI career support agents",
+          tint: true,
           text: "Improve your CV, LinkedIn profile, interview preparation and career planning.",
         },
         {
           num: "02",
           title: "AI job assistant & Job Search OS",
+          tint: true,
           text: "Discover relevant opportunities and organise your job search.",
         },
         {
           num: "03",
           title: "Jobs & opportunities marketplace",
+          tint: true,
           text: "Browse local, remote and international vacancies.",
         },
         {
           num: "04",
           title: "Internships & practical experience",
+          tint: true,
           text: "Find opportunities to develop relevant experience.",
         },
         {
           num: "05",
           title: "Human career services",
+          tint: true,
           text: "Access personalised career reviews, consultations and coaching.",
         },
         {
           num: "06",
           title: "Talent & freelancer marketplace",
+          tint: true,
           text: "Build professional visibility and discover freelance opportunities.",
         },
       ],
@@ -541,6 +547,7 @@ export const page: PageContent = {
       cards: [
         {
           title: "Monthly Membership",
+          plan: true,
           text: "Stay ready for your next opportunity.",
           list: [
             "Three Live Classes Weekly",
@@ -562,6 +569,7 @@ export const page: PageContent = {
         },
         {
           title: "Annual Membership",
+          plan: true,
           text: "Twelve months. One payment. Save ₦60,000 compared with 12 monthly payments.",
           list: [
             "Everything in Monthly Membership",

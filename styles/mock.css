@@ -10,7 +10,7 @@
   border-radius: 22px;
   background: #fff;
   font-size: 13px;
-  color: var(--ink);
+  color: #1d2a1f;
   box-shadow: 0 40px 80px -40px rgb(11 82 36 / 45%);
 }
 .mock-flat {
@@ -97,7 +97,8 @@
   cursor: pointer;
   border: 0;
   border-radius: 9px;
-  background: transparent;
+  /* colour only: the shorthand also animates the background position */
+  background-color: transparent;
   padding: 7px 12px;
   font: inherit;
   font-size: 12.5px;
@@ -106,7 +107,7 @@
   transition: 0.2s;
 }
 .mock-tab[data-state="active"] {
-  background: #fff;
+  background-color: #fff;
   font-weight: 600;
   color: var(--g);
   box-shadow: 0 2px 8px -4px rgb(11 82 36 / 40%);
@@ -115,13 +116,7 @@
   outline: 2px solid var(--g);
 }
 .mock-pane {
-  animation: mock-in 0.35s ease;
-}
-@keyframes mock-in {
-  from {
-    opacity: 0;
-    transform: translateY(6px);
-  }
+  animation: wkin 0.35s ease;
 }
 @media (prefers-reduced-motion: reduce) {
   .mock-pane {
@@ -896,4 +891,12 @@
   .mock-tr > span:nth-child(4) {
     display: none;
   }
+}
+
+.mock-card[draggable="true"] {
+  cursor: grab;
+}
+.mock-bcol.is-over {
+  outline: 2px dashed var(--g);
+  outline-offset: -2px;
 }

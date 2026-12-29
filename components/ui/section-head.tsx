@@ -14,6 +14,8 @@ interface SectionHeadProps {
   // Max width of the heading block in px
   titleWidth?: number;
   leadWidth?: number;
+  // A few intros in the design are set a size smaller
+  leadSize?: "md" | "lg";
 }
 
 const TITLE_SIZE = "text-section";
@@ -30,6 +32,7 @@ export const SectionHead = ({
   className,
   titleWidth,
   leadWidth,
+  leadSize = "lg",
 }: SectionHeadProps) => {
   const heading = (
     <div className="pt-[18px]" style={titleWidth ? { maxWidth: titleWidth } : undefined}>
@@ -39,7 +42,9 @@ export const SectionHead = ({
   const leadNode = lead ? (
     <p
       className={cn(
-        "m-0 text-[17px] leading-[1.62]",
+        "m-0",
+        leadSize === "lg" ? "text-[18px]" : "text-[17px]",
+        "leading-[1.6]",
         tone === "green" ? "text-muted" : "text-[#C9D6C3]",
         align === "center" && "mx-auto",
       )}

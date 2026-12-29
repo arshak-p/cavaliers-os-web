@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { Button } from "@/components/ui/button";
@@ -60,7 +61,7 @@ export const Actions = ({
   return (
     <div className={cn("mt-[34px] flex flex-wrap gap-3", center && "justify-center", className)}>
       {actions.map((a) => (
-        <Button key={a.label + a.href} href={a.href} variant={a.variant} magnetic>
+        <Button key={a.label + a.href} href={a.href} variant={a.variant}>
           {a.label}
         </Button>
       ))}
@@ -75,35 +76,58 @@ export const BlockHead = ({
   as = "h2",
   className,
   withActions = false,
+  stacked = false,
 }: {
   header: BlockHeader;
   tone: Tone;
   as?: "h1" | "h2";
   className?: string;
   withActions?: boolean;
+  // keep the intro under the heading
+  stacked?: boolean;
 }) => {
   const center = header.align === "center";
   const dark = tone === "green";
+  // as in the design, a left-aligned heading sits beside its intro when both fit
+  const row = !stacked && !center && !!header.title && !!header.lead?.length;
   if (!header.title && !header.eyebrow && !header.lead) return null;
   return (
-    <div className={cn(center && "text-center", className)}>
-      {header.eyebrow && (
-        <Eyebrow className={dark ? "text-yellow" : undefined}>{header.eyebrow}</Eyebrow>
+    <div
+      style={
+        header.titleWidth ? ({ "--title-w": `${header.titleWidth}px` } as CSSProperties) : undefined
+      }
+      className={cn(
+        center && "text-center",
+        row && "flex flex-wrap items-end justify-between gap-10",
+        className,
+        // phones use a tighter gap under a section heading
+        /\bmb-1[24]\b/.test(className ?? "") && "max-[700px]:mb-10",
       )}
-      {header.title && (
-        <Heading
-          as={as}
-          lines={[header.title]}
-          accent={false}
-          tone={dark ? "cream" : "green"}
-          className={cn("text-title", center ? "mx-auto max-w-[900px]" : "max-w-[720px]")}
-        />
-      )}
+    >
+      {/* one column of the row: the label stays with its heading */}
+      <div>
+        {header.eyebrow && (
+          <Eyebrow className={dark ? "text-yellow" : undefined}>{header.eyebrow}</Eyebrow>
+        )}
+        {header.title && (
+          <Heading
+            as={as}
+            lines={[header.title]}
+            accent={false}
+            tone={dark ? "cream" : "green"}
+            className={cn(
+              "text-title",
+              center ? "mx-auto max-w-[var(--title-w,860px)]" : "max-w-[720px]",
+            )}
+          />
+        )}
+      </div>
       {header.lead?.map((l, i) => (
         <p
           key={i}
           className={cn(
-            "text-lead mt-[18px] mb-0 max-w-[640px]",
+            "text-lead mb-0",
+            row ? "mt-0 max-w-[460px]" : "mt-[18px] max-w-[640px]",
             dark ? "text-[#C9D6C3]" : "text-muted",
             center && "mx-auto",
           )}

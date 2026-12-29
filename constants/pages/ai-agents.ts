@@ -119,6 +119,7 @@ export const page: PageContent = {
           },
         },
       ],
+      spaced: true,
       title: "Choose your agents",
       lead: ["Each category has its own subscription."],
       id: "agents",
@@ -250,6 +251,14 @@ export const page: PageContent = {
                 footnote: "Also includes saved documents, available templates and PDF exports.",
                 cta: {
                   label: "Get Pro",
+                  request: {
+                    kind: "pro",
+                    name: "Résumé & job application AI",
+                    title: "Get Résumé & job application AI Pro",
+                    text: "5 uses of every tool in this category, every month.",
+                    monthly: "$9",
+                    yearly: "$86.40",
+                  },
                   href: "/get-started",
                   variant: "yellow",
                 },
@@ -291,6 +300,7 @@ export const page: PageContent = {
                 ],
                 cta: {
                   label: "Build My Plan",
+                  request: { kind: "custom", name: "Résumé & job application AI" },
                   href: null,
                   variant: "outline",
                 },
@@ -415,6 +425,14 @@ export const page: PageContent = {
                 showAll: "Show all 15 tools",
                 cta: {
                   label: "Get Pro",
+                  request: {
+                    kind: "pro",
+                    name: "LinkedIn & branding AI",
+                    title: "Get LinkedIn & branding AI Pro",
+                    text: "5 uses of every tool in this category, every month.",
+                    monthly: "$9",
+                    yearly: "$86.40",
+                  },
                   href: "/get-started",
                   variant: "yellow",
                 },
@@ -456,6 +474,7 @@ export const page: PageContent = {
                 ],
                 cta: {
                   label: "Build My Plan",
+                  request: { kind: "custom", name: "LinkedIn & branding AI" },
                   href: null,
                   variant: "outline",
                 },
@@ -580,6 +599,14 @@ export const page: PageContent = {
                 showAll: "Show all 15 tools",
                 cta: {
                   label: "Get Pro",
+                  request: {
+                    kind: "pro",
+                    name: "Portfolio & career development AI",
+                    title: "Get Portfolio & career development AI Pro",
+                    text: "5 uses of every tool in this category, every month.",
+                    monthly: "$9",
+                    yearly: "$86.40",
+                  },
                   href: "/get-started",
                   variant: "yellow",
                 },
@@ -621,6 +648,7 @@ export const page: PageContent = {
                 ],
                 cta: {
                   label: "Build My Plan",
+                  request: { kind: "custom", name: "Portfolio & career development AI" },
                   href: null,
                   variant: "outline",
                 },
@@ -745,6 +773,14 @@ export const page: PageContent = {
                 showAll: "Show all 15 tools",
                 cta: {
                   label: "Get Pro",
+                  request: {
+                    kind: "pro",
+                    name: "AI interview support",
+                    title: "Get AI interview support Pro",
+                    text: "5 uses of every tool in this category, every month.",
+                    monthly: "$9",
+                    yearly: "$86.40",
+                  },
                   href: "/get-started",
                   variant: "yellow",
                 },
@@ -786,6 +822,7 @@ export const page: PageContent = {
                 ],
                 cta: {
                   label: "Build My Plan",
+                  request: { kind: "custom", name: "AI interview support" },
                   href: null,
                   variant: "outline",
                 },
@@ -910,6 +947,14 @@ export const page: PageContent = {
                 showAll: "Show all 15 tools",
                 cta: {
                   label: "Get Pro",
+                  request: {
+                    kind: "pro",
+                    name: "Freelancer AI agents",
+                    title: "Get Freelancer AI agents Pro",
+                    text: "5 uses of every tool in this category, every month.",
+                    monthly: "$9",
+                    yearly: "$86.40",
+                  },
                   href: "/get-started",
                   variant: "yellow",
                 },
@@ -951,6 +996,7 @@ export const page: PageContent = {
                 ],
                 cta: {
                   label: "Build My Plan",
+                  request: { kind: "custom", name: "Freelancer AI agents" },
                   href: null,
                   variant: "outline",
                 },
@@ -1075,6 +1121,14 @@ export const page: PageContent = {
                 showAll: "Show all 15 tools",
                 cta: {
                   label: "Get Pro",
+                  request: {
+                    kind: "pro",
+                    name: "Career readiness & planning AI",
+                    title: "Get Career readiness & planning AI Pro",
+                    text: "5 uses of every tool in this category, every month.",
+                    monthly: "$9",
+                    yearly: "$86.40",
+                  },
                   href: "/get-started",
                   variant: "yellow",
                 },
@@ -1116,6 +1170,7 @@ export const page: PageContent = {
                 ],
                 cta: {
                   label: "Build My Plan",
+                  request: { kind: "custom", name: "Career readiness & planning AI" },
                   href: null,
                   variant: "outline",
                 },
@@ -1187,6 +1242,14 @@ export const page: PageContent = {
           ],
           cta: {
             label: "Get Complete",
+            request: {
+              kind: "pro",
+              name: "Complete AI Career Suite",
+              title: "Get the Complete Suite",
+              text: "5 uses of every AI career tool across all six categories, every month.",
+              monthly: "$29",
+              yearly: "$278.40",
+            },
             href: "/get-started",
             variant: "yellow",
           },
@@ -1219,6 +1282,7 @@ export const page: PageContent = {
           ],
           cta: {
             label: "Contact Sales",
+            request: { kind: "custom", name: "Complete AI Career Suite" },
             href: null,
             variant: "outline",
           },

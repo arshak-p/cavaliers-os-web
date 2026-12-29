@@ -51,7 +51,7 @@ export const FooterWordmark = ({ text }: { text: string }) => {
     <div
       ref={ref}
       aria-hidden="true"
-      className="text-yellow mt-5 overflow-hidden text-[clamp(70px,15.5vw,230px)] leading-[0.82] font-semibold tracking-[-0.06em] whitespace-nowrap select-none"
+      className="text-yellow mt-5 flex overflow-hidden text-[clamp(70px,15.5vw,230px)] leading-[0.82] font-semibold tracking-[-0.06em] whitespace-nowrap select-none"
     >
       {Array.from(text).map((ch, i) => (
         <span key={i} className="inline-block">

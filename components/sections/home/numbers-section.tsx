@@ -9,15 +9,25 @@ import type { NumbersContent } from "@/types/home";
 
 // Four headline figures
 export const NumbersSection = ({ content }: { content: NumbersContent }) => {
-  const [active, setActive] = useState(0);
+  // No card is lit until the pointer or keyboard picks one
+  const [active, setActive] = useState(-1);
   return (
-    <section aria-labelledby="numbers-title" className="bg-white py-16 sm:py-24">
+    <section aria-labelledby="numbers-title" className="bg-white py-16 min-[701px]:py-24">
       <Container>
         <span id="numbers-title" className="sr-only">
           {content.heading}
         </span>
-        <SectionHead title={content.heading} lead={content.lead} titleWidth={760} leadWidth={420} />
-        <ul className="m-0 mt-[60px] grid list-none gap-5 rounded-[36px] border border-[#EFE9D6] bg-[linear-gradient(180deg,#fff,#FBF8EE)] p-5 sm:grid-cols-2 sm:p-[30px] lg:grid-cols-4">
+        <SectionHead
+          title={content.heading}
+          lead={content.lead}
+          titleWidth={760}
+          leadWidth={400}
+          leadSize="md"
+        />
+        <ul
+          onMouseLeave={() => setActive(-1)}
+          className="m-0 mt-[60px] grid list-none gap-5 rounded-[36px] border border-[#EFE9D6] bg-[linear-gradient(180deg,#fff,#FBF8EE)] p-5 sm:grid-cols-2 sm:p-[30px] lg:grid-cols-4"
+        >
           {content.stats.map((stat, i) => {
             const on = active === i;
             return (
@@ -34,18 +44,11 @@ export const NumbersSection = ({ content }: { content: NumbersContent }) => {
                 )}
               >
                 <div className="relative z-10 px-[26px] pt-[26px]">
-                  <h3
-                    className={cn(
-                      "m-0 text-[17px] font-semibold transition-colors duration-500",
-                      on ? "text-green" : "text-[#9A9A90]",
-                    )}
-                  >
-                    {stat.title}
-                  </h3>
+                  <h3 className="text-green m-0 text-[17px] font-semibold">{stat.title}</h3>
                   <p
                     className={cn(
                       "mt-2 mb-0 text-[14.5px] leading-[1.55] transition-colors duration-500",
-                      on ? "text-[#3A4A3C]" : "text-[#ABABA2]",
+                      on ? "text-[#3A4A3C]" : "text-muted",
                     )}
                   >
                     {stat.text}
@@ -72,7 +75,7 @@ export const NumbersSection = ({ content }: { content: NumbersContent }) => {
                       "text-[clamp(54px,5.4vw,82px)] leading-none font-semibold tracking-[-0.045em] transition-colors duration-600",
                       on
                         ? "bg-[linear-gradient(180deg,#F4C451,#D99A14)] bg-clip-text text-transparent"
-                        : "text-[#ECE8DC]",
+                        : "text-green",
                     )}
                   />
                 </div>

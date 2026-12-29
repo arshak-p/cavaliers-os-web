@@ -8,7 +8,7 @@ import type { InsightsContent } from "@/types/home";
 // Insights and resources: three article cards
 export const InsightsSection = ({ content }: { content: InsightsContent }) => {
   return (
-    <section aria-labelledby="insights-title" className="bg-cream py-16 sm:py-24">
+    <section aria-labelledby="insights-title" className="bg-cream py-16 min-[701px]:py-24">
       <Container>
         <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
           <div className="max-w-[700px] pt-[18px]">
@@ -17,15 +17,16 @@ export const InsightsSection = ({ content }: { content: InsightsContent }) => {
             </span>
             <Heading lines={[content.heading]} accent={false} className="text-section" />
           </div>
-          <Button href={content.cta.href} variant="outline" magnetic>
+          <Button href={content.cta.href} variant="outline">
             {content.cta.label}
           </Button>
         </div>
         <ul className="m-0 mt-14 grid list-none gap-5 p-0 md:grid-cols-3">
           {content.items.map((item) => (
             <li
+              data-notilt
               key={item.title}
-              className="group border-line relative flex flex-col overflow-hidden rounded-[28px] border bg-white transition-[transform,translate,scale,rotate,box-shadow] duration-500 hover:-translate-y-1.5 hover:shadow-[0_34px_60px_-34px_rgba(11,82,36,.5)]"
+              className="group border-line relative flex flex-col overflow-hidden rounded-[28px] border bg-white transition-shadow duration-500 hover:shadow-[0_40px_70px_-40px_rgba(11,82,36,.55)]"
             >
               <div className="relative h-[240px] overflow-hidden bg-[#cfdcc9]">
                 <Image

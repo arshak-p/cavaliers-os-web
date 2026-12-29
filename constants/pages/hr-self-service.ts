@@ -149,20 +149,24 @@ export const page: PageContent = {
         {
           icon: "i893406",
           title: "More independence for employees",
+          tint: true,
           text: "Access personal information and manage routine HR requests.",
         },
         {
           icon: "id89e2e",
           title: "Less administrative work for HR",
+          tint: true,
           text: "Reduce paperwork, repeated enquiries and manual follow-ups.",
         },
         {
           icon: "ic2e545",
           title: "Better visibility for managers",
+          tint: true,
           text: "Keep team information, requests and approvals within reach.",
         },
       ],
       eyebrow: "THE VALUE",
+      titleWidth: 900,
       title: "Your HR team has better things to do than answer the same questions",
       lead: [
         "Give employees direct access to everyday HR services while reducing administrative work and keeping managers in control.",
@@ -786,6 +790,7 @@ export const page: PageContent = {
       type: "ecosystem",
       tone: "cream",
       eyebrow: "CONNECTED WORKFORCE MANAGEMENT",
+      titleWidth: 900,
       title: "One workspace, connected to the rest of your business",
       lead: [
         "Bring everyday employee services together with the HR and workforce tools your organisation relies on.",
@@ -843,6 +848,7 @@ export const page: PageContent = {
     {
       type: "split",
       tone: "white",
+      titleWidth: 1240,
       title: "Questions about employee self-service & HR workspaces",
       lead: ["Can’t find what you’re looking for? Our team is happy to help."],
       actions: [
@@ -918,6 +924,11 @@ export const page: PageContent = {
       type: "split",
       tone: "cream",
       eyebrow: "REQUEST A DEMO",
+      points: [
+        "Explore the relevant product capabilities.",
+        "Discuss your organisation's workforce needs.",
+        "Understand the proposed implementation options.",
+      ],
       title: "See how Cavaliers OS can work for your team",
       lead: [
         "Discover how connected employee, manager and HR workspaces can simplify everyday people operations.",

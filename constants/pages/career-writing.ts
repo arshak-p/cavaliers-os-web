@@ -139,6 +139,7 @@ export const page: PageContent = {
       cards: [
         {
           title: "Single document",
+          plan: true,
           text: "One piece of writing.",
           list: ["Writer brief", "1 revision", "5-day delivery"],
           price: {
@@ -154,6 +155,7 @@ export const page: PageContent = {
         },
         {
           title: "Career pack",
+          plan: true,
           text: "CV, LinkedIn and cover letter.",
           list: ["Three documents", "2 revisions each", "Writer call"],
           price: {
@@ -171,6 +173,7 @@ export const page: PageContent = {
         },
         {
           title: "Portfolio pack",
+          plan: true,
           text: "Bio and three case studies.",
           list: ["Professional bio", "3 case studies", "Portfolio structure advice"],
           price: {

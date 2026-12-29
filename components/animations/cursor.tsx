@@ -1,168 +1,87 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { usePointerFine, usePrefersReducedMotion } from "@/hooks/use-media";
+import { getGsap } from "@/lib/gsap";
 
-type Mood = "idle" | "link" | "hire" | "apply" | "profile" | "view" | "drag" | "text";
+const PHOTO = ".ph,[data-ph]";
+const CAROUSEL = '[data-name="Talent carousel"]';
+const CLICKABLE = "a,button,[role=button],.acc-h,label,select,input,textarea";
 
-// Words shown inside the cursor for each mood
-const LABELS: Partial<Record<Mood, string>> = {
-  hire: "HIRE",
-  apply: "APPLY",
-  profile: "PROFILE",
-  view: "VIEW",
-  drag: "DRAG",
-};
-
-const HIRE_PATHS = /^\/(post-job|get-started|find-talent|talent-search|talent-network|hire)/;
-const APPLY_PATHS = /^\/(jobs|find-work|freelance-jobs|internships)/;
-
-// Picks the cursor mood for whatever sits under the pointer: the client's services drive the
-// wording
-export function moodFor(target: Element | null): Mood {
-  if (!target) return "idle";
-  const explicit = target.closest<HTMLElement>("[data-cursor]")?.dataset.cursor;
-  if (explicit === "view" || explicit === "drag") return explicit;
-  if (target.closest("input:not([type=checkbox]):not([type=radio]):not([type=range]), textarea")) {
-    return "text";
-  }
-  const link = target.closest<HTMLAnchorElement>("a[href]");
-  if (link) {
-    const path = link.getAttribute("href") ?? "";
-    if (path.startsWith("/freelancers/")) return "profile";
-    if (HIRE_PATHS.test(path)) return "hire";
-    if (APPLY_PATHS.test(path)) return "apply";
-  }
-  if (target.closest("a, button, label, select, summary, [role=button], [role=tab]")) return "link";
-  return "idle";
-}
-
-// Team-mate cursor: a brand arrow that sits exactly on the pointer, with a name tag gliding after
-// it, like a recruiter working beside the visitor
+// The design's cursor: a ring that trails the mouse and a dot that sits on it. The system
+// cursor stays visible underneath.
 export const Cursor = () => {
-  const fine = usePointerFine();
-  const reduce = usePrefersReducedMotion();
-  const enabled = fine && !reduce;
-  const tag = useRef<HTMLDivElement>(null);
-  const arrow = useRef<HTMLDivElement>(null);
-  const label = useRef<HTMLSpanElement>(null);
+  const ringRef = useRef<HTMLDivElement>(null);
+  const dotRef = useRef<HTMLDivElement>(null);
+  const labelRef = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
-    const tagEl = tag.current;
-    const arrowEl = arrow.current;
-    const labelEl = label.current;
-    if (!enabled || !tagEl || !arrowEl || !labelEl) return;
+    const ring = ringRef.current!;
+    const dot = dotRef.current!;
+    const label = labelRef.current!;
+    if (
+      window.matchMedia("(hover: none), (pointer: coarse), (prefers-reduced-motion: reduce)")
+        .matches
+    )
+      return;
 
-    const root = document.documentElement;
-    root.classList.add("has-cursor");
-    let mx = 0;
-    let my = 0;
-    let rx = 0;
-    let ry = 0;
-    let raf = 0;
-    let last = 0;
-    let shown = false;
+    const { gsap } = getGsap();
+    let mx = window.innerWidth / 2;
+    let my = window.innerHeight / 2;
+    let cx = mx;
+    let cy = my;
 
-    const place = (el: HTMLElement, x: number, y: number) => {
-      el.style.transform = `translate3d(${x}px, ${y}px, 0)`;
-    };
-    const setMood = (target: Element | null) => {
-      const mood = moodFor(target);
-      if (tagEl.dataset.mood === mood) return;
-      tagEl.dataset.mood = mood;
-      arrowEl.dataset.mood = mood;
-      labelEl.textContent = LABELS[mood] ?? "";
-    };
-    // The tag only animates while it is catching up, at the same speed on any screen refresh rate
-    const loop = (now: number) => {
-      const ease = 1 - Math.pow(0.78, Math.min(now - last, 64) / 16.7);
-      last = now;
-      rx += (mx - rx) * ease;
-      ry += (my - ry) * ease;
-      const settled = Math.abs(mx - rx) < 0.1 && Math.abs(my - ry) < 0.1;
-      if (settled) {
-        rx = mx;
-        ry = my;
-      }
-      place(tagEl, rx, ry);
-      // Keep the tag on screen near the right edge
-      tagEl.classList.toggle("is-flipped", mx > window.innerWidth - 130);
-      raf = settled ? 0 : requestAnimationFrame(loop);
-    };
-    const follow = () => {
-      if (raf) return;
-      last = performance.now();
-      raf = requestAnimationFrame(loop);
+    const show = (on: boolean) => {
+      ring.style.opacity = dot.style.opacity = on ? "1" : "0";
     };
     const onMove = (e: MouseEvent) => {
       mx = e.clientX;
       my = e.clientY;
-      place(arrowEl, mx, my);
-      if (!shown) {
-        // Appear under the pointer instead of flying in from where it last left
-        shown = true;
-        rx = mx;
-        ry = my;
-        place(tagEl, rx, ry);
-        root.classList.add("cursor-on");
+      dot.style.transform = `translate(${mx}px,${my}px)`;
+      show(true);
+    };
+    const follow = () => {
+      cx += (mx - cx) * 0.16;
+      cy += (my - cy) * 0.16;
+      ring.style.transform = `translate(${cx}px,${cy}px)`;
+    };
+    const onOver = (e: MouseEvent) => {
+      const t = e.target;
+      if (!(t instanceof Element)) return;
+      ring.classList.remove("big", "lnk");
+      label.textContent = "";
+      const carousel = t.closest(CAROUSEL);
+      const photo = t.closest(PHOTO) || (t instanceof HTMLImageElement && t.width >= 200);
+      if (carousel || photo) {
+        ring.classList.add("big");
+        label.textContent = carousel ? "DRAG" : "VIEW";
+      } else if (t.closest(CLICKABLE)) {
+        ring.classList.add("lnk");
       }
-      follow();
+      ring.classList.toggle("dark", !!t.closest("footer,.bg-green,[data-dark]"));
     };
-    const onOver = (e: MouseEvent) => setMood(e.target instanceof Element ? e.target : null);
-    // Content moves under a still pointer while scrolling
-    const onScroll = () => {
-      if (shown) setMood(document.elementFromPoint(mx, my));
-    };
-    const onDown = (e: MouseEvent) => {
-      arrowEl.classList.add("is-down");
-      if (tagEl.dataset.mood === "text") return;
-      const ripple = document.createElement("i");
-      ripple.className = "fx-ripple";
-      ripple.setAttribute("aria-hidden", "true");
-      ripple.style.left = `${e.clientX}px`;
-      ripple.style.top = `${e.clientY}px`;
-      ripple.addEventListener("animationend", () => ripple.remove());
-      document.body.append(ripple);
-    };
-    const onUp = () => arrowEl.classList.remove("is-down");
-    const onLeave = () => {
-      shown = false;
-      root.classList.remove("cursor-on");
-      onUp();
-    };
+    const onLeave = () => show(false);
+    const onEnter = () => show(true);
 
-    window.addEventListener("mousemove", onMove);
-    document.addEventListener("mouseover", onOver);
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("mousedown", onDown, true);
-    window.addEventListener("mouseup", onUp, true);
-    window.addEventListener("blur", onLeave);
-    root.addEventListener("mouseleave", onLeave);
+    window.addEventListener("mousemove", onMove, { passive: true });
+    document.addEventListener("mouseover", onOver, { passive: true });
+    document.documentElement.addEventListener("mouseleave", onLeave);
+    document.documentElement.addEventListener("mouseenter", onEnter);
+    gsap.ticker.add(follow);
     return () => {
-      root.classList.remove("has-cursor", "cursor-on");
+      gsap.ticker.remove(follow);
       window.removeEventListener("mousemove", onMove);
       document.removeEventListener("mouseover", onOver);
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("mousedown", onDown, true);
-      window.removeEventListener("mouseup", onUp, true);
-      window.removeEventListener("blur", onLeave);
-      root.removeEventListener("mouseleave", onLeave);
-      cancelAnimationFrame(raf);
-      document.querySelectorAll(".fx-ripple").forEach((r) => r.remove());
+      document.documentElement.removeEventListener("mouseleave", onLeave);
+      document.documentElement.removeEventListener("mouseenter", onEnter);
     };
-  }, [enabled]);
+  }, []);
 
-  if (!enabled) return null;
   return (
     <>
-      <div ref={tag} aria-hidden="true" className="fx-cursor" data-mood="idle">
-        <span ref={label} className="fx-cursor-tag" />
+      <div id="cur" ref={ringRef} aria-hidden="true">
+        <span ref={labelRef} />
       </div>
-      <div ref={arrow} aria-hidden="true" className="fx-cursor-arrow" data-mood="idle">
-        <svg width="24" height="24" viewBox="0 0 24 24">
-          <path d="M3 3l7.2 18 2.5-7.3L20 11.2z" />
-        </svg>
-      </div>
+      <div id="curdot" ref={dotRef} aria-hidden="true" />
     </>
   );
 };

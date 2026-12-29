@@ -82,16 +82,19 @@ export const page: PageContent = {
         {
           num: "01",
           title: "Demand outpaces supply",
+          tint: true,
           text: "Experienced product professionals get several offers at once.",
         },
         {
           num: "02",
           title: "Hard to assess",
+          tint: true,
           text: "Titles vary wildly. Without expert screening, it’s easy to hire the wrong level.",
         },
         {
           num: "03",
           title: "Generic recruiters miss the nuance",
+          tint: true,
           text: "You need people who understand the work to find the right fit.",
         },
       ],

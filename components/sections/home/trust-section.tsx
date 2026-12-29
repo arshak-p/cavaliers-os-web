@@ -19,7 +19,7 @@ const GLYPHS: GlyphName[] = [
 // Trust, safety and compliance: seven principles on a dark green band (three above, four below)
 export const TrustSection = ({ content }: { content: TrustContent }) => {
   return (
-    <section aria-labelledby="trust-title" className="bg-green text-cream py-16 sm:py-24">
+    <section aria-labelledby="trust-title" className="bg-green text-cream py-16 min-[701px]:py-24">
       <Container>
         <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
           <div className="max-w-[700px] pt-[18px]">
@@ -33,21 +33,22 @@ export const TrustSection = ({ content }: { content: TrustContent }) => {
               className="text-section"
             />
           </div>
-          <Button href={content.cta.href} variant="yellow" magnetic>
+          <Button href={content.cta.href} variant="yellow">
             {content.cta.label}
           </Button>
         </div>
         <ul className="m-0 mt-12 grid list-none gap-5 p-0 sm:grid-cols-2 lg:grid-cols-12">
           {content.items.map((item, i) => (
             <li
+              data-notilt
               key={item.num}
               className={cn(
-                "group hover:border-yellow border-cream/16 rounded-[26px] border bg-white/6 p-6 transition-[border-color,transform,translate,scale,rotate,box-shadow] duration-500 hover:-translate-y-2 hover:shadow-[0_34px_60px_-30px_rgba(0,0,0,.45)] sm:p-[29px]",
+                "group hover:border-yellow border-cream/16 rounded-[26px] border bg-white/6 p-6 hover:bg-white/10 hover:shadow-[0_40px_70px_-40px_rgba(11,82,36,.55)] sm:p-[29px]",
                 i < 3 ? "lg:col-span-4" : "lg:col-span-3",
               )}
             >
               <div className="flex items-start justify-between">
-                <span className="bg-yellow/14 text-yellow flex size-12 items-center justify-center rounded-2xl transition-transform duration-600 group-hover:scale-110 group-hover:-rotate-[10deg]">
+                <span className="bg-yellow/14 text-yellow group-hover:bg-yellow group-hover:text-green flex size-12 items-center justify-center rounded-2xl transition duration-500 group-hover:-rotate-[6deg]">
                   <Glyph name={GLYPHS[i]} />
                 </span>
                 <span className="text-[13px] text-[#B7C9B2]">{item.num}</span>

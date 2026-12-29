@@ -12,15 +12,15 @@ import { SolutionSlider } from "./solution-slider";
 export const SolutionsSection = ({ content }: { content: SolutionsContent }) => {
   const { closing } = content;
   return (
-    <section aria-labelledby="solutions-title" className="bg-white pb-16 sm:pb-24">
-      <Container className="pt-16 text-center sm:pt-24">
+    <section aria-labelledby="solutions-title" className="bg-white pb-16 min-[701px]:pb-24">
+      <Container className="pt-16 text-center sm:pt-0">
         <span id="solutions-title" className="sr-only">
           {content.heading}
         </span>
         <div className="mx-auto max-w-[900px]">
           <Heading lines={[content.heading]} accent={false} className="text-section" />
         </div>
-        <p className="text-muted mx-auto mt-5 mb-0 max-w-[600px] text-[18px] leading-[1.6]">
+        <p className="text-muted mx-auto mt-5 mb-0 max-w-[620px] text-[18px] leading-[1.6]">
           {content.lead}
         </p>
       </Container>
@@ -73,7 +73,7 @@ export const SolutionsSection = ({ content }: { content: SolutionsContent }) => 
                 key={p.href}
                 href={p.href}
                 className={cn(
-                  "group flex items-center gap-[18px] rounded-3xl p-[22px] transition-[transform,translate,scale,rotate,box-shadow] duration-500 hover:-translate-y-1",
+                  "group flex items-center gap-[18px] rounded-3xl p-[22px] transition-shadow duration-500",
                   p.tone === "green"
                     ? "bg-green text-cream shadow-[0_24px_50px_-28px_rgba(11,82,36,.8)]"
                     : "text-green bg-white shadow-[0_20px_44px_-30px_rgba(11,82,36,.45)]",

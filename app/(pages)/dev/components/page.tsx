@@ -66,9 +66,6 @@ export default function ComponentsPage() {
           <Button variant="green" size="sm">
             Small
           </Button>
-          <Button variant="green" magnetic>
-            Magnetic
-          </Button>
           <Button variant="green" arrow={false}>
             No arrow
           </Button>

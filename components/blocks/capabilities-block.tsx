@@ -21,7 +21,7 @@ export const CapabilitiesBlock = ({ block }: { block: Data }) => {
             aria-selected={i === active}
             onClick={() => setActive(i)}
             className={cn(
-              "cursor-pointer rounded-full border px-[18px] py-2.5 text-[14.5px] font-medium transition-colors",
+              "cursor-pointer rounded-full border px-[18px] py-2.5 text-[14.5px] font-medium transition-[background,color] duration-350",
               i === active ? "bg-green border-green text-white" : "border-line text-green bg-white",
             )}
           >
@@ -30,7 +30,11 @@ export const CapabilitiesBlock = ({ block }: { block: Data }) => {
         ))}
       </div>
       {tab && (
-        <div role="tabpanel" className="grid items-start gap-10 lg:grid-cols-[.8fr_1.2fr]">
+        <div
+          key={tab.label}
+          role="tabpanel"
+          className="tpanel-in grid items-start gap-10 lg:grid-cols-[.8fr_1.2fr]"
+        >
           <div className="bg-green text-cream rounded-[26px] p-8 lg:sticky lg:top-[120px]">
             <PageIcon name={tab.icon} size={30} className="text-yellow" />
             <h3 className="mt-4 mb-0 text-[26px] font-semibold">{tab.title}</h3>

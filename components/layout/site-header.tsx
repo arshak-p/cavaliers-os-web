@@ -46,8 +46,10 @@ export const SiteHeader = () => {
   useEffect(() => {
     const onScroll = () => {
       const y = window.scrollY;
-      setHidden(y > lastY.current && y > 200 && !openRef.current);
-      setScrolled(y > 8);
+      // The home page keeps the bar a little longer before hiding it
+      const limit = window.location.pathname === "/" ? 400 : 200;
+      setHidden(y > lastY.current && y > limit && !openRef.current);
+      setScrolled(y > 40);
       lastY.current = y;
     };
     onScroll();
@@ -107,10 +109,11 @@ export const SiteHeader = () => {
     <div ref={rootRef}>
       <header
         className={cn(
-          "border-line ease-brand fixed top-5 left-1/2 z-[80] flex h-[68px] w-[min(var(--w),calc(100%-32px))] -translate-x-1/2 items-center rounded-[34px] border bg-white/90 pr-2.5 pl-[22px] backdrop-blur-xl transition-[transform,translate,scale,rotate,box-shadow] duration-500",
+          "border-line ease-brand fixed left-1/2 z-[80] flex h-[68px] w-[min(var(--w),calc(100%-32px))] -translate-x-1/2 items-center rounded-[34px] border bg-white/90 pr-2.5 pl-[22px] backdrop-blur-xl transition-[transform,translate,scale,rotate,box-shadow] duration-500",
           scrolled
             ? "shadow-[0_14px_36px_-16px_rgba(11,82,36,0.45)]"
             : "shadow-[0_10px_30px_-18px_rgba(11,82,36,0.35)]",
+          pathname === "/" ? "top-7" : "top-5",
           hidden && "-translate-y-[150%]",
         )}
       >
@@ -167,7 +170,7 @@ export const SiteHeader = () => {
             <Link href={loginLink.href} className="text-green text-[15px] font-semibold">
               {loginLink.label}
             </Link>
-            <Button href={getStartedLink.href} size="sm" magnetic>
+            <Button href={getStartedLink.href} size="sm">
               {getStartedLink.label}
             </Button>
           </div>
@@ -200,6 +203,8 @@ export const SiteHeader = () => {
           </button>
         </div>
       </header>
+
+      <div aria-hidden="true" className={cn("fx-dim", open && "is-on")} />
 
       {/* Mega menus sit under the header; closed ones are invisible and not focusable */}
       <div className="pointer-events-none fixed top-24 left-1/2 z-[79] w-[min(var(--w),calc(100%-32px))] -translate-x-1/2 max-[1060px]:hidden">

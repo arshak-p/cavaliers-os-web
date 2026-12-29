@@ -439,6 +439,7 @@ export const page: PageContent = {
       cards: [
         {
           title: "Single post",
+          plan: true,
           text: "One job, live for 30 days.",
           list: [
             "Standard listing",
@@ -459,6 +460,7 @@ export const page: PageContent = {
         },
         {
           title: "Growth",
+          plan: true,
           text: "For teams hiring every month.",
           list: [
             "Up to 10 active jobs",
@@ -482,6 +484,7 @@ export const page: PageContent = {
         },
         {
           title: "Scale",
+          plan: true,
           text: "For high-volume hiring.",
           list: [
             "Unlimited jobs",

@@ -1,6 +1,6 @@
 "use client";
 
-import * as RadixTabs from "@radix-ui/react-tabs";
+import * as RadixTabs from "@/components/ui/tab-parts";
 import { useEffect, useState, type ReactNode } from "react";
 
 export interface TabItem {

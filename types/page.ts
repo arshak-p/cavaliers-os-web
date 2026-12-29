@@ -20,6 +20,10 @@ export type Tone = "white" | "cream" | "green";
 
 // Optional heading group shared by most blocks
 export interface BlockHeader {
+  // widest a centred heading may run, when it differs from 860px
+  titleWidth?: number;
+  // keeps the full top padding where the design has an anchor between two sections
+  spaced?: boolean;
   // Anchor id, so links like #apply and #pricing keep working
   id?: string;
   eyebrow?: string;
@@ -77,8 +81,16 @@ export interface CardItem {
   price?: { amount: string; yearly?: string; note: string };
   tag?: string;
   featured?: boolean;
+  // Small role tags under the title
+  chips?: string[];
+  // Cream card instead of white
+  tint?: boolean;
+  // Plan layout: does not fill with colour on hover
+  plan?: boolean;
   action?: Action;
   link?: TextLink;
+  // picture behind a bento card, with the words over it
+  photo?: string;
   // Column span in a 6-column bento grid
   span?: number;
 }
@@ -97,6 +109,8 @@ export interface StepsBlock extends BlockHeader {
   type: "steps";
   tone: Tone;
   steps: { num: string; title: string; text: string }[];
+  // buttons centred under the steps
+  after?: Action[];
 }
 
 export interface FormField {
@@ -110,6 +124,8 @@ export interface FormField {
 }
 
 export interface FormSpec {
+  // choice shown as a row of buttons above the fields, sent as _type
+  segments?: string[];
   rows: FormField[][];
   consent?: { text: string; link: TextLink | null };
   submit: string;
@@ -128,6 +144,8 @@ export interface SplitBlock extends BlockHeader {
   tone: Tone;
   // Picture under the intro text
   image?: string;
+  // ticked lines under the intro text
+  points?: string[];
   side?: SplitSide;
 }
 
@@ -202,7 +220,22 @@ export interface AiPlan {
   // Label of the button that reveals the extra features
   showAll?: string;
   footnote?: string;
-  cta: { label: string; href: string | null; variant: "yellow" | "outline" };
+  cta: {
+    label: string;
+    href: string | null;
+    variant: "yellow" | "outline";
+    // Present when the button opens a form instead of a page
+    request?:
+      | { kind: "custom"; name: string }
+      | {
+          kind: "pro";
+          name: string;
+          title: string;
+          text: string;
+          monthly: string;
+          yearly: string;
+        };
+  };
   popular?: boolean;
   tag?: string;
 }
@@ -308,6 +341,7 @@ export interface TalentShowcaseBlock extends BlockHeader {
   tone: Tone;
   // Profiles come from the talent service by id; the rest is shown only on this block
   people: { id: string; timezone: string; verifications: string[]; links: string[] }[];
+  footnote?: string;
 }
 
 export interface SpotlightBlock extends BlockHeader {
@@ -318,6 +352,7 @@ export interface SpotlightBlock extends BlockHeader {
   flip: boolean;
   points?: string[];
   app: MockApp;
+  footnote?: string;
 }
 
 export interface ProductTabsBlock extends BlockHeader {

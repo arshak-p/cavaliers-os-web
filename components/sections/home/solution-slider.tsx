@@ -25,12 +25,12 @@ const tones: Record<
   }
 > = {
   green: {
-    card: "bg-green text-white border-green hover:border-yellow",
+    card: "bg-green text-cream border-green hover:border-yellow",
     num: "bg-white/12 text-yellow",
     arrow: "bg-yellow text-green",
     label: "text-yellow",
-    head: "text-white",
-    body: "text-[#E6EEE9]",
+    head: "text-cream",
+    body: "text-cream opacity-[.82]",
     check: "text-yellow",
     cta: "text-yellow",
   },
@@ -40,7 +40,7 @@ const tones: Record<
     arrow: "bg-green text-white",
     label: "text-sage",
     head: "text-green",
-    body: "text-muted",
+    body: "text-green opacity-[.82]",
     check: "text-green",
     cta: "text-green",
   },
@@ -50,7 +50,7 @@ const tones: Record<
     arrow: "bg-green text-yellow",
     label: "text-green",
     head: "text-green",
-    body: "text-[#4A4018]",
+    body: "text-green opacity-[.82]",
     check: "text-green",
     cta: "text-green",
   },
@@ -106,13 +106,15 @@ export const SolutionSlider = ({
     const { gsap } = getGsap();
     const ctx = gsap.context(() => {
       const distance = () => Math.max(0, row.scrollWidth - pin.clientWidth + 100);
+      // The design gives a little more scrolling than the cards travel
+      const length = () => distance() * 1.1 + 72;
       gsap.to(row, {
         x: () => -distance(),
         ease: "none",
         scrollTrigger: {
           trigger: pin,
           start: "top 8%",
-          end: () => `+=${distance()}`,
+          end: () => `+=${length()}`,
           pin: true,
           scrub: 0.6,
           invalidateOnRefresh: true,
@@ -145,21 +147,28 @@ export const SolutionSlider = ({
     }
   }
 
+  // As in the design, the counter and arrows join from the fourth card
+  const late = pinned && index < 3;
+  const controls = cn(
+    "transition-[opacity,visibility] duration-500",
+    late && "invisible opacity-0",
+  );
   const cycle = cycles[kind];
   const progress = count > 1 ? (index / (count - 1)) * 100 : 100;
 
   return (
-    <div ref={pinRef} className="bg-white pt-8 pb-10">
+    <div ref={pinRef} className="bg-white pt-[42px] pb-10">
       <div className="mx-auto flex w-[min(var(--w),calc(100%-48px))] flex-wrap items-center gap-5">
-        <p className="text-green m-0 text-[12.5px] font-semibold tracking-[0.14em]">
-          {track.label}
-        </p>
+        <p className="text-green m-0 text-sm font-semibold tracking-[0.14em]">{track.label}</p>
         <span aria-hidden="true" className="bg-line h-px flex-1" />
         <p className="text-muted m-0 text-[13px] whitespace-nowrap">
-          <span className="text-green font-semibold">{String(index + 1).padStart(2, "0")}</span> /{" "}
+          <span className={controls}>
+            <span className="text-green font-semibold">{String(index + 1).padStart(2, "0")}</span>{" "}
+            /{" "}
+          </span>
           {track.count}
         </p>
-        <div className="flex gap-2">
+        <div className={cn("flex gap-2", controls)}>
           <button
             type="button"
             aria-label={`Previous ${kind} solution`}
@@ -183,6 +192,7 @@ export const SolutionSlider = ({
 
       <div
         ref={scroller}
+        data-name="Talent carousel"
         className={cn(
           "mt-6 pb-2",
           pinned
@@ -195,10 +205,11 @@ export const SolutionSlider = ({
             const t = tones[cycle[i % cycle.length]];
             return (
               <li
+                data-notilt
                 key={card.num}
                 data-card
                 className={cn(
-                  "group/card relative flex min-h-[480px] w-[min(86vw,394px)] flex-none snap-start flex-col overflow-hidden rounded-[28px] border p-7 transition-[border-color,transform,translate,scale,rotate,box-shadow] duration-500 hover:-translate-y-2 hover:shadow-[0_30px_60px_-30px_rgba(11,82,36,.45)]",
+                  "group/card hover:border-green relative flex min-h-[480px] w-[min(86vw,394px)] flex-none snap-start flex-col overflow-hidden rounded-[28px] border p-7 transition-[border-color] duration-500",
                   t.card,
                 )}
               >
@@ -213,7 +224,7 @@ export const SolutionSlider = ({
                   </span>
                   <span
                     className={cn(
-                      "flex size-10 items-center justify-center rounded-full transition-transform duration-600 group-hover/card:scale-110 group-hover/card:rotate-45",
+                      "flex size-10 items-center justify-center rounded-full transition-transform duration-600 group-hover/card:scale-[1.08] group-hover/card:rotate-45",
                       t.arrow,
                     )}
                   >
@@ -223,18 +234,16 @@ export const SolutionSlider = ({
                 <p className={cn("m-0 mt-6 text-[13px] font-semibold", t.label)}>{card.title}</p>
                 <h3
                   className={cn(
-                    "m-0 mt-2 text-[27px] leading-[1.1] font-semibold tracking-[-0.03em] transition-transform duration-600 group-hover/card:-translate-y-1",
+                    "m-0 mt-2 text-[25px] leading-[1.12] font-semibold tracking-[-0.03em] transition-transform duration-600 group-hover/card:-translate-y-1",
                     t.head,
                   )}
                 >
                   {card.tagline}
                 </h3>
-                <p className={cn("mt-3.5 mb-0 text-[14.5px] leading-[1.55]", t.body)}>
-                  {card.text}
-                </p>
+                <p className={cn("mt-3.5 mb-0 text-[15px] leading-[1.55]", t.body)}>{card.text}</p>
                 <ul className="m-0 mt-auto mb-6 flex list-none flex-col gap-2.5 p-0 pt-6">
                   {card.features.map((f) => (
-                    <li key={f} className="flex items-center gap-2.5 text-[13.5px]">
+                    <li key={f} className="flex items-center gap-2.5 text-[14px]">
                       <Check className={t.check} />
                       {f}
                     </li>

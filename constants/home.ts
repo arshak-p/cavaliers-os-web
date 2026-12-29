@@ -1737,6 +1737,7 @@ export const homeContent: HomeContent = {
           { value: "[X] Days", label: "Brief to shortlist" },
           { value: "[X] Candidates", label: "Shortlisted for review" },
           { value: "[X] Hires", label: "Successfully placed" },
+          { value: "[X]%", label: "Hiring satisfaction" },
         ],
       },
       {
@@ -1749,6 +1750,7 @@ export const homeContent: HomeContent = {
           { value: "12 Engineers", label: "Successfully recruited" },
           { value: "14 Days", label: "Brief to shortlist" },
           { value: "24 Interviews", label: "Completed" },
+          { value: "95%", label: "Meeting requirements" },
         ],
       },
       {
@@ -1761,6 +1763,7 @@ export const homeContent: HomeContent = {
           { value: "[X] Sessions", label: "Coaching completed" },
           { value: "[X] Projects", label: "Added to portfolio" },
           { value: "[X] Interviews", label: "Secured" },
+          { value: "[X] Outcome", label: "Career milestone" },
         ],
       },
     ],

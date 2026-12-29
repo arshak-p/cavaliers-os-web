@@ -6,24 +6,35 @@ import { Button } from "@/components/ui/button";
 import { Container } from "@/components/layout/container";
 import { SectionHead } from "@/components/ui/section-head";
 import { cn } from "@/lib/utils";
+import { TeamShapes, type ShapeColors } from "./team-shapes";
 import type { TeamContent } from "@/types/home";
 
-// Card backgrounds, text colour and decorative shape colours, in team order
+// Card background, text colour and shape colours, in team order
 const CARD_STYLES: readonly {
   bg: string;
   text: string;
-  shapeA: string;
-  shapeB: string;
+  shapes: ShapeColors;
   pill?: string;
 }[] = [
-  { bg: "bg-yellow", text: "text-white", shapeA: "bg-green", shapeB: "bg-white" },
-  { bg: "bg-green", text: "text-white", shapeA: "bg-yellow", shapeB: "bg-sage" },
-  { bg: "bg-sage", text: "text-white", shapeA: "bg-green", shapeB: "bg-yellow" },
+  {
+    bg: "bg-yellow",
+    text: "text-white",
+    shapes: { ring: "text-green", star: "text-green", flower: "text-cream" },
+  },
+  {
+    bg: "bg-green",
+    text: "text-white",
+    shapes: { ring: "text-yellow", star: "text-yellow", flower: "text-sage" },
+  },
+  {
+    bg: "bg-sage",
+    text: "text-white",
+    shapes: { ring: "text-cream", star: "text-green", flower: "text-yellow" },
+  },
   {
     bg: "bg-[#F3D27A]",
     text: "text-green",
-    shapeA: "bg-sage",
-    shapeB: "bg-white",
+    shapes: { ring: "text-green", star: "text-green", flower: "text-white" },
     pill: "bg-green text-white",
   },
 ] as const;
@@ -33,7 +44,7 @@ const CARD_STYLES: readonly {
 export const TeamSection = ({ content }: { content: TeamContent }) => {
   const [active, setActive] = useState(0);
   return (
-    <section aria-labelledby="team-title" className="bg-cream py-16 sm:py-24">
+    <section aria-labelledby="team-title" className="bg-cream py-16 min-[701px]:py-24">
       <Container>
         <span id="team-title" className="sr-only">
           {content.heading}
@@ -52,6 +63,7 @@ export const TeamSection = ({ content }: { content: TeamContent }) => {
             const [first, ...rest] = member.name.split(" ");
             return (
               <li
+                data-tilt
                 key={member.name}
                 tabIndex={0}
                 aria-label={`${member.name}, ${member.role}`}
@@ -64,24 +76,7 @@ export const TeamSection = ({ content }: { content: TeamContent }) => {
                   on && "md:flex-[2.35]",
                 )}
               >
-                <span
-                  aria-hidden="true"
-                  className={cn(
-                    "absolute z-[1] rounded-full transition-all duration-[800ms] ease-[cubic-bezier(.65,0,.35,1)]",
-                    style.shapeA,
-                    on
-                      ? "bottom-[16%] left-[34%] size-[170px] opacity-90 md:left-[38%]"
-                      : "bottom-[26%] left-[18%] size-[150px] opacity-90",
-                  )}
-                />
-                <span
-                  aria-hidden="true"
-                  className={cn(
-                    "absolute z-[3] rounded-full transition-all duration-[800ms]",
-                    style.shapeB,
-                    on ? "bottom-[30px] left-10 size-[70px]" : "-bottom-3.5 -left-3.5 size-[60px]",
-                  )}
-                />
+                <TeamShapes colors={style.shapes} open={on} />
                 <Image
                   src={member.image}
                   alt=""
@@ -128,10 +123,10 @@ export const TeamSection = ({ content }: { content: TeamContent }) => {
           })}
         </ul>
         <div className="mt-10 flex flex-wrap justify-center gap-3">
-          <Button href={content.buttons[0].href} variant="green" magnetic>
+          <Button href={content.buttons[0].href} variant="green">
             {content.buttons[0].label}
           </Button>
-          <Button href={content.buttons[1].href} variant="outline" magnetic>
+          <Button href={content.buttons[1].href} variant="outline">
             {content.buttons[1].label}
           </Button>
         </div>

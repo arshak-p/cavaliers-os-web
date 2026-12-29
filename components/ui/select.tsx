@@ -1,7 +1,7 @@
 import type { Ref, SelectHTMLAttributes } from "react";
 import { cn } from "@/lib/utils";
 import { controlClass } from "./control-styles";
-import { ChevronDown } from "./icon";
+import { SelectMenu } from "./select-menu";
 
 interface SelectProps extends SelectHTMLAttributes<HTMLSelectElement> {
   options: { value: string; label: string }[];
@@ -12,23 +12,13 @@ interface SelectProps extends SelectHTMLAttributes<HTMLSelectElement> {
 // Native select with the site styling
 export const Select = ({ options, placeholder, className, ref, ...props }: SelectProps) => {
   return (
-    <div className="relative">
-      <select
-        ref={ref}
-        className={cn(controlClass, "h-[52px] cursor-pointer appearance-none pr-11", className)}
-        {...props}
-      >
-        {placeholder && <option value="">{placeholder}</option>}
-        {options.map((o) => (
-          <option key={o.value} value={o.value}>
-            {o.label}
-          </option>
-        ))}
-      </select>
-      <ChevronDown
-        size={16}
-        className="text-green pointer-events-none absolute top-1/2 right-4 -translate-y-1/2"
-      />
-    </div>
+    <SelectMenu ref={ref} className={cn(controlClass, className)} {...props}>
+      {placeholder && <option value="">{placeholder}</option>}
+      {options.map((o) => (
+        <option key={o.value} value={o.value}>
+          {o.label}
+        </option>
+      ))}
+    </SelectMenu>
   );
 };

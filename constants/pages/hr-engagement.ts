@@ -128,6 +128,7 @@ export const page: PageContent = {
       cards: [
         {
           title: "Starter",
+          plan: true,
           text: "For small teams getting organised.",
           list: ["Up to 25 employees", "Core features", "Email support"],
           price: {
@@ -143,6 +144,7 @@ export const page: PageContent = {
         },
         {
           title: "Business",
+          plan: true,
           text: "For growing organisations.",
           list: [
             "Unlimited employees",
@@ -165,6 +167,7 @@ export const page: PageContent = {
         },
         {
           title: "Enterprise",
+          plan: true,
           text: "For complex and multi-country teams.",
           list: [
             "Everything in Business",

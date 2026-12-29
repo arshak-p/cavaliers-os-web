@@ -38,6 +38,7 @@ export const page: PageContent = {
               cards: [
                 {
                   title: "Single post",
+                  plan: true,
                   text: "One job, live for 30 days.",
                   list: ["Standard listing", "Applicant tracking", "AI description writer"],
                   price: {
@@ -53,6 +54,7 @@ export const page: PageContent = {
                 },
                 {
                   title: "Growth",
+                  plan: true,
                   text: "For teams hiring every month.",
                   list: [
                     "Up to 10 active jobs",
@@ -75,6 +77,7 @@ export const page: PageContent = {
                 },
                 {
                   title: "Scale",
+                  plan: true,
                   text: "For high-volume hiring.",
                   list: [
                     "Unlimited jobs",
@@ -112,6 +115,17 @@ export const page: PageContent = {
               lead: [
                 "From finding opportunities to managing applications and preparing for interviews, choose the support that works for you.",
               ],
+              strip: {
+                title: "Custom Job OS",
+                text: "Tailored packages for career centres, academies, universities and organisations supporting many job seekers.",
+                actions: [
+                  {
+                    label: "Build a custom package",
+                    href: "/job-search-os#custom-job-os",
+                    variant: "outline",
+                  },
+                ],
+              },
               plans: [
                 {
                   name: "Free",
@@ -183,6 +197,14 @@ export const page: PageContent = {
                   ],
                   cta: {
                     label: "Get Pro",
+                    request: {
+                      kind: "pro",
+                      name: "Job Search Pro",
+                      title: "Get Job Search Pro",
+                      text: "Choose how you’d like to pay. Your monthly allowances reset every month.",
+                      monthly: "$9",
+                      yearly: "$86.40",
+                    },
                     href: "/get-started",
                     variant: "yellow",
                   },
@@ -226,6 +248,14 @@ export const page: PageContent = {
                   ],
                   cta: {
                     label: "Get Complete",
+                    request: {
+                      kind: "pro",
+                      name: "Complete Job OS",
+                      title: "Get Complete Job OS",
+                      text: "Choose how you’d like to pay. Your monthly allowances reset every month.",
+                      monthly: "$19",
+                      yearly: "$182.40",
+                    },
                     href: "/get-started",
                     variant: "outline",
                   },
@@ -298,6 +328,14 @@ export const page: PageContent = {
                   ],
                   cta: {
                     label: "Get Complete",
+                    request: {
+                      kind: "pro",
+                      name: "Complete AI Career Suite",
+                      title: "Get the Complete Suite",
+                      text: "5 uses of every AI career tool across all six categories, every month.",
+                      monthly: "$29",
+                      yearly: "$278.40",
+                    },
                     href: "/get-started",
                     variant: "yellow",
                   },
@@ -330,6 +368,7 @@ export const page: PageContent = {
                   ],
                   cta: {
                     label: "Contact Sales",
+                    request: { kind: "custom", name: "Complete AI Career Suite" },
                     href: null,
                     variant: "outline",
                   },
@@ -349,6 +388,7 @@ export const page: PageContent = {
               cards: [
                 {
                   title: "Core HR",
+                  plan: true,
                   text: "Records, self-service and workflows.",
                   list: [
                     "HRIS & Employee Management",
@@ -368,6 +408,7 @@ export const page: PageContent = {
                 },
                 {
                   title: "People Platform",
+                  plan: true,
                   text: "The full HR suite.",
                   list: [
                     "All 8 products",
@@ -390,6 +431,7 @@ export const page: PageContent = {
                 },
                 {
                   title: "Enterprise",
+                  plan: true,
                   text: "For large and multi-country teams.",
                   list: [
                     "Everything in People Platform",
@@ -426,6 +468,7 @@ export const page: PageContent = {
               cards: [
                 {
                   title: "Single project",
+                  plan: true,
                   text: "Lifetime access to one project.",
                   list: ["Full walkthrough", "Code & datasets", "One review"],
                   price: {
@@ -441,6 +484,7 @@ export const page: PageContent = {
                 },
                 {
                   title: "Specialisation",
+                  plan: true,
                   text: "Every project in one specialisation.",
                   list: [
                     "All projects in your track",
@@ -462,6 +506,7 @@ export const page: PageContent = {
                 },
                 {
                   title: "Complete library",
+                  plan: true,
                   text: "Every project, every specialisation.",
                   list: [
                     "20 specialisations",

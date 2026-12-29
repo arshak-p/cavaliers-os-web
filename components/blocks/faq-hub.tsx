@@ -24,7 +24,7 @@ export const FaqHub = ({ block }: { block: FaqHubBlock }) => {
             aria-selected={i === active}
             onClick={() => setActive(i)}
             className={cn(
-              "cursor-pointer rounded-2xl border px-5 py-3 text-left text-[15.5px] font-medium transition-colors",
+              "cursor-pointer rounded-2xl border px-5 py-3 text-left text-[15.5px] font-medium transition-[background,color] duration-350",
               i === active ? "bg-green border-green text-white" : "border-line text-green bg-white",
             )}
           >
@@ -33,7 +33,7 @@ export const FaqHub = ({ block }: { block: FaqHubBlock }) => {
         ))}
       </div>
       {tab && (
-        <div role="tabpanel">
+        <div key={tab.label} role="tabpanel" className="tpanel-in">
           <p className="text-sage m-0 text-[12.5px] font-semibold tracking-[0.14em] uppercase">
             {tab.count}
           </p>

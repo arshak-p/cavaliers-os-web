@@ -23,7 +23,7 @@ export const TrustedBySection = ({ content }: { content: TrustedContent }) => {
             items={content.logos.map((logo) => (
               <span
                 key={logo.name}
-                className="flex h-[86px] w-[252px] items-center justify-center rounded-[18px] border border-[#EEE9D6] bg-white"
+                className="hover:border-yellow flex h-[84px] min-w-[190px] items-center justify-center rounded-[18px] border border-[#EEE9D6] bg-white px-[30px] whitespace-nowrap transition-[border-color,box-shadow] duration-300 hover:shadow-[0_12px_30px_-18px_rgba(237,172,38,.6)]"
               >
                 <Image
                   src={logo.src}

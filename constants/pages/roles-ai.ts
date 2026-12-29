@@ -63,6 +63,7 @@ export const page: PageContent = {
         {
           icon: "ic6f087",
           title: "Machine learning engineer",
+          tint: true,
           text: "Junior to principal level, full-time or contract.",
           link: {
             label: "Hire now",
@@ -72,6 +73,7 @@ export const page: PageContent = {
         {
           icon: "idfd41e",
           title: "LLM / GenAI engineer",
+          tint: true,
           text: "Junior to principal level, full-time or contract.",
           link: {
             label: "Hire now",
@@ -81,6 +83,7 @@ export const page: PageContent = {
         {
           icon: "i99789d",
           title: "AI research scientist",
+          tint: true,
           text: "Junior to principal level, full-time or contract.",
           link: {
             label: "Hire now",
@@ -90,6 +93,7 @@ export const page: PageContent = {
         {
           icon: "ia1aaca",
           title: "Applied scientist",
+          tint: true,
           text: "Junior to principal level, full-time or contract.",
           link: {
             label: "Hire now",
@@ -99,6 +103,7 @@ export const page: PageContent = {
         {
           icon: "i471246",
           title: "Computer vision engineer",
+          tint: true,
           text: "Junior to principal level, full-time or contract.",
           link: {
             label: "Hire now",
@@ -108,6 +113,7 @@ export const page: PageContent = {
         {
           icon: "i506ad5",
           title: "NLP engineer",
+          tint: true,
           text: "Junior to principal level, full-time or contract.",
           link: {
             label: "Hire now",
@@ -117,6 +123,7 @@ export const page: PageContent = {
         {
           icon: "ie80c45",
           title: "MLOps engineer",
+          tint: true,
           text: "Junior to principal level, full-time or contract.",
           link: {
             label: "Hire now",
@@ -126,6 +133,7 @@ export const page: PageContent = {
         {
           icon: "i7595b6",
           title: "AI product manager",
+          tint: true,
           text: "Junior to principal level, full-time or contract.",
           link: {
             label: "Hire now",
@@ -135,6 +143,7 @@ export const page: PageContent = {
         {
           icon: "idfb441",
           title: "Prompt & evaluation engineer",
+          tint: true,
           text: "Junior to principal level, full-time or contract.",
           link: {
             label: "Hire now",
@@ -144,6 +153,7 @@ export const page: PageContent = {
         {
           icon: "i127047",
           title: "Forward deployed AI engineer",
+          tint: true,
           text: "Junior to principal level, full-time or contract.",
           link: {
             label: "Hire now",

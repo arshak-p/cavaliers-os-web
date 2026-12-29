@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 import { JsonLd } from "@/components/seo/json-ld";
 import { breadcrumbSchema, pageMetadata } from "@/lib/seo";
@@ -41,16 +42,21 @@ export default async function ProjectPage({ params }: Params) {
           { name: project.title, path: `/projects/${slug}` },
         ])}
       />
-      <section className="bg-white pt-[150px] pb-20">
+      <section className="pd bg-white">
         <Container>
           <ProjectDetail project={project} />
         </Container>
       </section>
       {related.length > 0 && (
-        <section className="bg-cream py-24">
+        <section className="bg-cream py-16 min-[701px]:py-24">
           <Container>
-            <h2 className="text-green text-title m-0 mb-10">More {project.area} projects</h2>
-            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
+              <h2 className="text-green text-title m-0">More {project.area} projects</h2>
+              <Link href="/projects#catalogue" className="text-green text-[15px] font-semibold">
+                See all projects →
+              </Link>
+            </div>
+            <div className="grid gap-[18px] min-[701px]:grid-cols-2 lg:grid-cols-3">
               {related.map((p) => (
                 <ProjectCard key={p.slug} project={p} />
               ))}

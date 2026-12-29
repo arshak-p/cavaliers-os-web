@@ -10,7 +10,7 @@ export const Textarea = ({
   return (
     <textarea
       ref={ref}
-      className={cn(controlClass, "min-h-[120px] resize-y py-3.5", className)}
+      className={cn(controlClass, "h-[120px] resize-y py-3.5", className)}
       {...props}
     />
   );

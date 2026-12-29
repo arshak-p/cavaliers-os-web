@@ -14,7 +14,7 @@ import {
   filterProblems,
   type ProblemFilter,
 } from "@/lib/problems";
-import type { Audience, ProblemsContent } from "@/types/home";
+import type { Audience, ProblemsContent, ProblemItem } from "@/types/home";
 
 const FILTERS: { id: ProblemFilter; label: string }[] = [
   { id: "all", label: "All" },
@@ -23,6 +23,8 @@ const FILTERS: { id: ProblemFilter; label: string }[] = [
 
 // Problem-led solutions: pick your side, narrow by category or search, and open the problem that
 // sounds like yours to see the matching solution
+const idOf = (p: ProblemItem) => `${p.group}-${p.num}`;
+
 export const ProblemFinder = ({ content }: { content: ProblemsContent }) => {
   const searchId = useId();
   const [audience, setAudience] = useState<Audience>("employer");
@@ -34,8 +36,8 @@ export const ProblemFinder = ({ content }: { content: ProblemsContent }) => {
 
   const results = filterProblems(content.items, { audience, filter, showAll, search });
   const allowed = allowedGroups(audience, showAll);
-  const current = open === null || (open !== "" && !results.some((r) => r.num === open));
-  const openValue = current ? (results[0]?.num ?? "") : open;
+  const current = open === null || (open !== "" && !results.some((r) => idOf(r) === open));
+  const openValue = current ? (results[0] ? idOf(results[0]) : "") : open;
 
   function changeAudience(next: Audience) {
     setAudience(next);
@@ -51,7 +53,11 @@ export const ProblemFinder = ({ content }: { content: ProblemsContent }) => {
   const group = filter === "all" ? null : content.groups[filter];
 
   return (
-    <section aria-labelledby="problems-title" className="bg-white py-16 sm:py-24">
+    <section
+      data-notilt
+      aria-labelledby="problems-title"
+      className="bg-white py-16 min-[701px]:py-24"
+    >
       <Container>
         <span id="problems-title" className="sr-only">
           {content.heading}
@@ -73,7 +79,7 @@ export const ProblemFinder = ({ content }: { content: ProblemsContent }) => {
                   aria-pressed={filter === f.id}
                   onClick={() => pick(f.id)}
                   className={cn(
-                    "ink border-line focus-visible:ring-green cursor-pointer rounded-[22px] border px-[18px] py-2.5 text-sm font-semibold outline-none focus-visible:ring-2",
+                    "ink border-line focus-visible:ring-green cursor-pointer rounded-[22px] border px-[18px] py-[9px] text-sm font-semibold outline-none focus-visible:ring-2",
                     filter === f.id
                       ? "bg-green !border-green text-white"
                       : "text-green bg-white/75 backdrop-blur-sm",
@@ -143,7 +149,7 @@ export const ProblemFinder = ({ content }: { content: ProblemsContent }) => {
             </div>
           </div>
 
-          <div>
+          <div key={audience + filter} className="fx-swap">
             {results.length === 0 ? (
               <p className="text-muted m-0 py-16 text-center text-base leading-[1.7]" role="status">
                 <b className="text-green">No matching problems</b>
@@ -155,7 +161,7 @@ export const ProblemFinder = ({ content }: { content: ProblemsContent }) => {
                 value={openValue}
                 onValueChange={setOpen}
                 items={results.map((p) => ({
-                  value: p.num,
+                  value: idOf(p),
                   trigger: (
                     <>
                       <span className="border-line text-muted group-data-[state=open]:bg-green group-data-[state=open]:border-green group-hover:border-green flex size-10 flex-none items-center justify-center rounded-full border text-[13px] transition group-data-[state=open]:text-white">
@@ -173,13 +179,13 @@ export const ProblemFinder = ({ content }: { content: ProblemsContent }) => {
                   ),
                   content: (
                     <>
-                      <p className="text-sage m-0 text-xs font-semibold tracking-[0.12em]">
+                      <p className="text-sage m-0 text-xs font-semibold tracking-[0.12em] sm:pl-[58px]">
                         {p.tag}
                       </p>
-                      <p className="text-muted mt-2 mb-[18px] max-w-[600px] text-base leading-[1.55]">
+                      <p className="text-muted mt-6 mb-[18px] max-w-[600px] text-base leading-[1.55]">
                         {p.text}
                       </p>
-                      <Button href={p.href} variant="green" size="sm">
+                      <Button href={p.href} variant="green">
                         {p.cta}
                       </Button>
                     </>
@@ -188,7 +194,7 @@ export const ProblemFinder = ({ content }: { content: ProblemsContent }) => {
                 itemClassName="border-b border-line"
                 triggerClassName="items-start py-[22px]"
                 markerClassName="text-green group-data-[state=open]:border-yellow group-data-[state=open]:bg-yellow"
-                bodyClassName="pb-[26px] pl-[58px]"
+                bodyClassName="pb-[26px]"
               />
             )}
           </div>

@@ -44,6 +44,7 @@ export const page: PageContent = {
       id: "plans",
       tone: "cream",
       eyebrow: "PRICING PACKAGES",
+      titleWidth: 900,
       title: "Find the right plan for your team",
       lead: [
         "From everyday HR management to more complex workforce operations, choose a package that fits the way your business works.",
@@ -196,21 +197,25 @@ export const page: PageContent = {
         {
           icon: "ibb9987",
           title: "Individual solutions",
+          tint: true,
           text: "Select specific HR, payroll or workforce products.",
         },
         {
           icon: "i893406",
           title: "Complete WORK suite",
+          tint: true,
           text: "Bring employee management, payroll, projects and performance together.",
         },
         {
           icon: "i61f0c3",
           title: "Enterprise requirements",
+          tint: true,
           text: "Discuss advanced permissions, workflows, reporting and integrations.",
         },
         {
           icon: "i0177c0",
           title: "Global workforce services",
+          tint: true,
           text: "Explore international payroll, EOR and compliance services where supported.",
         },
       ],
@@ -224,6 +229,7 @@ export const page: PageContent = {
     {
       type: "split",
       tone: "cream",
+      titleWidth: 1240,
       title: "Questions about Cavaliers OS pricing",
       lead: ["Can’t find what you’re looking for? Our team is happy to help."],
       actions: [
@@ -303,6 +309,11 @@ export const page: PageContent = {
       type: "split",
       tone: "white",
       eyebrow: "REQUEST A DEMO",
+      points: [
+        "Get a proposal matched to your team size.",
+        "Choose a complete suite or only the products you need.",
+        "Understand setup, migration and support options.",
+      ],
       title: "Let's find the right plan for your business",
       lead: [
         "Tell us about your organisation and the solutions you need. We'll help you explore a suitable package.",

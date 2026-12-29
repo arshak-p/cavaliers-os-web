@@ -238,20 +238,24 @@ export const page: PageContent = {
         {
           icon: "i149ad4",
           title: "Clarity for everyone",
+          tint: true,
           text: "Keep priorities, deadlines and responsibilities visible.",
         },
         {
           icon: "i893406",
           title: "Better team coordination",
+          tint: true,
           text: "Connect conversations, files and updates to the work.",
         },
         {
           icon: "ia1aaca",
           title: "More control over delivery",
+          tint: true,
           text: "Spot delays, monitor progress and keep projects on track.",
         },
       ],
       eyebrow: "THE VALUE",
+      titleWidth: 900,
       title: "Keep everyone working on the same priorities",
       lead: [
         "Bring project plans, team responsibilities and everyday work together so everyone stays focused on what needs to get done.",
@@ -851,6 +855,7 @@ export const page: PageContent = {
       type: "ecosystem",
       tone: "white",
       eyebrow: "CONNECTED PEOPLE & WORK MANAGEMENT",
+      titleWidth: 900,
       title: "Your projects shouldn't be disconnected from your people",
       lead: [
         "Bring employee information, team responsibilities and project activities closer together with the wider Cavaliers OS WORK ecosystem.",
@@ -903,6 +908,7 @@ export const page: PageContent = {
       type: "productTabs",
       tone: "cream",
       eyebrow: "BUILT FOR THE WAY YOUR TEAMS WORK",
+      titleWidth: 900,
       title: "A workspace that fits your work, not the other way around",
       lead: [
         "From internal operations to client delivery, organise work around the needs of your team.",
@@ -1216,6 +1222,11 @@ export const page: PageContent = {
       type: "split",
       tone: "cream",
       eyebrow: "REQUEST A DEMO",
+      points: [
+        "Explore the project and task management experience.",
+        "Discuss your team's workflows and challenges.",
+        "Understand the proposed setup and implementation options.",
+      ],
       title: "See how Cavaliers OS can help your team work better",
       lead: [
         "Explore a more connected way to organise projects, manage responsibilities and deliver work.",

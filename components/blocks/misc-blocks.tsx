@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ArrowUpRight } from "@/components/ui/icon";
 import { Reveal } from "@/components/animations/reveal";
 import { Marquee } from "@/components/animations/marquee";
 import { Heading } from "@/components/ui/heading";
@@ -144,14 +145,15 @@ export const Jobs = ({ block }: { block: JobsBlock }) => {
           <Link
             key={j.title}
             href={j.href}
-            className="group border-line relative flex items-center justify-between gap-5 overflow-hidden rounded-[22px] border bg-white px-6 py-[22px] hover:border-[#B9C7B2]"
+            data-notilt
+            className="group border-line relative flex items-center justify-between gap-5 overflow-hidden rounded-[22px] border bg-white px-6 py-[22px] [transition:transform_.4s_var(--ease),box-shadow_.4s,border-color_.3s] hover:border-[#B9C7B2]"
           >
             <span
               aria-hidden="true"
-              className="bg-yellow absolute top-0 bottom-0 left-0 w-1 origin-top scale-y-0 transition-transform duration-500 group-hover:scale-y-100"
+              className="bg-yellow absolute top-0 bottom-0 left-0 w-1 origin-top scale-y-0 transition-[scale] duration-500 ease-[cubic-bezier(.65,0,.35,1)] group-hover:scale-y-100"
             />
             <div className="min-w-0">
-              <h3 className="text-green m-0 text-[19px] font-semibold tracking-[-0.01em] transition-transform duration-500 group-hover:translate-x-1.5">
+              <h3 className="text-green m-0 text-[19px] font-semibold tracking-[-0.01em] transition-[translate] duration-500 ease-[cubic-bezier(.65,0,.35,1)] group-hover:translate-x-1.5">
                 {j.title}
               </h3>
               <div className="text-muted mt-1.5 flex flex-wrap gap-x-4 gap-y-1.5 text-sm">
@@ -162,6 +164,9 @@ export const Jobs = ({ block }: { block: JobsBlock }) => {
             </div>
             <span className="btn btn-outline btn-sm" aria-hidden="true">
               Apply
+              <span className="btn-i">
+                <ArrowUpRight className="text-white" />
+              </span>
             </span>
           </Link>
         ))}
@@ -174,10 +179,13 @@ export const Pipeline = ({ block }: { block: PipelineBlock }) => {
   return (
     <>
       <BlockHead header={block} tone={block.tone} className="mb-14" />
-      <Reveal className="flex flex-wrap justify-center gap-2.5">
+      <div data-pipe className="flex flex-wrap justify-center gap-2.5">
         {block.steps.map((s, i) => (
           <span key={s} className="flex items-center gap-2.5">
-            <span className="border-line text-green rounded-2xl border bg-white px-5 py-3.5 font-semibold">
+            <span
+              data-stage
+              className="ink border-line text-green rounded-2xl border bg-white px-5 py-3.5 font-semibold transition-colors duration-500"
+            >
               {s}
             </span>
             {i < block.steps.length - 1 && (
@@ -187,7 +195,7 @@ export const Pipeline = ({ block }: { block: PipelineBlock }) => {
             )}
           </span>
         ))}
-      </Reveal>
+      </div>
     </>
   );
 };
@@ -205,7 +213,10 @@ export const Note = ({ block }: { block: NoteData }) => {
 // Closing call to action: dark green panel with a dashed ring and yellow glow
 export const Cta = ({ block }: { block: CtaData }) => {
   return (
-    <Reveal className="bg-green relative isolate overflow-hidden rounded-[40px] px-6 py-16 text-center sm:px-[60px] sm:py-24">
+    <div
+      data-grow
+      className="bg-green relative isolate overflow-hidden rounded-[40px] px-6 py-16 text-center sm:px-[60px] sm:py-24"
+    >
       <div
         aria-hidden="true"
         className="border-yellow/30 pointer-events-none absolute -top-[200px] left-1/2 -z-10 -ml-[450px] size-[900px] rounded-full border border-dashed"
@@ -225,14 +236,17 @@ export const Cta = ({ block }: { block: CtaData }) => {
         ))}
         {block.actions && <Actions actions={block.actions} center className="mt-10" />}
       </div>
-    </Reveal>
+    </div>
   );
 };
 
 export const Legal = ({ block }: { block: LegalData }) => {
   return (
-    <div className="grid items-start gap-12 lg:grid-cols-[260px_1fr] lg:gap-[70px]">
-      <nav aria-label="On this page" className="flex flex-col gap-1 lg:sticky lg:top-[130px]">
+    <div className="-mb-8 grid items-start gap-12 lg:grid-cols-[260px_1fr] lg:gap-[60px]">
+      <nav
+        aria-label="On this page"
+        className="sticky top-[130px] flex flex-col gap-1 max-lg:hidden"
+      >
         {block.toc.map((t) => (
           <a
             key={t.href}
@@ -244,19 +258,22 @@ export const Legal = ({ block }: { block: LegalData }) => {
         ))}
       </nav>
       <div className="max-w-[760px]">
-        <p className="text-muted m-0">{block.updated}</p>
+        <p className="m-0 text-[16.5px] leading-[1.75] text-[#3b4a3d]">{block.updated}</p>
         {block.sections.map((s) => (
           <section key={s.id} id={s.id} className="scroll-mt-32">
-            <h2 className="text-green mt-10 mb-3 text-[28px] font-semibold tracking-[-0.02em]">
+            <h2 className="text-green mt-11 mb-3 text-[26px] font-semibold tracking-[-0.02em]">
               {s.title}
             </h2>
             {s.body.map((b, i) =>
               "p" in b ? (
-                <p key={i} className="text-muted my-3 text-base leading-[1.7]">
+                <p key={i} className="my-3 text-[16.5px] leading-[1.75] text-[#3b4a3d]">
                   <RichText text={b.p} />
                 </p>
               ) : (
-                <ul key={i} className="text-muted my-3 list-disc pl-6 leading-[1.7]">
+                <ul
+                  key={i}
+                  className="my-3 list-disc pl-6 text-[16.5px] leading-[1.75] text-[#3b4a3d]"
+                >
                   {b.ul.map((li) => (
                     <li key={li}>{li}</li>
                   ))}
@@ -275,11 +292,16 @@ export const GlanceGrid = ({ block }: { block: GlanceBlock }) => {
   return (
     <>
       <BlockHead header={block} tone={block.tone} className="mb-12" />
-      <Reveal stagger className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <Reveal
+        stagger
+        className="border-line bg-line grid gap-px overflow-hidden rounded-[26px] border lg:grid-cols-3"
+      >
         {block.items.map((g) => (
-          <div key={g.title} className="border-line rounded-[20px] border bg-white p-7">
-            <b className="text-green block text-[19px] font-semibold">{g.title}</b>
-            <p className="text-muted m-0 mt-2 leading-[1.55]">{g.text}</p>
+          <div key={g.title} className="bg-white p-[30px]">
+            <b className="text-sage mb-3 block text-[13px] tracking-[0.08em] uppercase">
+              {g.title}
+            </b>
+            <p className="text-green m-0 text-[18px] leading-normal font-medium">{g.text}</p>
           </div>
         ))}
       </Reveal>

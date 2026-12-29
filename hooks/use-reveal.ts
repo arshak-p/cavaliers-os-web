@@ -21,6 +21,8 @@ export function useReveal<T extends HTMLElement>(
   useEffect(() => {
     const el = ref.current;
     if (!el || reduce) return;
+    // Tells the page-wide scroll effects to leave this block alone
+    el.dataset.reveal = "";
     const { gsap } = getGsap();
     const ctx = gsap.context(() => {
       const targets = stagger ? Array.from(el.children) : [el];

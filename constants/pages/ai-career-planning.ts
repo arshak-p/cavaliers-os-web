@@ -150,6 +150,14 @@ export const page: PageContent = {
       lead: [
         "Understand your strengths, identify what you need to improve and plan your next career move.",
       ],
+      strip: {
+        title: "Want everything?",
+        text: "Get all six categories and 90 AI tools with the Complete Suite for $29 a month.",
+        actions: [
+          { label: "Get the Complete Suite", href: "/ai-complete", variant: "yellow" },
+          { label: "Compare all plans", href: "/ai-pricing", variant: "outline" },
+        ],
+      },
       plans: [
         {
           name: "Free",
@@ -252,6 +260,14 @@ export const page: PageContent = {
           showAll: "Show all 15 tools",
           cta: {
             label: "Get Pro",
+            request: {
+              kind: "pro",
+              name: "Career readiness & planning AI",
+              title: "Get Career readiness & planning AI Pro",
+              text: "5 uses of every tool in this category, every month.",
+              monthly: "$9",
+              yearly: "$86.40",
+            },
             href: "/get-started",
             variant: "yellow",
           },
@@ -293,6 +309,7 @@ export const page: PageContent = {
           ],
           cta: {
             label: "Build My Plan",
+            request: { kind: "custom", name: "Career readiness & planning AI" },
             href: null,
             variant: "outline",
           },

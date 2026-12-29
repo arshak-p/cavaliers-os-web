@@ -6,6 +6,7 @@ import { useToast } from "@/components/ui/toast";
 import { cn } from "@/lib/utils";
 import { leadsApi } from "@/lib/api/endpoints/leads";
 import type { PackageBuilderBlock } from "@/types/page";
+import { SelectMenu } from "@/components/ui/select-menu";
 
 // Pick an organisation type, size and solutions, then request a custom quote
 export const PackageBuilder = ({ block, slug }: { block: PackageBuilderBlock; slug: string }) => {
@@ -70,7 +71,7 @@ export const PackageBuilder = ({ block, slug }: { block: PackageBuilderBlock; sl
           <label htmlFor="pkg-size" className="text-green mb-3 block text-sm font-semibold">
             {block.sizeLabel}
           </label>
-          <select
+          <SelectMenu
             id="pkg-size"
             value={size}
             onChange={(e) => setSize(e.target.value)}
@@ -79,7 +80,7 @@ export const PackageBuilder = ({ block, slug }: { block: PackageBuilderBlock; sl
             {block.sizes.map((s) => (
               <option key={s.label}>{s.label}</option>
             ))}
-          </select>
+          </SelectMenu>
         </div>
 
         <fieldset className="m-0 mt-7 border-0 p-0">

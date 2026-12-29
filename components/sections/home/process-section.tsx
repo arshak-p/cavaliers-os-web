@@ -45,7 +45,7 @@ export const ProcessSection = ({ content }: { content: ProcessContent }) => {
           </div>
           <div className="flex flex-col items-start gap-6">
             <p className="text-muted m-0 text-[18px] leading-[1.6]">{content.lead}</p>
-            <Button href={content.startCta.href} variant="green" magnetic>
+            <Button href={content.startCta.href} variant="green" className="btn-swap">
               {content.startCta.label}
             </Button>
           </div>
@@ -91,10 +91,11 @@ export const ProcessSection = ({ content }: { content: ProcessContent }) => {
           <ol className="m-0 grid list-none gap-4 p-0 sm:grid-cols-2 lg:grid-cols-5">
             {content.steps.map((step, i) => (
               <li
+                data-notilt
                 key={step.title}
                 onMouseEnter={() => setHot(i)}
                 onMouseLeave={() => setHot(null)}
-                className="group bg-cream hover:bg-green hover:border-green relative flex flex-col rounded-3xl border border-[#EEE9D6] px-6 pt-[26px] pb-7 transition-[background-color,border-color,transform,translate,scale,rotate,box-shadow] duration-400 hover:-translate-y-1.5 hover:shadow-[0_30px_50px_-30px_rgba(11,82,36,.75)]"
+                className="group bg-cream hover:bg-green hover:border-green relative flex flex-col rounded-3xl border border-[#EEE9D6] px-6 pt-[26px] pb-7 transition-[background-color,border-color,box-shadow] duration-400 hover:shadow-[0_30px_50px_-30px_rgba(11,82,36,.75)]"
               >
                 <div className="flex items-center justify-between">
                   <span className="text-green group-hover:bg-yellow group-hover:border-yellow grid size-12 place-items-center rounded-[15px] border border-[#EEE9D6] bg-white transition duration-500 group-hover:-rotate-[8deg] group-hover:text-[#0B2A14]">
@@ -115,7 +116,7 @@ export const ProcessSection = ({ content }: { content: ProcessContent }) => {
           </ol>
         </div>
         <div className="mt-14 flex justify-center">
-          <Button href={content.ctaHref} variant="yellow" magnetic>
+          <Button href={content.ctaHref} variant="yellow" className="btn-swap">
             {content.cta}
           </Button>
         </div>

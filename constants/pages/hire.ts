@@ -84,6 +84,7 @@ export const page: PageContent = {
       cards: [
         {
           title: "Talent Search & Recruitment",
+          plan: true,
           sub: "Find the right people for your business",
           text: "Get support with candidate sourcing, screening, shortlisting and interviews.",
           action: {
@@ -94,6 +95,7 @@ export const page: PageContent = {
         },
         {
           title: "Specialist AI & Technical Recruitment",
+          plan: true,
           sub: "Hire the people who build what's next",
           text: "Find AI engineers, data specialists, software developers, cloud engineers and other technical professionals.",
           action: {
@@ -104,6 +106,7 @@ export const page: PageContent = {
         },
         {
           title: "Talent & Freelancer Marketplace",
+          plan: true,
           sub: "Find talent for your next project",
           text: "Browse professional profiles, portfolios and skills to discover freelancers and contractors.",
           action: {
@@ -114,6 +117,7 @@ export const page: PageContent = {
         },
         {
           title: "Dedicated Teams",
+          plan: true,
           sub: "Build a team with the right skills",
           text: "Recruit professionals across AI, software, data, design and product development.",
           action: {
@@ -124,6 +128,7 @@ export const page: PageContent = {
         },
         {
           title: "Contract & Flexible Staffing",
+          plan: true,
           sub: "The talent you need, when you need it",
           text: "Hire professionals for temporary roles, fixed-term contracts and project-based work.",
           action: {
@@ -134,6 +139,7 @@ export const page: PageContent = {
         },
         {
           title: "Executive Search",
+          plan: true,
           sub: "Find leaders who can move your business forward",
           text: "Get recruitment support for senior management, executive and business-critical positions.",
           action: {
@@ -151,6 +157,7 @@ export const page: PageContent = {
       align: "center",
     },
     {
+      after: [{ label: "Start Hiring", href: "#apply", variant: "green" }],
       type: "steps",
       tone: "cream",
       steps: [
@@ -192,6 +199,7 @@ export const page: PageContent = {
       cards: [
         {
           title: "AI Talent",
+          plan: true,
           sub: "Build intelligent products with the right experts",
           text: "AI Engineers · ML Engineers · AI Researchers · Generative AI Engineers · Agentic AI Engineers · LLM Engineers",
           action: {
@@ -202,6 +210,7 @@ export const page: PageContent = {
         },
         {
           title: "Data Talent",
+          plan: true,
           sub: "Turn your data into business value",
           text: "Data Analysts · Data Engineers · Data Scientists · Analytics Engineers · BI Specialists",
           action: {
@@ -212,6 +221,7 @@ export const page: PageContent = {
         },
         {
           title: "Developer Talent",
+          plan: true,
           sub: "Build better digital products",
           text: "Frontend Developers · Backend Developers · Full-Stack Developers · Mobile Developers · Software Engineers",
           action: {
@@ -222,6 +232,7 @@ export const page: PageContent = {
         },
         {
           title: "Engineering Talent",
+          plan: true,
           sub: "Build secure, reliable infrastructure",
           text: "DevOps Engineers · Cloud Engineers · Infrastructure Engineers · Cybersecurity Specialists",
           action: {
@@ -353,6 +364,7 @@ export const page: PageContent = {
       cards: [
         {
           title: "Permanent Hiring",
+          plan: true,
           text: "Recruit employees for long-term roles within your organisation.",
           action: {
             label: "Hire Employees",
@@ -362,6 +374,7 @@ export const page: PageContent = {
         },
         {
           title: "Contract & Freelance Hiring",
+          plan: true,
           text: "Engage independent professionals for flexible and project-based work.",
           action: {
             label: "Hire Freelancers",
@@ -371,6 +384,7 @@ export const page: PageContent = {
         },
         {
           title: "Dedicated Team Recruitment",
+          plan: true,
           text: "Assemble professionals with complementary skills for your business.",
           action: {
             label: "Build a Team",
@@ -380,6 +394,7 @@ export const page: PageContent = {
         },
         {
           title: "Managed Workforce & Outsourcing",
+          plan: true,
           text: "Access dedicated teams, workforce coordination and managed business operations.",
           action: {
             label: "Explore Outsourcing",
@@ -489,6 +504,7 @@ export const page: PageContent = {
       cards: [
         {
           title: "Employer of Record",
+          plan: true,
           text: "Employ international professionals through supported EOR arrangements.",
           action: {
             label: "Explore EOR",
@@ -498,6 +514,7 @@ export const page: PageContent = {
         },
         {
           title: "Payroll & Compensation",
+          plan: true,
           text: "Manage compensation, payroll records and applicable workforce payments.",
           action: {
             label: "Explore Payroll",
@@ -507,6 +524,7 @@ export const page: PageContent = {
         },
         {
           title: "HRIS & Employee Management",
+          plan: true,
           text: "Organise onboarding, employee records, attendance and leave.",
           action: {
             label: "Manage Employees",
@@ -516,6 +534,7 @@ export const page: PageContent = {
         },
         {
           title: "Performance Management",
+          plan: true,
           text: "Track employee goals, KPIs and performance reviews.",
           action: {
             label: "Manage Performance",
@@ -525,6 +544,7 @@ export const page: PageContent = {
         },
         {
           title: "Project & Task Management",
+          plan: true,
           text: "Assign responsibilities, manage deadlines and track work.",
           action: {
             label: "Manage Projects",
@@ -546,6 +566,7 @@ export const page: PageContent = {
       cards: [
         {
           title: "Self-Service Hiring",
+          plan: true,
           sub: "Search and hire independently",
           list: [
             "Employer Profile",
@@ -562,6 +583,7 @@ export const page: PageContent = {
         },
         {
           title: "Assisted Talent Search",
+          plan: true,
           sub: "Let us handle the search",
           list: [
             "Hiring Brief Review",
@@ -578,6 +600,7 @@ export const page: PageContent = {
         },
         {
           title: "Custom & Specialist Hiring",
+          plan: true,
           sub: "For complex and specialist roles",
           list: [
             "Executive Search",

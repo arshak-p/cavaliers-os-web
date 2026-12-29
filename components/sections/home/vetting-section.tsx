@@ -11,7 +11,10 @@ export const VettingSection = ({ content }: { content: VettingContent }) => {
   const { ref, inView } = useInView<HTMLDivElement>(0.3);
   const last = content.stages.length - 1;
   return (
-    <section aria-labelledby="vetting-title" className="bg-green text-cream py-16 sm:py-24">
+    <section
+      aria-labelledby="vetting-title"
+      className="bg-green text-cream py-16 min-[701px]:py-24"
+    >
       <Container>
         <div
           ref={ref}
@@ -30,7 +33,10 @@ export const VettingSection = ({ content }: { content: VettingContent }) => {
             <p className="mt-5 mb-0 text-[18px] leading-[1.6] text-[#C9D6C3]">{content.lead}</p>
             <ul className="m-0 mt-7 grid list-none gap-3 p-0">
               {content.points.map((point) => (
-                <li key={point} className="text-cream flex items-center gap-2.5 text-[15.5px]">
+                <li
+                  key={point}
+                  className="text-cream flex items-center gap-2.5 text-[15.5px] leading-[20px]"
+                >
                   <svg
                     width="14"
                     height="14"
@@ -50,7 +56,7 @@ export const VettingSection = ({ content }: { content: VettingContent }) => {
               ))}
             </ul>
           </div>
-          <ol className="m-0 grid list-none gap-3 p-0">
+          <ol className="m-0 grid list-none gap-2.5 p-0">
             {content.stages.map((stage, i) => {
               const isLast = i === last;
               return (
@@ -93,7 +99,7 @@ export const VettingSection = ({ content }: { content: VettingContent }) => {
                       <span className="sr-only">{stage.num}. </span>
                       {stage.title}
                     </h3>
-                    <p className="m-0 mt-1 text-[14.5px] leading-[1.5] text-[#C9D6C3]">
+                    <p className="m-0 mt-0.5 text-[14.5px] leading-[21px] text-[#C9D6C3]">
                       {stage.text}
                     </p>
                   </div>

@@ -1,15 +1,16 @@
 "use client";
 
-import * as RadixTabs from "@radix-ui/react-tabs";
+import * as RadixTabs from "@/components/ui/tab-parts";
 import { useState } from "react";
 import { MockApp } from "@/components/product/mock-app";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import type { JourneyBlock, ProductTabsBlock, TiersBlock } from "@/types/page";
 import { BlockHead } from "./shared";
+import { SelectMenu } from "@/components/ui/select-menu";
 
 const pillTab =
-  "border-line text-green data-[state=active]:bg-green data-[state=active]:border-green focus-visible:ring-green cursor-pointer rounded-full border bg-white px-5 py-3 text-[15px] font-medium transition outline-none focus-visible:ring-2 data-[state=active]:text-white data-[state=active]:shadow-[0_12px_24px_-14px_rgba(11,82,36,.7)]";
+  "border-line text-green data-[state=active]:bg-green data-[state=active]:border-green focus-visible:ring-green cursor-pointer rounded-full border bg-white px-5 py-3 text-[15px] font-medium transition duration-[250ms] ease-[ease] outline-none focus-visible:ring-2 data-[state=active]:text-white data-[state=active]:shadow-[0_12px_24px_-14px_rgba(11,82,36,.7)]";
 
 // Pill tabs that swap a headline, solution list and product preview
 export const ProductTabs = ({ block }: { block: ProductTabsBlock }) => {
@@ -29,7 +30,7 @@ export const ProductTabs = ({ block }: { block: ProductTabsBlock }) => {
         </RadixTabs.List>
         {block.panes.map((p, i) => (
           <RadixTabs.Content key={p.tab} value={String(i)} className="outline-none">
-            <div className="border-line grid items-center gap-8 rounded-[32px] border bg-white p-6 md:p-10 lg:grid-cols-[1fr_1.1fr] lg:gap-10">
+            <div className="wkin-40 border-line grid items-center gap-8 rounded-[32px] border bg-white p-6 min-[1001px]:grid-cols-[1fr_1.1fr] min-[1001px]:gap-10 min-[1001px]:p-10">
               <div className="min-w-0">
                 <div className="mb-2.5 text-[12.5px] font-semibold tracking-[0.12em] text-[#c88d14] uppercase">
                   {p.num}
@@ -52,7 +53,7 @@ export const ProductTabs = ({ block }: { block: ProductTabsBlock }) => {
                   </ul>
                 )}
                 {p.action && (
-                  <Button href={p.action.href} variant={p.action.variant} magnetic>
+                  <Button href={p.action.href} variant={p.action.variant}>
                     {p.action.label}
                   </Button>
                 )}
@@ -82,7 +83,7 @@ export const Journey = ({ block }: { block: JourneyBlock }) => {
             <RadixTabs.Trigger
               key={t.label}
               value={String(i)}
-              className="border-line text-green data-[state=active]:bg-green data-[state=active]:border-green focus-visible:ring-green [&[data-state=active]>span]:text-yellow flex cursor-pointer flex-col items-start gap-1.5 rounded-[20px] border bg-white px-5 py-[18px] text-lg font-semibold transition outline-none focus-visible:ring-2 data-[state=active]:text-white"
+              className="border-line text-green data-[state=active]:bg-green data-[state=active]:border-green focus-visible:ring-green [&[data-state=active]>span]:text-yellow flex cursor-pointer flex-col items-start gap-1.5 rounded-[20px] border bg-white px-5 py-[18px] text-lg font-semibold transition duration-[250ms] ease-[ease] outline-none focus-visible:ring-2 data-[state=active]:text-white"
             >
               <span className="text-xs tracking-[0.1em] text-[#c88d14]">{t.num}</span>
               {t.label}
@@ -91,7 +92,7 @@ export const Journey = ({ block }: { block: JourneyBlock }) => {
         </RadixTabs.List>
         {block.tabs.map((t, i) => (
           <RadixTabs.Content key={t.label} value={String(i)} className="outline-none">
-            <div className="border-line mx-auto max-w-[980px] rounded-[26px] border bg-white px-6 py-[30px] md:px-[34px]">
+            <div className="wkin-40 border-line mx-auto max-w-[980px] rounded-[26px] border bg-white px-6 py-[30px] md:px-[34px]">
               <h3 className="text-green m-0 text-2xl font-semibold">{t.title}</h3>
               <p className="text-muted mt-2 mb-0">{t.text}</p>
               <div className="mt-[18px] flex flex-wrap gap-2">
@@ -152,26 +153,34 @@ function MoreFeatures({ more }: { more: NonNullable<Tier["more"]> }) {
         type="button"
         aria-expanded={open}
         onClick={() => setOpen((o) => !o)}
-        className="text-yellow mt-5 inline-flex cursor-pointer items-center gap-2 rounded-full border border-[rgba(248,245,233,.3)] bg-transparent px-4 py-2.5 text-[13.5px]"
+        className="wk-more"
       >
         {more.label}
-        <span aria-hidden="true">{open ? "−" : "+"}</span>
+        <svg
+          width="14"
+          height="14"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="#edac26"
+          strokeWidth="2.2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M7 17 17 7M8 7h9v9" />
+        </svg>
       </button>
       {open && (
-        <RadixTabs.Root defaultValue="0" className="mt-[18px] rounded-[18px] bg-white/[.06] p-4">
-          <RadixTabs.List className="mb-3 flex flex-wrap gap-2" aria-label={more.label}>
+        <RadixTabs.Root defaultValue="0" className="wk-entp">
+          <RadixTabs.List className="wk-etabs" aria-label={more.label}>
             {more.groups.map((g, i) => (
-              <RadixTabs.Trigger
-                key={g.tab}
-                value={String(i)}
-                className="data-[state=active]:bg-yellow data-[state=active]:border-yellow data-[state=active]:text-green text-cream cursor-pointer rounded-full border border-[rgba(248,245,233,.3)] bg-transparent px-3 py-[7px] text-xs"
-              >
+              <RadixTabs.Trigger key={g.tab} value={String(i)}>
                 {g.tab}
               </RadixTabs.Trigger>
             ))}
           </RadixTabs.List>
           {more.groups.map((g, i) => (
-            <RadixTabs.Content key={g.tab} value={String(i)} className="outline-none">
+            <RadixTabs.Content key={g.tab} value={String(i)} className="wkin-40 outline-none">
               <FeatureList items={g.items} dark />
             </RadixTabs.Content>
           ))}
@@ -220,7 +229,7 @@ function Packages({ tier }: { tier: Tier }) {
             </div>
           )}
           <div className="grid gap-1.5 sm:grid-cols-2">
-            <select
+            <SelectMenu
               aria-label={builder.selectLabel}
               defaultValue=""
               className="border-line min-w-0 rounded-[10px] border bg-white p-[9px] text-[12.5px]"
@@ -231,7 +240,7 @@ function Packages({ tier }: { tier: Tier }) {
               {builder.options.map((o) => (
                 <option key={o}>{o}</option>
               ))}
-            </select>
+            </SelectMenu>
             <input
               aria-label={builder.placeholder}
               placeholder={builder.placeholder}
@@ -241,7 +250,6 @@ function Packages({ tier }: { tier: Tier }) {
           <Button
             href={builder.action.href}
             variant={builder.action.variant}
-            magnetic
             className="w-full justify-between"
           >
             {builder.action.label}
@@ -257,7 +265,7 @@ export const Tiers = ({ block }: { block: TiersBlock }) => {
   return (
     <>
       <BlockHead header={block} tone={block.tone} className="mb-12" />
-      <div className="grid items-start gap-5 lg:grid-cols-3">
+      <div className="grid items-start gap-5 min-[1001px]:grid-cols-3">
         {block.tiers.map((t) => (
           <div
             key={t.name}
@@ -289,7 +297,6 @@ export const Tiers = ({ block }: { block: TiersBlock }) => {
               <Button
                 href={t.action.href}
                 variant={t.action.variant}
-                magnetic
                 className="w-full justify-between"
               >
                 {t.action.label}

@@ -81,6 +81,9 @@ export const TalentShowcase = async ({ block }: { block: TalentShowcaseBlock }) 
           </article>
         ))}
       </Reveal>
+      {block.footnote && (
+        <p className="text-muted m-0 mt-6 text-center text-[13.5px] italic">{block.footnote}</p>
+      )}
     </>
   );
 };

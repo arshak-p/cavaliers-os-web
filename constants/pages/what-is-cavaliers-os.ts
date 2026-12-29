@@ -101,6 +101,7 @@ export const page: PageContent = {
           },
         },
       ],
+      spaced: true,
       title: "Six pillars, one system",
       lead: ["Each pillar solves a real problem on its own and connects to the others."],
       id: "products",

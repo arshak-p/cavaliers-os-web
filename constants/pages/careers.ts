@@ -59,31 +59,37 @@ export const page: PageContent = {
         {
           icon: "i9a792d",
           title: "Real ownership",
+          tint: true,
           text: "Small teams, big problems, and the trust to solve them your way.",
         },
         {
           icon: "icd4dbc",
           title: "Learning budget",
+          tint: true,
           text: "Annual budget for courses, books and conferences.",
         },
         {
           icon: "i91feca",
           title: "Flexible hours",
+          tint: true,
           text: "Work when you do your best work, with core overlap hours.",
         },
         {
           icon: "i24cfea",
           title: "Health cover",
+          tint: true,
           text: "Health insurance for you and your dependants, where available.",
         },
         {
           icon: "i7ad64d",
           title: "Home office setup",
+          tint: true,
           text: "Equipment allowance so you can work comfortably.",
         },
         {
           icon: "i66f7a7",
           title: "Time to recharge",
+          tint: true,
           text: "Generous leave, plus the week between Christmas and New Year off.",
         },
       ],

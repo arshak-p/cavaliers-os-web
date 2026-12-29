@@ -17,9 +17,10 @@ export const SmoothScroll = () => {
   const reduce = usePrefersReducedMotion();
 
   useEffect(() => {
-    if (reduce) return;
+    // touch screens scroll smoothly already, so leave the phone its own scrolling
+    if (reduce || window.matchMedia("(pointer: coarse)").matches) return;
     const { gsap, ScrollTrigger } = getGsap();
-    const lenis = new Lenis({ lerp: 0.1, smoothWheel: true });
+    const lenis = new Lenis({ lerp: 0.1, smoothWheel: true, anchors: { offset: -90 } });
     instance = lenis;
     lenis.on("scroll", ScrollTrigger.update);
     const tick = (time: number) => lenis.raf(time * 1000);

@@ -7,7 +7,10 @@ export const SupportedBySection = ({ content }: { content: SupportedContent }) =
   return (
     <section aria-label="Partners" className="bg-white pt-[72px] pb-2">
       <Container>
-        <div className="bg-cream grid items-center gap-10 rounded-[30px] border border-[#EEE9D6] px-6 py-10 sm:px-11 lg:grid-cols-[1fr_1.3fr] lg:gap-14">
+        <div
+          data-notilt
+          className="bg-cream grid items-center gap-10 rounded-[30px] border border-[#EEE9D6] px-6 py-10 sm:px-11 lg:grid-cols-[1fr_1.3fr] lg:gap-14"
+        >
           <div>
             <p className="text-sage m-0 text-[12px] font-semibold tracking-[0.14em]">
               {content.eyebrow}

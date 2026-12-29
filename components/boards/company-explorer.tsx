@@ -11,6 +11,7 @@ import { useStoredRecord } from "@/hooks/use-stored-record";
 import { cn } from "@/lib/utils";
 import type { Company } from "@/types/board";
 import { HeartGlyph, SearchGlyph } from "./icons";
+import { SelectMenu } from "@/components/ui/select-menu";
 
 interface Filters {
   q: string;
@@ -349,7 +350,7 @@ export const CompanyExplorer = ({ companies }: { companies: Company[] }) => {
             ))}
           </div>
           <div className="jb-xf">
-            <select
+            <SelectMenu
               aria-label="Country"
               className="jb-sel"
               value={filters.country}
@@ -359,7 +360,7 @@ export const CompanyExplorer = ({ companies }: { companies: Company[] }) => {
               {companiesPage.countries.map((c) => (
                 <option key={c}>{c}</option>
               ))}
-            </select>
+            </SelectMenu>
             <label className="jb-tg">
               <input
                 type="checkbox"
@@ -377,7 +378,7 @@ export const CompanyExplorer = ({ companies }: { companies: Company[] }) => {
               Hiring now
             </label>
             <span className="jb-sp" />
-            <select
+            <SelectMenu
               aria-label="Sort companies"
               className="jb-sel"
               value={filters.sort}
@@ -388,7 +389,7 @@ export const CompanyExplorer = ({ companies }: { companies: Company[] }) => {
                   {s.label}
                 </option>
               ))}
-            </select>
+            </SelectMenu>
           </div>
           <div className="jb-g3" aria-live="polite">
             {all.map(card)}

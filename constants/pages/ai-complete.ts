@@ -190,6 +190,14 @@ export const page: PageContent = {
           ],
           cta: {
             label: "Get Complete",
+            request: {
+              kind: "pro",
+              name: "Complete AI Career Suite",
+              title: "Get the Complete Suite",
+              text: "5 uses of every AI career tool across all six categories, every month.",
+              monthly: "$29",
+              yearly: "$278.40",
+            },
             href: "/get-started",
             variant: "yellow",
           },
@@ -222,6 +230,7 @@ export const page: PageContent = {
           ],
           cta: {
             label: "Contact Sales",
+            request: { kind: "custom", name: "Complete AI Career Suite" },
             href: null,
             variant: "outline",
           },

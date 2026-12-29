@@ -21,6 +21,7 @@ import {
   TrendGlyph,
 } from "./icons";
 import { CountUp } from "./count-up";
+import { SelectMenu } from "@/components/ui/select-menu";
 
 type Filters = Partial<Record<"mode" | "pay" | "f" | "lv" | "d", string[]>>;
 interface State {
@@ -435,7 +436,7 @@ export const JobBoard = ({ jobs }: { jobs: Job[] }) => {
             </button>
             <label className="jb-pill jb-sort">
               Sort:{" "}
-              <select
+              <SelectMenu
                 aria-label="Sort"
                 value={state.sort}
                 onChange={(e) => apply({ sort: e.target.value })}
@@ -445,7 +446,7 @@ export const JobBoard = ({ jobs }: { jobs: Job[] }) => {
                     {s.label}
                   </option>
                 ))}
-              </select>
+              </SelectMenu>
             </label>
           </div>
         </div>

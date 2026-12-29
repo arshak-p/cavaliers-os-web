@@ -56,6 +56,7 @@ function Control({
 // thank-you
 export const InquiryForm = ({ spec, page }: { spec: FormSpec; page: string }) => {
   const [values, setValues] = useState<Record<string, string>>({});
+  const [type, setType] = useState(spec.segments?.[0]);
   const [consent, setConsent] = useState(false);
   const [errors, setErrors] = useState<InquiryErrors>({});
   const [state, setState] = useState<"idle" | "sending" | "sent">("idle");
@@ -66,7 +67,7 @@ export const InquiryForm = ({ spec, page }: { spec: FormSpec; page: string }) =>
     setErrors(found);
     if (Object.keys(found).length) return;
     setState("sending");
-    await leadsApi.submitInquiry(page, values);
+    await leadsApi.submitInquiry(page, type ? { ...values, _type: type } : values);
     setState("sent");
   }
 
@@ -105,14 +106,34 @@ export const InquiryForm = ({ spec, page }: { spec: FormSpec; page: string }) =>
     <form
       noValidate
       onSubmit={onSubmit}
-      className="border-line rounded-[30px] border bg-white p-6 shadow-[0_40px_80px_-50px_rgba(11,82,36,.5)] sm:p-10"
+      className="border-line rounded-[30px] border bg-white p-[26px] shadow-[0_40px_80px_-50px_rgba(11,82,36,.5)] min-[701px]:p-10"
     >
-      <div className="grid gap-4">
+      {spec.segments && (
+        <div role="group" aria-label="Type" className="seg">
+          {spec.segments.map((s) => (
+            <button
+              key={s}
+              type="button"
+              aria-pressed={s === type}
+              className={s === type ? "on" : undefined}
+              onClick={() => setType(s)}
+            >
+              {s}
+            </button>
+          ))}
+        </div>
+      )}
+      {/* every field keeps the design's 16px below it, also inside a stacked row */}
+      <div>
         {spec.rows.map((row, i) => (
-          <div key={i} className={row.length > 1 ? "grid gap-4 sm:grid-cols-2" : "grid"}>
+          <div
+            key={i}
+            className={row.length > 1 ? "grid gap-x-4 gap-y-4 sm:grid-cols-2 sm:gap-y-0" : "grid"}
+          >
             {row.map((f) => (
               <Field
                 key={f.name}
+                className="mb-4"
                 label={f.label + (f.optional ? " (optional)" : "")}
                 required={f.required && !f.optional}
                 error={errors[f.name]}
@@ -128,7 +149,7 @@ export const InquiryForm = ({ spec, page }: { spec: FormSpec; page: string }) =>
         ))}
       </div>
       {spec.consent && (
-        <div className="mt-5 mb-5">
+        <div className="mb-[18px]">
           <label className="text-muted flex items-start gap-2.5 text-sm leading-[1.5]">
             <input
               type="checkbox"

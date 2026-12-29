@@ -83,7 +83,7 @@ export const GetStartedSection = ({ content }: { content: FormContent }) => {
   });
 
   return (
-    <section id="start" aria-labelledby="start-title" className="bg-white py-16 sm:py-24">
+    <section id="start" aria-labelledby="start-title" className="bg-white py-16 min-[701px]:py-24">
       <Container className="grid items-start gap-12 lg:grid-cols-[520px_minmax(0,1fr)] lg:gap-[60px]">
         <div>
           <span id="start-title" className="sr-only">
@@ -105,7 +105,7 @@ export const GetStartedSection = ({ content }: { content: FormContent }) => {
             </p>
             <ol className="relative m-0 mt-[22px] list-none p-0 before:absolute before:top-[22px] before:bottom-[22px] before:left-[19px] before:w-[1.5px] before:bg-[linear-gradient(#EDAC26,rgba(237,172,38,.15))] before:content-['']">
               {content.next.steps.map((step, i) => (
-                <li key={step.num} className="relative flex items-start gap-[18px] py-2.5">
+                <li key={step.num} className="relative flex items-start gap-[18px] py-[8.5px]">
                   <span
                     className={cn(
                       "border-yellow flex size-10 flex-none items-center justify-center rounded-full border-[1.5px] text-sm font-semibold",
@@ -116,7 +116,7 @@ export const GetStartedSection = ({ content }: { content: FormContent }) => {
                   </span>
                   <div>
                     <p className="text-cream m-0 mt-0.5 text-[18px] font-semibold">{step.title}</p>
-                    <p className="m-0 mt-1 text-[14.5px] leading-[22px] text-[#C9D6C3]">
+                    <p className="m-0 mt-1 text-[14.5px] leading-[21px] text-[#C9D6C3]">
                       {step.text}
                     </p>
                   </div>
@@ -127,7 +127,7 @@ export const GetStartedSection = ({ content }: { content: FormContent }) => {
               {content.next.chips.map((chip, i) => (
                 <li
                   key={chip}
-                  className="bg-cream/8 border-cream/16 text-cream inline-flex items-center gap-2 rounded-[20px] border px-3.5 py-[9px] text-[13.5px]"
+                  className="bg-cream/8 border-cream/16 text-cream inline-flex items-center gap-2 rounded-[20px] border px-3.5 py-[9px] text-[13.5px] leading-[18px]"
                 >
                   <Glyph name={CHIP_GLYPHS[i]} size={15} className="text-yellow" />
                   {chip}
@@ -153,13 +153,13 @@ export const GetStartedSection = ({ content }: { content: FormContent }) => {
           />
           <h3
             id="form-heading"
-            className="text-green m-0 mt-7 text-[clamp(22px,2vw,27px)] leading-[1.15] font-semibold tracking-[-0.02em]"
+            className="text-green m-0 mt-7 text-[clamp(22px,2vw,26px)] leading-[1.27] font-semibold tracking-[-0.02em]"
           >
             {copy.title}
           </h3>
-          <p className="text-muted m-0 mt-2 mb-6 text-sm">{copy.sub}</p>
+          <p className="text-muted m-0 mt-1.5 mb-5 text-[15px] leading-[19px]">{copy.sub}</p>
 
-          <div className="grid gap-[18px]">
+          <div className="home-fields grid gap-[17px] [&_label]:leading-[18px]">
             <Field label="What do you need?" required error={errors.need?.message}>
               <Select
                 placeholder={audience === "candidate" ? "Select what you need" : "Select a service"}
@@ -167,7 +167,7 @@ export const GetStartedSection = ({ content }: { content: FormContent }) => {
                 {...register("need")}
               />
             </Field>
-            <div className="grid gap-[18px] sm:grid-cols-2">
+            <div className="grid gap-3.5 sm:grid-cols-2">
               <Field label="Full name" required error={errors.name?.message}>
                 <Input
                   placeholder="Enter your full name"
@@ -194,7 +194,12 @@ export const GetStartedSection = ({ content }: { content: FormContent }) => {
               </Field>
             )}
             <Field label="Tell us more (optional)" error={errors.message?.message}>
-              <Textarea rows={3} placeholder={copy.placeholder} {...register("message")} />
+              <Textarea
+                rows={3}
+                className="h-[91px] min-h-0 resize-none"
+                placeholder={copy.placeholder}
+                {...register("message")}
+              />
             </Field>
             <div>
               <label className="text-green flex cursor-pointer items-center gap-2.5 text-sm">
@@ -214,7 +219,7 @@ export const GetStartedSection = ({ content }: { content: FormContent }) => {
             <button
               type="submit"
               disabled={isSubmitting}
-              className="bg-green hover:bg-green-hover focus-visible:ring-green/30 flex h-[58px] w-full cursor-pointer items-center justify-center gap-3 rounded-[29px] text-base font-semibold text-white transition-[transform,translate,scale,rotate,box-shadow] duration-300 outline-none hover:-translate-y-0.5 hover:shadow-[0_18px_40px_-16px_rgba(11,82,36,.7)] focus-visible:ring-4 disabled:cursor-progress disabled:opacity-70"
+              className="bg-green focus-visible:ring-green/30 flex h-[58px] w-full cursor-pointer items-center justify-center gap-3 rounded-[29px] text-base font-semibold text-white transition-[transform,translate,scale,rotate,box-shadow] duration-300 outline-none hover:-translate-y-0.5 hover:shadow-[0_18px_40px_-16px_rgba(11,82,36,.7)] focus-visible:ring-4 disabled:cursor-progress disabled:opacity-70"
             >
               {sent ? "Request sent ✓" : isSubmitting ? "Sending…" : content.submit}
               {!sent && <ArrowUpRight className="text-yellow" size={15} />}

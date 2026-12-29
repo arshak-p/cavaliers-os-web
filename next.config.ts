@@ -68,10 +68,18 @@ const nextConfig: NextConfig = {
         destination: "/freelancers/:id",
         permanent: true,
       },
-      { source: "/freelancer.html", destination: "/marketplace", permanent: true },
+      { source: "/freelancer.html", destination: "/freelancer", permanent: true },
+      {
+        source: "/freelancer",
+        has: [{ type: "query", key: "id", value: "(?<id>[a-z0-9-]+)" }],
+        destination: "/freelancers/:id",
+        permanent: true,
+      },
       // Dashboards moved from one page with hash tabs to nested routes
       { source: "/app-employer.html", destination: "/app/employer", permanent: true },
       { source: "/app-freelancer.html", destination: "/app/freelancer", permanent: true },
+      { source: "/app-employer", destination: "/app/employer", permanent: true },
+      { source: "/app-freelancer", destination: "/app/freelancer", permanent: true },
       { source: "/:slug.html", destination: "/:slug", permanent: true },
     ];
   },

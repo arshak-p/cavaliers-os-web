@@ -7,6 +7,7 @@ import { cn } from "@/lib/utils";
 import type { FreelanceJob } from "@/types/board";
 import type { FreelanceBoardBlock } from "@/types/page";
 import { BookmarkGlyph, BriefcaseGlyph, SearchGlyph } from "./icons";
+import { SelectMenu } from "@/components/ui/select-menu";
 
 type Tab = "you" | "all" | "saved";
 interface Draft {
@@ -218,7 +219,7 @@ export const FreelanceBoard = ({
             {FILTERS.map((f) => (
               <label key={f.key} className="ff-f">
                 <span>{f.label}</span>
-                <select
+                <SelectMenu
                   value={draft[f.key]}
                   onChange={(e) => setDraft({ ...draft, [f.key]: e.target.value })}
                 >
@@ -226,17 +227,20 @@ export const FreelanceBoard = ({
                   {f.options.map((o) => (
                     <option key={o}>{o}</option>
                   ))}
-                </select>
+                </SelectMenu>
               </label>
             ))}
             <label className="ff-f">
               <span>Skills Required</span>
-              <select value={draft.sk} onChange={(e) => setDraft({ ...draft, sk: e.target.value })}>
+              <SelectMenu
+                value={draft.sk}
+                onChange={(e) => setDraft({ ...draft, sk: e.target.value })}
+              >
                 <option value="">Any</option>
                 {skills.map((o) => (
                   <option key={o}>{o}</option>
                 ))}
-              </select>
+              </SelectMenu>
             </label>
             <div className="ff-fb">
               <Button variant="green" size="sm" arrow={false} onClick={applyFilters}>

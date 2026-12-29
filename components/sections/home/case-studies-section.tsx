@@ -22,7 +22,7 @@ export const CaseStudiesSection = ({ content }: { content: CasesContent }) => {
   const go = (n: number) => setIndex((n + count) % count);
 
   return (
-    <section aria-labelledby="cases-title" className="bg-cream py-16 sm:py-24">
+    <section aria-labelledby="cases-title" className="bg-cream py-16 min-[701px]:py-24">
       <Container>
         <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
           <div className="max-w-[700px] pt-[18px]">
@@ -58,7 +58,8 @@ export const CaseStudiesSection = ({ content }: { content: CasesContent }) => {
         </div>
 
         <div
-          className="relative mt-10 overflow-hidden rounded-[28px] bg-white shadow-[0_40px_70px_-50px_rgba(11,82,36,.5)] md:min-h-[640px]"
+          data-notilt
+          className="relative mt-[52px] overflow-hidden rounded-[28px] bg-white shadow-[0_40px_70px_-50px_rgba(11,82,36,.5)] md:min-h-[640px]"
           onMouseEnter={() => setPaused(true)}
           onMouseLeave={() => setPaused(false)}
           onFocus={() => setPaused(true)}
@@ -145,7 +146,7 @@ export const CaseStudiesSection = ({ content }: { content: CasesContent }) => {
 
         <div className="mt-6 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
           <span className="text-muted text-[13px]">{content.note}</span>
-          <Button href={content.link.href} variant="green" magnetic>
+          <Button href={content.link.href} variant="outline">
             {content.link.label}
           </Button>
         </div>

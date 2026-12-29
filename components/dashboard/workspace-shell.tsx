@@ -186,7 +186,14 @@ export const WorkspaceShell = ({ children }: { children: ReactNode }) => {
             </div>
             <form className="ap-search" role="search" onSubmit={(e) => e.preventDefault()}>
               <DashIcon name="search" size={17} stroke="#8A968B" />
-              <input placeholder="Search talent, jobs, contracts…" aria-label="Search" />
+              <input
+                placeholder={
+                  kind === "freelancer"
+                    ? "Search jobs, clients, messages…"
+                    : "Search talent, jobs, contracts…"
+                }
+                aria-label="Search"
+              />
             </form>
             <Link
               className="ap-sw"
