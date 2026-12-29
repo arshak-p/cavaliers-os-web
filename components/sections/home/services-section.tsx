@@ -111,6 +111,7 @@ export const ServicesSection = ({ content }: { content: ServicesContent }) => {
           </div>
         </Tabs.Root>
         <div
+          data-notilt
           className={cn(
             "bg-green text-cream mt-10 flex flex-col items-start justify-between gap-6 rounded-[30px] p-8 md:flex-row md:items-center md:px-11 md:py-9",
           )}

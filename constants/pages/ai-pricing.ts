@@ -59,6 +59,7 @@ export const page: PageContent = {
     {
       type: "aiPicker",
       tone: "white",
+      spaced: true,
       title: "Get the right AI tools for what you want to achieve",
       lead: ["Choose a product to see its features and plans."],
       picks: [

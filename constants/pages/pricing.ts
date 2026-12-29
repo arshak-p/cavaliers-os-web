@@ -25,6 +25,7 @@ export const page: PageContent = {
     },
     {
       type: "tabbed",
+      pad: { bottom: 64 },
       tone: "white",
       tabs: [
         {

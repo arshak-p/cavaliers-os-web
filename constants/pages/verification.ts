@@ -124,6 +124,7 @@ export const page: PageContent = {
     {
       type: "split",
       tone: "cream",
+      pad: { top: 0 },
       title: "Start your verification",
       lead: ["Most verifications complete within a week."],
       side: {

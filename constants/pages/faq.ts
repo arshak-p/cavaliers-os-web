@@ -38,6 +38,7 @@ export const page: PageContent = {
     },
     {
       type: "faqHub",
+      pad: { bottom: 64 },
       tone: "white",
       tabs: [
         {

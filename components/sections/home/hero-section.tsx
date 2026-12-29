@@ -64,7 +64,7 @@ export const HeroSection = ({ content }: { content: HeroContent }) => {
 
           <div
             data-notilt
-            className="absolute top-12 left-0 z-10 flex h-[136px] w-[288px] flex-col rounded-[20px] bg-white px-[19px] pt-[18px] shadow-[0_24px_50px_-24px_rgba(11,82,36,.45)]"
+            className="fx-float fx-bob absolute top-12 left-0 z-10 flex h-[136px] w-[288px] flex-col rounded-[20px] bg-white px-[19px] pt-[18px] shadow-[0_24px_50px_-24px_rgba(11,82,36,.45)]"
           >
             <p className="text-sage m-0 text-[11px] font-semibold tracking-[0.14em]">
               {content.shortlist.eyebrow}
@@ -88,7 +88,7 @@ export const HeroSection = ({ content }: { content: HeroContent }) => {
 
           <div
             data-notilt
-            className="bg-green absolute top-[355px] left-[30px] z-10 w-[310px] max-w-[calc(100%-30px)] rounded-[20px] px-5 py-[18px] text-white shadow-[0_24px_50px_-24px_rgba(11,82,36,.7)]"
+            className="fx-float fx-bob fx-bob-2 bg-green absolute top-[355px] left-[30px] z-10 w-[310px] max-w-[calc(100%-30px)] rounded-[20px] px-5 py-[18px] text-white shadow-[0_24px_50px_-24px_rgba(11,82,36,.7)]"
           >
             <p className="text-yellow m-0 flex items-center gap-2 text-[11px] font-semibold tracking-[0.14em]">
               <svg
@@ -109,7 +109,7 @@ export const HeroSection = ({ content }: { content: HeroContent }) => {
 
           <div
             data-notilt
-            className="bg-yellow text-green absolute top-[472px] right-6 z-10 flex h-[42px] items-center rounded-[22px] px-5 text-sm font-semibold shadow-[0_18px_36px_-18px_rgba(237,172,38,.9)]"
+            className="fx-float fx-bob fx-bob-3 bg-yellow text-green absolute top-[472px] right-6 z-10 flex h-[42px] items-center rounded-[22px] px-5 text-sm font-semibold shadow-[0_18px_36px_-18px_rgba(237,172,38,.9)]"
           >
             {content.pill}
           </div>

@@ -787,6 +787,7 @@ export const page: PageContent = {
       node: {
         t: "section",
         c: "sec",
+        a: { style: "padding-top:0" },
         k: [
           {
             t: "div",
@@ -1173,6 +1174,7 @@ export const page: PageContent = {
       node: {
         t: "section",
         c: "sec cream",
+        a: { style: "padding-top:110px" },
         k: [
           {
             t: "div",
@@ -1570,6 +1572,7 @@ export const page: PageContent = {
       node: {
         t: "section",
         c: "sec tight",
+        a: { style: "padding-top:0" },
         k: [
           {
             t: "div",

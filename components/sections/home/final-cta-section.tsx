@@ -19,7 +19,7 @@ export const FinalCtaSection = ({ content }: { content: FinalCtaContent }) => {
           />
           <div
             aria-hidden="true"
-            className="fx-orb border-yellow/25 absolute top-1/2 left-1/2 -z-10 size-[min(900px,140%)] -translate-x-1/2 -translate-y-1/2 rounded-full border border-dashed"
+            className="fx-orb border-yellow/25 absolute top-1/2 left-1/2 -z-10 size-[min(900px,140%)] -translate-x-1/2 -translate-y-1/2 rounded-full border border-dashed [animation-duration:80s]"
           />
           <span id="final-cta-title" className="sr-only">
             {content.title}

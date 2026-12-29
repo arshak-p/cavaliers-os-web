@@ -516,6 +516,7 @@ export const page: PageContent = {
       node: {
         t: "section",
         c: "sec tight",
+        a: { style: "padding-top:0" },
         k: [
           {
             t: "div",

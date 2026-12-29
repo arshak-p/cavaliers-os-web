@@ -2,7 +2,7 @@
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import Link from "next/link";
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { useForm, useWatch, type FieldPath } from "react-hook-form";
 import { Button } from "@/components/ui/button";
 import { Field } from "@/components/ui/field";
@@ -22,6 +22,40 @@ const heading =
   "text-green m-0 text-[clamp(30px,3vw,42px)] leading-[1.1] font-semibold tracking-[-0.025em]";
 
 // Three steps: account type, goals, then the account details
+function Icon({ size = 22, children }: { size?: number; children: ReactNode }) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="#0B5224"
+      strokeWidth="1.9"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      {children}
+    </svg>
+  );
+}
+
+const accountIcon: Record<string, ReactNode> = {
+  talent: (
+    <Icon>
+      <circle cx="11" cy="11" r="7" />
+      <path d="m20 20-3.5-3.5" />
+    </Icon>
+  ),
+  org: (
+    <Icon>
+      <circle cx="9" cy="8" r="4" />
+      <path d="M2 21a7 7 0 0 1 14 0" />
+      <path d="m16 11 2 2 4-4" />
+    </Icon>
+  ),
+};
+
 export const RegistrationFlow = () => {
   const [step, setStep] = useState<Step>(1);
   const form = useForm<RegistrationValues>({
@@ -68,7 +102,7 @@ export const RegistrationFlow = () => {
   );
 
   return (
-    <form onSubmit={submit} noValidate className="max-w-[560px]">
+    <form onSubmit={submit} noValidate className="mt-[26px] w-full max-w-[560px]">
       <div className="mb-8 flex gap-2" aria-hidden="true">
         {[1, 2, 3].map((n) => (
           <i
@@ -84,46 +118,40 @@ export const RegistrationFlow = () => {
       <div key={step} className="wkin-35">
         {step === 1 && (
           <div>
-            <h1 className={heading}>{registration.step1.title}</h1>
+            <h1 className="text-green m-0 text-[clamp(34px,4.4vw,58px)] leading-[1.04] font-semibold tracking-[-0.035em]">
+              {registration.step1.title}
+            </h1>
             <p className="text-lead text-muted mt-3 mb-0">{registration.step1.lead}</p>
-            <div className="mt-7 grid gap-3.5" role="radiogroup" aria-label="Account type">
+            <div className="rg-accts" role="radiogroup" aria-label="Account type">
               {registration.step1.accounts.map((a) => (
-                <label
-                  key={a.value}
-                  className={cn(
-                    "flex cursor-pointer items-start gap-4 rounded-[20px] border-[1.5px] bg-white p-5 transition-colors",
-                    type === a.value ? "border-green bg-cream" : "border-line",
-                  )}
-                >
+                <label key={a.value} className="rg-acct">
                   <input
                     type="radio"
                     value={a.value}
                     className="sr-only"
                     {...register("accountType")}
                   />
-                  <span className="grid gap-1">
-                    <b className="text-green text-lg font-semibold">{a.title}</b>
-                    <span className="text-muted text-[14.5px] leading-[1.55]">{a.text}</span>
+                  <span className="rg-ai">{accountIcon[a.value]}</span>
+                  <span className="rg-at">
+                    <b>{a.title}</b>
+                    <span>{a.text}</span>
                   </span>
-                  <span
-                    aria-hidden="true"
-                    className={cn(
-                      "mt-1 ml-auto size-5 flex-none rounded-full border-2",
-                      type === a.value
-                        ? "border-green bg-green shadow-[inset_0_0_0_3px_#F8F5E9]"
-                        : "border-line",
-                    )}
-                  />
+                  <span aria-hidden="true" className="rg-dot" />
                 </label>
               ))}
             </div>
             <Button className="mt-[22px] w-full justify-between" onClick={next}>
               Continue
             </Button>
-            <p className="border-line bg-cream text-muted mt-5 mb-0 rounded-2xl border p-4 text-[14px] leading-[1.55]">
-              <b className="text-green">{registration.step1.invite.title}</b>{" "}
-              {registration.step1.invite.text}
-            </p>
+            <div className="rg-inv">
+              <Icon size={18}>
+                <rect x="3" y="5" width="18" height="14" rx="2" />
+                <path d="m3 7 9 6 9-6" />
+              </Icon>
+              <p>
+                <b>{registration.step1.invite.title}</b> {registration.step1.invite.text}
+              </p>
+            </div>
           </div>
         )}
 

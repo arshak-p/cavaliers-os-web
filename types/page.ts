@@ -22,6 +22,8 @@ export type Tone = "white" | "cream" | "green";
 export interface BlockHeader {
   // widest a centred heading may run, when it differs from 860px
   titleWidth?: number;
+  // where the design sets its own space above or below a section
+  pad?: { top?: 0 | 110; bottom?: 64 };
   // keeps the full top padding where the design has an anchor between two sections
   spaced?: boolean;
   // Anchor id, so links like #apply and #pricing keep working
@@ -310,6 +312,7 @@ export interface PackageBuilderBlock {
 }
 
 export interface TabbedBlock {
+  pad?: { top?: 0 | 110; bottom?: 64 };
   type: "tabbed";
   id?: string;
   tone: Tone;
@@ -317,6 +320,7 @@ export interface TabbedBlock {
 }
 
 export interface FaqHubBlock {
+  pad?: { top?: 0 | 110; bottom?: 64 };
   type: "faqHub";
   id?: string;
   tone: Tone;

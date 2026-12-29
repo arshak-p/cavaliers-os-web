@@ -627,13 +627,14 @@ body:has([data-page="home"]) .btn.btn-swap::before {
     transform: translateY(-14px);
   }
 }
-.fx-float {
+/* only the Home cards bob in the design */
+.fx-bob {
   animation: fx-bob 6s ease-in-out infinite;
 }
-.fx-float-2 {
+.fx-bob-2 {
   animation-delay: -2s;
 }
-.fx-float-3 {
+.fx-bob-3 {
   animation-delay: -4s;
 }
 

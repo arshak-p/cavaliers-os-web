@@ -179,10 +179,12 @@ export const PageRenderer = async ({ page }: { page: PageContent }) => {
         const prev = page.blocks[i - 1];
         const tone = toneOf(block);
         const id = "id" in block ? block.id : undefined;
+        const pad = "pad" in block ? block.pad : undefined;
         return (
           <section
             key={key}
             id={id}
+            style={pad && { paddingTop: pad.top, paddingBottom: pad.bottom }}
             className={cn(
               block.type === "cta" ? "pb-16" : "pb-16 min-[701px]:pb-24",
               tone !== "free" && sectionClass[tone],

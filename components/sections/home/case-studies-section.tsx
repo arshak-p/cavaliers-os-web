@@ -108,7 +108,7 @@ export const CaseStudiesSection = ({ content }: { content: CasesContent }) => {
                   <Link
                     href={content.readLink.href}
                     tabIndex={on ? 0 : -1}
-                    className="text-sage hover:text-green mt-3.5 inline-block text-base font-semibold underline-offset-4 hover:underline"
+                    className="text-sage hover:text-green mt-3.5 inline-block text-base font-semibold underline-offset-4 transition hover:-translate-y-0.5 hover:underline"
                   >
                     {content.readLink.label}
                   </Link>

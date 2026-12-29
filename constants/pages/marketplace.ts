@@ -1683,6 +1683,7 @@ export const page: PageContent = {
       node: {
         t: "section",
         c: "sec",
+        a: { style: "padding-top:0" },
         k: [
           {
             t: "div",
