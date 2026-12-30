@@ -69,6 +69,7 @@ export const page: PageContent = {
           text: "Candidates forget you if they never hear from you between roles.",
         },
       ],
+      titleWidth: 720,
       title: "Every vacancy shouldn’t start from scratch",
     },
     {
@@ -114,11 +115,13 @@ export const page: PageContent = {
           span: 6,
         },
       ],
+      titleWidth: 720,
       title: "Keep strong candidates warm for later roles",
     },
     {
       type: "pipeline",
       tone: "cream",
+      titleWidth: 860,
       title: "From first contact to first day",
       lead: ["Move people forward whenever the right role opens."],
       align: "center",
@@ -149,6 +152,7 @@ export const page: PageContent = {
           text: "Open a role and start with a ready shortlist.",
         },
       ],
+      titleWidth: 720,
       title: "Build a pipeline in four steps",
     },
     {

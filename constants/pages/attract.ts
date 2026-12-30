@@ -40,6 +40,7 @@ export const page: PageContent = {
           top: "60px",
           label: "This week",
           value: "42 new applicants",
+          sub: "18 strong matches",
         },
         {
           tone: "dark",
@@ -86,11 +87,13 @@ export const page: PageContent = {
           text: "Each new vacancy begins with an empty list, even if you met great people last quarter.",
         },
       ],
+      titleWidth: 720,
       title: "Why good roles stay open too long",
       lead: ["Most hiring delays start before the first interview."],
     },
     {
       type: "cards",
+      backdrop: true,
       tone: "white",
       columns: 2,
       layout: "grid",
@@ -132,6 +135,7 @@ export const page: PageContent = {
           },
         },
       ],
+      titleWidth: 720,
       title: "Four ways Attract helps you hire",
       lead: ["Use one, or combine them for a steady flow of qualified candidates."],
     },
@@ -160,12 +164,16 @@ export const page: PageContent = {
           text: "Save great candidates to a pipeline for future roles.",
         },
       ],
+      titleWidth: 720,
       title: "How Attract works",
     },
     {
       type: "stats",
       tone: "green",
+      titleWidth: 720,
       title: "What employers get from Attract",
+      footnote:
+        "*Illustrative target based on targeted promotion; actual results vary by role and market.",
       items: [
         {
           value: "24 hrs",

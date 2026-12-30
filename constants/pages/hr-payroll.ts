@@ -301,6 +301,7 @@ export const page: PageContent = {
       eyebrow: "WHY CAVALIERS OS",
       titleWidth: 900,
       title: "Spend less time preparing payroll and more time running your business",
+      leadWidth: 720,
       lead: [
         "Simplify payroll calculations, reduce repetitive administration and keep employee pay information organised in one place.",
       ],
@@ -311,6 +312,7 @@ export const page: PageContent = {
       type: "spotlight",
       tone: "white",
       eyebrow: "PAYROLL PROCESSING & AUTOMATION",
+      titleWidth: 600,
       title: "How payroll works in Cavaliers OS",
       lead: [
         "From salary calculations to final approvals, manage your payroll cycle with fewer spreadsheets and less back-and-forth.",
@@ -789,6 +791,7 @@ export const page: PageContent = {
       type: "spotlight",
       tone: "cream",
       eyebrow: "COMPENSATION MANAGEMENT",
+      titleWidth: 600,
       title: "Managing salaries shouldn't be complicated",
       lead: [
         "Keep employee compensation, bonuses and pay changes organised with a clearer view of what every employee earns.",
@@ -906,6 +909,7 @@ export const page: PageContent = {
       type: "spotlight",
       tone: "white",
       eyebrow: "EMPLOYEE PAYSLIPS",
+      titleWidth: 600,
       title: "Give employees easy access to their pay information",
       lead: [
         "Let employees view their payslips, understand their earnings and access previous salary statements without contacting HR.",
@@ -1073,6 +1077,7 @@ export const page: PageContent = {
       type: "spotlight",
       tone: "cream",
       eyebrow: "PAYROLL APPROVALS & CONTROL",
+      titleWidth: 600,
       title: "Stay in control of every payroll decision",
       lead: [
         "Give HR and finance teams a structured way to review payroll, manage adjustments and approve salary records before a payroll cycle is finalised.",
@@ -1318,6 +1323,7 @@ export const page: PageContent = {
       type: "spotlight",
       tone: "white",
       eyebrow: "PAYROLL REPORTING & INSIGHTS",
+      titleWidth: 600,
       title: "See exactly where your payroll budget goes",
       lead: [
         "Understand employee payroll costs, track compensation changes and access the information your finance team needs.",
@@ -1446,6 +1452,7 @@ export const page: PageContent = {
       eyebrow: "CONNECTED HR & WORKFORCE MANAGEMENT",
       titleWidth: 900,
       title: "Your payroll works better when everything is connected",
+      leadWidth: 720,
       lead: [
         "Keep employee records, attendance, leave and compensation information connected through the wider Cavaliers OS workforce management platform.",
       ],
@@ -1587,6 +1594,7 @@ export const page: PageContent = {
         "Discuss your current payroll processes and requirements.",
         "Understand the available configurations and implementation options.",
       ],
+      titleWidth: 560,
       title: "See how much easier payroll could be",
       lead: [
         "Discover how Cavaliers OS can help your team manage employee salaries, compensation, calculations and payroll approvals.",

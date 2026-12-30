@@ -39,6 +39,7 @@ export const page: PageContent = {
           top: "60px",
           label: "Remote-first",
           value: "Work from anywhere",
+          sub: "Across 6 time zones",
         },
         {
           tone: "dark",
@@ -93,12 +94,14 @@ export const page: PageContent = {
           text: "Generous leave, plus the week between Christmas and New Year off.",
         },
       ],
+      titleWidth: 720,
       title: "Why work here",
     },
     {
       type: "jobs",
       id: "browse",
       tone: "cream",
+      titleWidth: 720,
       title: "Open roles",
       lead: ["Don’t meet every requirement? Apply anyway. We hire for potential."],
       jobs: [

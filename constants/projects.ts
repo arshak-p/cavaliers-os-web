@@ -4,6 +4,11 @@ import type { Project } from "@/types/project";
 export const projects: Project[] = [
   {
     slug: "ai-customer-support-agent",
+    related: [
+      "enterprise-document-intelligence",
+      "multi-agent-business-automation",
+      "predictive-analytics-platform",
+    ],
     title: "AI customer support agent",
     summary: "Build an intelligent customer support workflow.",
     lead: "Design a tool-using AI agent with knowledge retrieval, response generation and human escalation. You’ll build the complete workflow, from ingesting help-centre content to routing hard cases to a person, and deploy it behind a production-style API.",
@@ -193,6 +198,7 @@ export const projects: Project[] = [
   },
   {
     slug: "cicd-cloud-deployment",
+    related: ["job-board-platform", "security-log-monitoring"],
     title: "CI/CD pipeline & cloud deployment",
     summary: "Automate testing and deployment for a SaaS application.",
     lead: "Take an existing web application from manual deployment to an automated pipeline: tests on every change, Docker images, infrastructure as code and zero-downtime releases to the cloud, with monitoring and alerts.",
@@ -382,6 +388,11 @@ export const projects: Project[] = [
   },
   {
     slug: "cloud-recommendation-system",
+    related: [
+      "ai-customer-support-agent",
+      "enterprise-document-intelligence",
+      "multi-agent-business-automation",
+    ],
     title: "Cloud-deployed recommendation system",
     summary: "Build personalised product recommendations.",
     lead: "Develop a recommendation pipeline, prediction service and production-style deployment workflow. Train collaborative and content-based models, then serve personalised results from the cloud with monitoring in place.",
@@ -571,6 +582,11 @@ export const projects: Project[] = [
   },
   {
     slug: "computer-vision-inspection",
+    related: [
+      "ai-customer-support-agent",
+      "enterprise-document-intelligence",
+      "multi-agent-business-automation",
+    ],
     title: "Computer vision inspection system",
     summary: "Build a visual quality-monitoring application.",
     lead: "Develop image-processing models, inference services and an interactive monitoring interface. Detect defects on product images, serve predictions in real time and give operators a dashboard to review results.",
@@ -760,6 +776,7 @@ export const projects: Project[] = [
   },
   {
     slug: "customer-churn-analytics",
+    related: ["retail-sales-bi-dashboard", "fintech-data-pipeline"],
     title: "Customer churn prediction & insights",
     summary: "Predict which customers are likely to leave, and why.",
     lead: "Analyse subscriber usage and billing data for a telecoms provider, build a model that predicts churn, and explain the main drivers so the retention team knows which customers to contact first.",
@@ -949,6 +966,11 @@ export const projects: Project[] = [
   },
   {
     slug: "enterprise-document-intelligence",
+    related: [
+      "ai-customer-support-agent",
+      "multi-agent-business-automation",
+      "predictive-analytics-platform",
+    ],
     title: "Enterprise document intelligence system",
     summary: "Turn business documents into searchable knowledge.",
     lead: "Build a document-processing and retrieval system with citations and access controls. Ingest PDFs and office files, chunk and embed them, and answer questions that point back to the exact source passage.",
@@ -1138,6 +1160,7 @@ export const projects: Project[] = [
   },
   {
     slug: "fintech-data-pipeline",
+    related: ["retail-sales-bi-dashboard", "customer-churn-analytics"],
     title: "Fintech transactions data pipeline",
     summary: "Move millions of transactions into a reliable analytics warehouse.",
     lead: "Design a batch and incremental pipeline that ingests payment transactions, validates them, stores them in a warehouse and keeps reporting tables fresh, with tests, monitoring and documentation a data team could take over.",
@@ -1327,6 +1350,7 @@ export const projects: Project[] = [
   },
   {
     slug: "job-board-platform",
+    related: ["cicd-cloud-deployment", "security-log-monitoring"],
     title: "Full-stack job board platform",
     summary: "Build a job board with employer and candidate accounts.",
     lead: "Develop a full-stack job board where employers post roles and candidates search, save and apply. You’ll design the database, build a FastAPI backend and a Next.js frontend, add authentication and deploy the application.",
@@ -1516,6 +1540,11 @@ export const projects: Project[] = [
   },
   {
     slug: "multi-agent-business-automation",
+    related: [
+      "ai-customer-support-agent",
+      "enterprise-document-intelligence",
+      "predictive-analytics-platform",
+    ],
     title: "Multi-agent business automation",
     summary: "Build AI agents that coordinate complex tasks.",
     lead: "Design multi-agent workflows with tools, state management, approvals and error handling. Agents split work between research, drafting and review, while a supervisor keeps the process on track and asks for approval when it matters.",
@@ -1705,6 +1734,11 @@ export const projects: Project[] = [
   },
   {
     slug: "predictive-analytics-platform",
+    related: [
+      "ai-customer-support-agent",
+      "enterprise-document-intelligence",
+      "multi-agent-business-automation",
+    ],
     title: "End-to-end predictive analytics platform",
     summary: "Build a machine learning system from data to deployment.",
     lead: "Develop training pipelines, model evaluation, prediction APIs and monitoring workflows. This project takes you through the full data science lifecycle, from exploratory analysis to a model running in the cloud.",
@@ -1895,6 +1929,7 @@ export const projects: Project[] = [
   },
   {
     slug: "retail-sales-bi-dashboard",
+    related: ["customer-churn-analytics", "fintech-data-pipeline"],
     title: "Retail sales performance dashboard",
     summary: "Turn branch sales data into a weekly management dashboard.",
     lead: "Clean and model sales, inventory and customer data from several retail branches, then build an interactive Power BI dashboard that shows revenue trends, best-selling products and stock risks for weekly management meetings.",
@@ -2084,6 +2119,7 @@ export const projects: Project[] = [
   },
   {
     slug: "security-log-monitoring",
+    related: ["job-board-platform", "cicd-cloud-deployment"],
     title: "Security log monitoring & alerting",
     summary: "Detect suspicious activity from application and server logs.",
     lead: "Build a log monitoring system for a digital bank that collects application and server logs, detects suspicious sign-in and access patterns, raises alerts and gives analysts a dashboard to investigate incidents.",

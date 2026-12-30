@@ -43,6 +43,7 @@ export const page: PageContent = {
           top: "60px",
           label: "Open search",
           value: "Data Analyst",
+          sub: "Shortlist in progress",
         },
         {
           tone: "dark",
@@ -141,6 +142,7 @@ export const page: PageContent = {
           },
         },
       ],
+      titleWidth: 720,
       title: "Data roles we fill",
     },
     {
@@ -168,6 +170,7 @@ export const page: PageContent = {
           text: "Interview-ready candidates, with offer support.",
         },
       ],
+      titleWidth: 720,
       title: "How we hire for these roles",
     },
     {

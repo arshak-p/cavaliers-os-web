@@ -100,15 +100,17 @@ export const page: PageContent = {
           },
         },
       ],
+      titleWidth: 720,
       title: "Everything included",
     },
     {
       type: "stats",
       tone: "green",
+      titleWidth: 720,
       title: "The complete suite at a glance",
       items: [
         {
-          value: "90",
+          value: "63",
           label: "AI tools",
           text: "Across six categories",
         },
@@ -240,6 +242,9 @@ export const page: PageContent = {
     },
     {
       type: "aiTabs",
+      footer: {
+        note: "Pro and Complete Suite: 5 uses of each listed tool per monthly billing cycle. Premium / Custom usage is agreed separately.",
+      },
       tone: "cream",
       title: "Every tool included",
       lead: ["Five uses of each tool, every month, across all six categories."],
@@ -656,6 +661,7 @@ export const page: PageContent = {
     },
     {
       type: "table",
+      compact: true,
       title: "Pay monthly, or save 20% yearly",
       lead: [
         "Yearly plans keep the same monthly allowances. Your uses reset each month rather than arriving all at once.",

@@ -87,6 +87,7 @@ export const page: PageContent = {
           text: "Fair, documented processes.",
         },
       ],
+      titleWidth: 720,
       title: "Everything in employee engagement & collaboration",
       lead: ["Use it on its own or connect it to the rest of the platform."],
     },
@@ -122,6 +123,7 @@ export const page: PageContent = {
     },
     {
       type: "cards",
+      footer: { note: "Prices per employee per month. Minimum 5 employees.", center: true },
       tone: "white",
       columns: 3,
       layout: "grid",
@@ -186,6 +188,7 @@ export const page: PageContent = {
           },
         },
       ],
+      titleWidth: 860,
       title: "Pricing",
       lead: ["Per employee, per month. Buy only this product, or bundle the platform."],
       align: "center",
@@ -226,6 +229,7 @@ export const page: PageContent = {
           },
         },
       ],
+      titleWidth: 720,
       title: "Other HR products",
     },
     {

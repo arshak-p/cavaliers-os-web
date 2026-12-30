@@ -98,6 +98,7 @@ export const page: PageContent = {
           text: "You need people who understand the work to find the right fit.",
         },
       ],
+      titleWidth: 720,
       title: "Why data hiring is so hard",
     },
     {
@@ -137,10 +138,12 @@ export const page: PageContent = {
           text: "Offer, negotiation and onboarding help.",
         },
       ],
+      titleWidth: 720,
       title: "What you get",
     },
     {
       type: "cards",
+      backdrop: true,
       tone: "white",
       columns: 2,
       layout: "grid",
@@ -166,6 +169,7 @@ export const page: PageContent = {
           list: ["Data strategy", "Team building", "Governance"],
         },
       ],
+      titleWidth: 720,
       title: "Skills we assess",
     },
     {

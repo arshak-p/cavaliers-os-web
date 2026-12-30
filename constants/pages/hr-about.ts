@@ -45,6 +45,7 @@ export const page: PageContent = {
           top: "60px",
           label: "Cavaliers OS WORK",
           value: "People · Payroll · Projects",
+          sub: "One connected platform",
         },
         {
           tone: "dark",
@@ -84,6 +85,7 @@ export const page: PageContent = {
       eyebrow: "WHO WE ARE",
       titleWidth: 900,
       title: "Why we built Cavaliers OS WORK",
+      leadWidth: 720,
       lead: [
         "We help businesses manage their people, payroll, performance and everyday workforce operations from one platform.",
       ],
@@ -135,6 +137,7 @@ export const page: PageContent = {
         },
       ],
       eyebrow: "WHAT WE BELIEVE",
+      titleWidth: 720,
       title: "Good work starts with the right support",
       lead: [
         "We believe technology should make managing people easier, improve the employee experience and help businesses work more effectively.",
@@ -146,6 +149,7 @@ export const page: PageContent = {
       eyebrow: "WHAT WE DO",
       titleWidth: 900,
       title: "HR, payroll and projects in one system",
+      leadWidth: 720,
       lead: [
         "From everyday HR administration to payroll and performance, Cavaliers OS WORK brings the tools businesses need into one workforce management platform.",
       ],
@@ -561,6 +565,7 @@ export const page: PageContent = {
     },
     {
       type: "cards",
+      footer: { action: { label: "Find Your Solution", href: "/hr", variant: "outline" } },
       tone: "cream",
       columns: 3,
       layout: "grid",
@@ -603,6 +608,7 @@ export const page: PageContent = {
         },
       ],
       eyebrow: "WHO WE SERVE",
+      titleWidth: 720,
       title: "For businesses that want work to run better",
       lead: [
         "Whether you're managing a growing team or coordinating operations across departments, Cavaliers OS WORK is designed around your workforce needs.",
@@ -614,6 +620,7 @@ export const page: PageContent = {
       eyebrow: "THE PEOPLE BEHIND THE PLATFORM",
       titleWidth: 900,
       title: "A team that understands the work behind every business",
+      leadWidth: 760,
       lead: [
         "Cavaliers OS WORK is being built by people focused on solving practical workforce challenges through technology, product development and business expertise.",
         "Our goal is to create software that makes everyday work easier for the people who use it.",

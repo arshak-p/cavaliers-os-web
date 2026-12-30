@@ -208,6 +208,7 @@ export const page: PageContent = {
       eyebrow: "THE VALUE",
       titleWidth: 900,
       title: "Great performance starts with clear expectations",
+      leadWidth: 720,
       lead: [
         "Give employees a clearer understanding of what success looks like while helping managers track progress, recognise contributions and support improvement.",
       ],
@@ -218,6 +219,7 @@ export const page: PageContent = {
       type: "spotlight",
       tone: "white",
       eyebrow: "GOALS, KPIs & OKR MANAGEMENT",
+      titleWidth: 600,
       title: "Turn business priorities into goals everyone can work towards",
       lead: [
         "Connect company objectives with team and individual goals so employees understand how their work contributes to business success.",
@@ -354,6 +356,7 @@ export const page: PageContent = {
       type: "spotlight",
       tone: "cream",
       eyebrow: "EMPLOYEE PERFORMANCE MANAGEMENT",
+      titleWidth: 600,
       title: "Know what's working, where support is needed and who's making progress",
       lead: [
         "Bring employee goals, performance records and manager observations into one place for more informed performance discussions.",
@@ -508,6 +511,7 @@ export const page: PageContent = {
       type: "spotlight",
       tone: "white",
       eyebrow: "PERFORMANCE REVIEWS & APPRAISALS",
+      titleWidth: 600,
       title: "Make performance reviews worth more than a rating",
       lead: [
         "Give managers and employees a structured way to reflect on achievements, discuss challenges and agree on what comes next.",
@@ -678,6 +682,7 @@ export const page: PageContent = {
       type: "spotlight",
       tone: "cream",
       eyebrow: "CONTINUOUS FEEDBACK & RECOGNITION",
+      titleWidth: 600,
       title: "Don't wait until the next review to have a meaningful conversation",
       lead: [
         "Help managers give timely feedback, recognise good work and address performance challenges before they become bigger problems.",
@@ -757,6 +762,7 @@ export const page: PageContent = {
       type: "spotlight",
       tone: "white",
       eyebrow: "EMPLOYEE DEVELOPMENT & GROWTH",
+      titleWidth: 600,
       title: "Performance management should help people grow",
       lead: [
         "Move beyond assessments with development plans that help employees strengthen their skills, improve performance and prepare for new opportunities.",
@@ -879,6 +885,7 @@ export const page: PageContent = {
       eyebrow: "CONNECTED PEOPLE & PERFORMANCE",
       titleWidth: 900,
       title: "See the bigger picture behind employee performance",
+      leadWidth: 720,
       lead: [
         "Bring performance information closer to the work employees do and the development opportunities available to them through Cavaliers OS.",
       ],
@@ -1012,6 +1019,7 @@ export const page: PageContent = {
         "Discuss your goals and employee review processes.",
         "Understand the proposed configuration and implementation options.",
       ],
+      titleWidth: 560,
       title: "See how Cavaliers OS can help your people perform better",
       lead: [
         "Discover a more connected way to align goals, manage performance and support employee development.",

@@ -52,6 +52,7 @@ export const page: PageContent = {
           top: "60px",
           label: "AI team",
           value: "LLM Engineer · 2",
+          sub: "Shortlist in review",
         },
         {
           tone: "dark",
@@ -67,6 +68,7 @@ export const page: PageContent = {
       type: "glance",
       tone: "white",
       eyebrow: "BUILT FOR THE AI ECONOMY",
+      titleWidth: 720,
       title: "Specialists for every stage of your AI work",
       items: [
         {
@@ -97,6 +99,7 @@ export const page: PageContent = {
     },
     {
       type: "cards",
+      backdrop: true,
       tone: "cream",
       columns: 2,
       layout: "grid",
@@ -131,6 +134,7 @@ export const page: PageContent = {
         },
       ],
       eyebrow: "FOUR WAYS TO BUILD YOUR AI TEAM",
+      titleWidth: 720,
       title: "How we support your team",
     },
     {
@@ -191,6 +195,7 @@ export const page: PageContent = {
         },
       ],
       eyebrow: "AI · MACHINE LEARNING · RESEARCH · ENGINEERING",
+      titleWidth: 720,
       title: "Hire the experts behind intelligent systems",
     },
     {
@@ -237,6 +242,7 @@ export const page: PageContent = {
         },
       ],
       eyebrow: "HUMAN INTELLIGENCE BEHIND BETTER AI",
+      titleWidth: 720,
       title: "Good AI still needs human judgement",
       lead: [
         "Build expert contributor teams to evaluate AI outputs, improve quality and assess real-world performance.",
@@ -293,7 +299,7 @@ export const page: PageContent = {
     {
       type: "split",
       tone: "cream",
-      eyebrow: "LOCAL EXPERTISE FOR AI",
+      eyebrow: "LOCAL KNOWLEDGE. GLOBAL RELEVANCE.",
       title: "Build AI that understands the markets it serves",
       lead: [
         "AI models need reliable expertise across the languages, industries and communities where they operate. Cavaliers OS connects AI companies with relevant African technical and domain professionals for suitable projects.",
@@ -352,6 +358,7 @@ export const page: PageContent = {
         },
       ],
       eyebrow: "OUR AI TALENT & WORKFORCE PROCESS",
+      titleWidth: 720,
       title: "From your requirements to the right experts",
       id: "how",
     },
@@ -399,6 +406,7 @@ export const page: PageContent = {
         },
       ],
       eyebrow: "YOUR EXPERTISE DESERVES OPPORTUNITIES",
+      titleWidth: 720,
       title: "Put your skills to work on real AI projects",
       lead: [
         "Join the Cavaliers OS talent network and explore relevant opportunities with AI labs, technology companies and businesses.",
@@ -454,6 +462,7 @@ export const page: PageContent = {
     },
     {
       type: "cards",
+      backdrop: true,
       tone: "cream",
       columns: 2,
       layout: "grid",
@@ -488,6 +497,7 @@ export const page: PageContent = {
         },
       ],
       eyebrow: "FLEXIBLE WAYS TO WORK WITH US",
+      titleWidth: 720,
       title: "Choose the right arrangement for your AI team",
     },
     {
@@ -528,6 +538,7 @@ export const page: PageContent = {
         },
       ],
       eyebrow: "TRUST · QUALITY · ACCOUNTABILITY",
+      titleWidth: 720,
       title: "The right standards for human-led AI work",
     },
     {
@@ -609,6 +620,18 @@ export const page: PageContent = {
     {
       type: "split",
       tone: "white",
+      details: [
+        {
+          icon: '<path d="M9 4a3 3 0 0 0-3 3 3 3 0 0 0-2 5 3 3 0 0 0 2 5 3 3 0 0 0 6 1V5a2 2 0 0 0-3-1Z"/><path d="M15 4a3 3 0 0 1 3 3 3 3 0 0 1 2 5 3 3 0 0 1-2 5 3 3 0 0 1-6 1"/>',
+          title: "AI recruitment",
+          text: "Engineers, researchers and specialist technical roles.",
+        },
+        {
+          icon: '<path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/>',
+          title: "Expert contributors",
+          text: "Evaluation, human feedback and data-quality teams.",
+        },
+      ],
       title: "Tell us what you’re building",
       lead: [
         "We’ll help you find the AI engineers, researchers or expert contributors for your next project.",

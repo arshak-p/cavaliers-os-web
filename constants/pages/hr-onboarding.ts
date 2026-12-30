@@ -53,6 +53,8 @@ export const page: PageContent = {
                   color: "#0B5224",
                   title: "Kofi Mensah",
                   sub: "Onboarding · IT & HR",
+                  amount: "45%",
+                  progress: 45,
                   pill: null,
                 },
                 {
@@ -60,6 +62,8 @@ export const page: PageContent = {
                   color: "#55834C",
                   title: "Amara Nwosu",
                   sub: "Preboarding · HR",
+                  amount: "20%",
+                  progress: 20,
                   pill: null,
                 },
               ],
@@ -121,6 +125,8 @@ export const page: PageContent = {
                   color: "#0B5224",
                   title: "David Eze",
                   sub: "Offboarding · IT & Ops",
+                  amount: "80%",
+                  progress: 80,
                   pill: null,
                 },
                 {
@@ -128,6 +134,8 @@ export const page: PageContent = {
                   color: "#55834C",
                   title: "Ada Okafor",
                   sub: "Handover · Manager",
+                  amount: "35%",
+                  progress: 35,
                   pill: null,
                 },
               ],
@@ -164,6 +172,7 @@ export const page: PageContent = {
       eyebrow: "THE VALUE",
       titleWidth: 900,
       title: "A better employee experience shouldn't create more work for HR",
+      leadWidth: 720,
       lead: [
         "From the moment someone accepts an offer to the day they leave, make every step easier for the people managing the process and the employees going through it.",
       ],
@@ -176,6 +185,7 @@ export const page: PageContent = {
       eyebrow: "OUR EMPLOYEE LIFECYCLE SOLUTIONS",
       titleWidth: 900,
       title: "From offer letter to last day",
+      leadWidth: 720,
       lead: [
         "Whether someone's joining, changing roles or leaving, keep the people, documents and processes involved organised.",
       ],
@@ -449,6 +459,7 @@ export const page: PageContent = {
       type: "spotlight",
       tone: "cream",
       eyebrow: "THE NEW-HIRE EXPERIENCE",
+      titleWidth: 600,
       title: "Give new hires everything they need to feel ready",
       lead: [
         "Help employees settle into their new roles with clear instructions, onboarding tasks and access to important company information.",
@@ -568,10 +579,12 @@ export const page: PageContent = {
     },
     {
       type: "productTabs",
+      bare: true,
       tone: "white",
       eyebrow: "HR & MANAGER COORDINATION",
       titleWidth: 900,
       title: "Everyone knows their part in each new start",
+      leadWidth: 720,
       lead: [
         "Onboarding involves more than HR. Give managers, operations teams and new employees a clearer way to work together.",
       ],
@@ -763,6 +776,7 @@ export const page: PageContent = {
       type: "spotlight",
       tone: "cream",
       eyebrow: "EMPLOYEE OFFBOARDING",
+      titleWidth: 600,
       title: "When someone leaves, your business should be ready",
       lead: [
         "Employee departures involve documents, handovers, equipment and access. Keep the process organised so your people can move forward without unnecessary complications.",
@@ -949,6 +963,7 @@ export const page: PageContent = {
       eyebrow: "CONNECTED HR & WORKFORCE MANAGEMENT",
       titleWidth: 900,
       title: "Employee information that stays useful beyond onboarding",
+      leadWidth: 720,
       lead: [
         "With Cavaliers OS, employee lifecycle management is designed to work alongside the wider HR and workforce management suite.",
       ],
@@ -1104,6 +1119,7 @@ export const page: PageContent = {
         "Discuss your organisation’s workforce needs.",
         "Understand the proposed implementation options.",
       ],
+      titleWidth: 560,
       title: "Let's make employee transitions easier",
       lead: ["Tell us about your organisation and the HR processes you'd like to improve."],
       side: {

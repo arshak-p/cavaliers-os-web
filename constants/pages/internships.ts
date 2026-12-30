@@ -44,6 +44,7 @@ export const page: PageContent = {
           top: "60px",
           label: "Internship",
           value: "Data Analyst · Virtual",
+          sub: "12 weeks",
         },
         {
           tone: "dark",
@@ -77,10 +78,12 @@ export const page: PageContent = {
           text: "Supervised work inside the Ayonaire AI Solutions Agency for qualified talent, subject to available projects and capacity.",
         },
       ],
+      titleWidth: 720,
       title: "Three ways to gain experience",
     },
     {
       type: "directory",
+      titleWidth: 720,
       title: "Available internships",
       lead: ["Every listing shows cost, duration and eligibility upfront."],
       tone: "cream",
@@ -150,10 +153,12 @@ export const page: PageContent = {
           span: 6,
         },
       ],
+      titleWidth: 720,
       title: "What you walk away with",
     },
     {
       type: "steps",
+      columns: 3,
       tone: "cream",
       steps: [
         {
@@ -187,11 +192,13 @@ export const page: PageContent = {
           text: "Finish the programme and receive completion records where available.",
         },
       ],
+      titleWidth: 720,
       title: "The application process",
     },
     {
       type: "table",
       tone: "white",
+      titleWidth: 720,
       title: "Programme information",
       lead: ["Every internship listing shows these details clearly before you apply."],
       head: ["What you’ll see", "Details"],

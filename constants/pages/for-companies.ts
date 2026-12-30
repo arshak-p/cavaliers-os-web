@@ -428,6 +428,7 @@ export const page: PageContent = {
           text: "Move people from applied to hired, message them and book interviews, all in one place.",
         },
       ],
+      titleWidth: 720,
       title: "From first post to signed offer",
       lead: ["One pipeline from brief to hire, with recruiters on hand when you need them."],
     },
@@ -505,6 +506,7 @@ export const page: PageContent = {
           },
         },
       ],
+      titleWidth: 860,
       title: "Start free and upgrade when you need reach",
       lead: ["Every plan includes applicant tracking and an employer page."],
       align: "center",
@@ -671,6 +673,18 @@ export const page: PageContent = {
     {
       type: "split",
       tone: "cream",
+      details: [
+        {
+          icon: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
+          title: "Matched candidates",
+          text: "A live look at talent for one of your open roles.",
+        },
+        {
+          icon: '<rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/>',
+          title: "Salary benchmark",
+          text: "What the role pays in your market today.",
+        },
+      ],
       title: "See it with your own roles",
       lead: [
         "30 minutes with our team. We’ll show you matched candidates for one of your roles, what that role pays in your market, and pricing for teams.",

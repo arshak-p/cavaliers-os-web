@@ -43,6 +43,7 @@ export const page: PageContent = {
           top: "60px",
           label: "Next available",
           value: "Tomorrow, 10:00",
+          sub: "Online session",
         },
         {
           tone: "dark",
@@ -96,6 +97,7 @@ export const page: PageContent = {
           text: "Your whole online presence, together.",
         },
       ],
+      titleWidth: 720,
       title: "Services in this category",
       lead: ["Book one service or bundle them for better value."],
     },
@@ -124,6 +126,7 @@ export const page: PageContent = {
           text: "Get a clear action plan.",
         },
       ],
+      titleWidth: 720,
       title: "How it works",
     },
     {
@@ -183,6 +186,7 @@ export const page: PageContent = {
           },
         },
       ],
+      titleWidth: 860,
       title: "Choose how you’d like to work with us",
       align: "center",
       id: "pricing",
@@ -221,6 +225,7 @@ export const page: PageContent = {
           },
         },
       ],
+      titleWidth: 720,
       title: "Other human career services",
     },
     {

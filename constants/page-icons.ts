@@ -2,6 +2,35 @@ import type { IconShape } from "@/constants/icons";
 
 // Stroke icons used by templated pages (24px grid), as typed shape data
 export const pageIconShapes: Record<string, IconShape[]> = {
+  talent1: [
+    { tag: "rect", x: "4", y: "4", width: "16", height: "16", rx: "2" },
+    { tag: "rect", x: "9", y: "9", width: "6", height: "6" },
+    { tag: "path", d: "M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3" },
+  ],
+  talentLevel: [{ tag: "path", d: "M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z" }],
+  talent2: [
+    { tag: "path", d: "m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9Z" },
+  ],
+  talent3: [
+    { tag: "path", d: "M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z" },
+    { tag: "circle", cx: "12", cy: "12", r: "3" },
+  ],
+  talent4: [
+    {
+      tag: "path",
+      d: "M9 4a3 3 0 0 0-3 3 3 3 0 0 0-2 5 3 3 0 0 0 2 5 3 3 0 0 0 6 1V5a2 2 0 0 0-3-1Z",
+    },
+    { tag: "path", d: "M15 4a3 3 0 0 1 3 3 3 3 0 0 1 2 5 3 3 0 0 1-2 5 3 3 0 0 1-6 1" },
+  ],
+  talent5: [
+    { tag: "ellipse", cx: "12", cy: "5", rx: "9", ry: "3" },
+    { tag: "path", d: "M3 5v14a9 3 0 0 0 18 0V5" },
+    { tag: "path", d: "M3 12a9 3 0 0 0 18 0" },
+  ],
+  talent6: [
+    { tag: "path", d: "M3 3v18h18" },
+    { tag: "path", d: "m7 15 4-4 3 3 5-6" },
+  ],
   i016f3d: [
     { tag: "circle", cx: "12", cy: "8", r: "6" },
     { tag: "path", d: "M15.5 13 17 22l-5-3-5 3 1.5-9" },

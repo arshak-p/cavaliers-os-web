@@ -115,6 +115,7 @@ export const page: PageContent = {
                   color: "#0B5224",
                   title: "Ada Okafor",
                   sub: "Product Designer",
+                  amount: "$412,000",
                   pill: null,
                 },
                 {
@@ -122,6 +123,7 @@ export const page: PageContent = {
                   color: "#55834C",
                   title: "Tunde Bello",
                   sub: "Product Manager",
+                  amount: "$380,500",
                   pill: null,
                 },
                 {
@@ -129,6 +131,7 @@ export const page: PageContent = {
                   color: "#C88D14",
                   title: "Zainab Musa",
                   sub: "Backend Engineer",
+                  amount: "$455,200",
                   pill: null,
                 },
               ],
@@ -249,6 +252,7 @@ export const page: PageContent = {
       eyebrow: "THE VALUE",
       titleWidth: 900,
       title: "Managing an international team shouldn't mean managing more complexity",
+      leadWidth: 720,
       lead: [
         "Bring international payroll, payment records and country-specific obligations together, with less administrative work for your HR and finance teams.",
       ],
@@ -259,6 +263,7 @@ export const page: PageContent = {
       type: "spotlight",
       tone: "white",
       eyebrow: "GLOBAL PAYROLL MANAGEMENT",
+      titleWidth: 600,
       title: "One place to manage payroll across countries",
       lead: [
         "Whether your employees work locally or internationally, keep payroll records, pay cycles and compensation information organised.",
@@ -339,6 +344,7 @@ export const page: PageContent = {
                   color: "#0B5224",
                   title: "Ada Okafor",
                   sub: "Product Designer",
+                  amount: "₦412,000",
                   pill: null,
                 },
                 {
@@ -346,6 +352,7 @@ export const page: PageContent = {
                   color: "#55834C",
                   title: "Tunde Bello",
                   sub: "Product Manager",
+                  amount: "₦380,500",
                   pill: null,
                 },
                 {
@@ -353,6 +360,7 @@ export const page: PageContent = {
                   color: "#C88D14",
                   title: "Zainab Musa",
                   sub: "Backend Engineer",
+                  amount: "₦455,200",
                   pill: null,
                 },
               ],
@@ -387,6 +395,7 @@ export const page: PageContent = {
                   color: "#0B5224",
                   title: "Ada Okafor",
                   sub: "Product Designer",
+                  amount: "KSh412,000",
                   pill: null,
                 },
                 {
@@ -394,6 +403,7 @@ export const page: PageContent = {
                   color: "#55834C",
                   title: "Tunde Bello",
                   sub: "Product Manager",
+                  amount: "KSh380,500",
                   pill: null,
                 },
                 {
@@ -401,6 +411,7 @@ export const page: PageContent = {
                   color: "#C88D14",
                   title: "Zainab Musa",
                   sub: "Backend Engineer",
+                  amount: "KSh455,200",
                   pill: null,
                 },
               ],
@@ -435,6 +446,7 @@ export const page: PageContent = {
                   color: "#0B5224",
                   title: "Ada Okafor",
                   sub: "Product Designer",
+                  amount: "GH₵412,000",
                   pill: null,
                 },
                 {
@@ -442,6 +454,7 @@ export const page: PageContent = {
                   color: "#55834C",
                   title: "Tunde Bello",
                   sub: "Product Manager",
+                  amount: "GH₵380,500",
                   pill: null,
                 },
                 {
@@ -449,6 +462,7 @@ export const page: PageContent = {
                   color: "#C88D14",
                   title: "Zainab Musa",
                   sub: "Backend Engineer",
+                  amount: "GH₵455,200",
                   pill: null,
                 },
               ],
@@ -483,6 +497,7 @@ export const page: PageContent = {
                   color: "#0B5224",
                   title: "Ada Okafor",
                   sub: "Product Designer",
+                  amount: "R412,000",
                   pill: null,
                 },
                 {
@@ -490,6 +505,7 @@ export const page: PageContent = {
                   color: "#55834C",
                   title: "Tunde Bello",
                   sub: "Product Manager",
+                  amount: "R380,500",
                   pill: null,
                 },
                 {
@@ -497,6 +513,7 @@ export const page: PageContent = {
                   color: "#C88D14",
                   title: "Zainab Musa",
                   sub: "Backend Engineer",
+                  amount: "R455,200",
                   pill: null,
                 },
               ],
@@ -509,6 +526,7 @@ export const page: PageContent = {
       type: "spotlight",
       tone: "cream",
       eyebrow: "INTERNATIONAL EMPLOYEE & CONTRACTOR PAYMENTS",
+      titleWidth: 600,
       title: "Paying your international team should be the easy part",
       lead: [
         "Coordinate employee and contractor payments across supported countries and currencies without relying on disconnected payment records.",
@@ -759,6 +777,7 @@ export const page: PageContent = {
       type: "spotlight",
       tone: "white",
       eyebrow: "MULTI-CURRENCY PAYROLL",
+      titleWidth: 600,
       title: "Work across currencies without losing track of costs",
       lead: [
         "Give finance teams a clearer view of payroll amounts, exchange rates and payment obligations across different currencies.",
@@ -808,6 +827,11 @@ export const page: PageContent = {
           [
             {
               kind: "fx",
+              lines: [
+                { label: "Estimated fee", value: "1.0%" },
+                { label: "Arrives", value: "1–2 business days" },
+              ],
+              note: "Example figures only.",
               send: {
                 label: "You send",
                 value: "$2,500.00",
@@ -824,6 +848,11 @@ export const page: PageContent = {
           [
             {
               kind: "fx",
+              lines: [
+                { label: "Estimated fee", value: "1.0%" },
+                { label: "Arrives", value: "1–2 business days" },
+              ],
+              note: "Example figures only.",
               send: {
                 label: "You send",
                 value: "$2,500.00",
@@ -840,6 +869,11 @@ export const page: PageContent = {
           [
             {
               kind: "fx",
+              lines: [
+                { label: "Estimated fee", value: "1.0%" },
+                { label: "Arrives", value: "1–2 business days" },
+              ],
+              note: "Example figures only.",
               send: {
                 label: "You send",
                 value: "£2,500.00",
@@ -862,6 +896,7 @@ export const page: PageContent = {
         "Supported calculations, filing and remittance functionality will be confirmed per jurisdiction before launch.",
       tone: "cream",
       eyebrow: "STATUTORY COMPLIANCE & REMITTANCES",
+      titleWidth: 600,
       title: "Keep statutory obligations from becoming a payroll burden",
       lead: [
         "Organise payroll deductions, reporting requirements and remittance activities with clearer records and better oversight.",
@@ -1061,6 +1096,7 @@ export const page: PageContent = {
       type: "spotlight",
       tone: "white",
       eyebrow: "PAYROLL APPROVALS & AUDIT RECORDS",
+      titleWidth: 600,
       title: "Keep every payroll decision accountable",
       lead: [
         "Give authorised HR and finance teams a structured way to review international payroll, approve payments and maintain reliable records.",
@@ -1306,6 +1342,7 @@ export const page: PageContent = {
       type: "spotlight",
       tone: "cream",
       eyebrow: "GLOBAL PAYROLL REPORTING",
+      titleWidth: 600,
       title: "See what your global workforce costs, in one view",
       lead: [
         "Understand payroll expenses across countries, currencies and departments without piecing together reports from different systems.",
@@ -1439,6 +1476,7 @@ export const page: PageContent = {
       eyebrow: "CONNECTED GLOBAL WORKFORCE MANAGEMENT",
       titleWidth: 900,
       title: "Your international payroll should work with the rest of your business",
+      leadWidth: 720,
       lead: [
         "Keep payroll connected to the employee information, workforce processes and global employment services that support your organisation.",
       ],
@@ -1580,6 +1618,7 @@ export const page: PageContent = {
         "Explore payroll and payment requirements.",
         "Understand suitable workforce and compliance arrangements.",
       ],
+      titleWidth: 560,
       title: "Let's make managing international payroll easier",
       lead: [
         "Tell us where your team works and what you need help managing. We'll discuss the payroll, payment and compliance solutions relevant to your organisation.",

@@ -46,6 +46,7 @@ export const page: PageContent = {
       eyebrow: "PRICING PACKAGES",
       titleWidth: 900,
       title: "Find the right plan for your team",
+      leadWidth: 720,
       lead: [
         "From everyday HR management to more complex workforce operations, choose a package that fits the way your business works.",
       ],
@@ -178,6 +179,7 @@ export const page: PageContent = {
             placeholder: "Country of operation",
             selected: "2",
             suffix: "solutions selected",
+            note: "This is a sample configuration tool. Pricing is set through a commercial proposal, not calculated here.",
             action: {
               label: "Request Custom Pricing",
               href: "#apply",
@@ -190,6 +192,9 @@ export const page: PageContent = {
     },
     {
       type: "cards",
+      footer: {
+        action: { label: "Build Your Package", href: "#custom", variant: "outline" },
+      },
       tone: "white",
       columns: 4,
       layout: "grid",
@@ -220,6 +225,7 @@ export const page: PageContent = {
         },
       ],
       eyebrow: "CHOOSE WHAT WORKS FOR YOUR BUSINESS",
+      titleWidth: 720,
       title: "Need something more specific?",
       lead: [
         "Whether you need payroll alone, a complete HR suite or workforce management across multiple countries, we'll help you explore a suitable arrangement.",
@@ -314,6 +320,7 @@ export const page: PageContent = {
         "Choose a complete suite or only the products you need.",
         "Understand setup, migration and support options.",
       ],
+      titleWidth: 560,
       title: "Let's find the right plan for your business",
       lead: [
         "Tell us about your organisation and the solutions you need. We'll help you explore a suitable package.",

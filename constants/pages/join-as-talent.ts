@@ -43,6 +43,7 @@ export const page: PageContent = {
           top: "60px",
           label: "Review time",
           value: "Target: 48 hours",
+          sub: "For complete profiles",
         },
         {
           tone: "dark",
@@ -185,10 +186,12 @@ export const page: PageContent = {
           text: "Start matching and applying.",
         },
       ],
+      titleWidth: 720,
       title: "What happens next",
     },
     {
       type: "note",
+      inside: true,
       text: "Registration does not mean automatic approval. Target approval time is 48 hours, subject to our review process.",
     },
   ],

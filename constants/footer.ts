@@ -2,7 +2,7 @@ import type { IconName } from "./icons";
 import type { NavLink } from "./navigation";
 
 export const footerCta = {
-  heading: "Whatever you’re building, there’s a place to start",
+  heading: "Whatever you’re building, there’s a place to start.",
   buttons: [
     {
       variant: "y",
@@ -17,7 +17,7 @@ export const footerCta = {
   ],
 } as { heading: string; buttons: { variant: "y" | "ghost"; label: string; href: string }[] };
 export const footerAbout = {
-  heading: "Connecting professionals with opportunities and businesses with talent",
+  heading: "Connecting professionals with opportunities and businesses with talent.",
   contact: [
     {
       icon: "icon9",
@@ -440,4 +440,33 @@ export const footerHome = {
     ...col,
     links: col.links.filter((l) => l.label !== "How We Work"),
   })),
+};
+
+// The design words the footer a little differently on these two pages
+export const footerAltPages = ["/ai-pricing", "/freelancer"];
+
+const altLabels: Record<string, string> = {
+  "Find Jobs": "Job Board",
+  "Jobs for Companies": "Job Board for Companies",
+  "Job Promotion": "Targeted Job Promotion",
+};
+
+export const footerAlt = {
+  columns: footerColumns.map((col) => ({
+    ...col,
+    links: col.links
+      .filter((l) => l.label !== "How We Work")
+      .map((l) => ({ ...l, label: altLabels[l.label] ?? l.label })),
+  })),
+  facts: footerWhat.facts.map((f) =>
+    f.key === "Products"
+      ? {
+          ...f,
+          value: f.value.replace("Workforce Management", "HR & Workforce Platform"),
+          links: f.links.map((l) =>
+            l.href === "/hr" ? { ...l, label: "HR & Workforce Platform" } : l,
+          ),
+        }
+      : f,
+  ),
 };

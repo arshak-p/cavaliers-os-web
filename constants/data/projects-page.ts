@@ -239,21 +239,25 @@ export const projectsPage = {
     items: [
       {
         num: "01",
+        icon: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
         title: "Project walkthroughs",
         body: "Understand project requirements, business objectives, technical scope and expected deliverables.",
       },
       {
         num: "02",
+        icon: '<path d="m12 3 9 5-9 5-9-5Z"/><path d="m3 13 9 5 9-5"/>',
         title: "System architecture & design",
         body: "Explore system components, architecture decisions, data flows and technical design approaches.",
       },
       {
         num: "03",
+        icon: '<path d="m8 8-5 4 5 4M16 8l5 4-5 4M14 4l-4 16"/>',
         title: "Live implementation",
         body: "Follow practical demonstrations of how different project components are developed, tested and integrated.",
       },
       {
         num: "04",
+        icon: '<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/>',
         title: "Technical Q&A",
         body: "Ask questions, discuss implementation challenges and learn from different problem-solving approaches.",
       },

@@ -47,6 +47,7 @@ export const page: PageContent = {
           top: "60px",
           label: "Search",
           value: "ML Engineer",
+          sub: "Sourcing in progress",
         },
         {
           tone: "dark",
@@ -62,6 +63,7 @@ export const page: PageContent = {
       type: "glance",
       tone: "white",
       eyebrow: "RECRUITMENT MADE SIMPLER",
+      titleWidth: 720,
       title: "How we run a search",
       items: [
         {
@@ -134,6 +136,7 @@ export const page: PageContent = {
         },
       ],
       eyebrow: "RECRUITMENT SUPPORT",
+      titleWidth: 720,
       title: "We search, you make the final call",
     },
     {
@@ -165,6 +168,7 @@ export const page: PageContent = {
         },
       ],
       eyebrow: "FLEXIBLE RECRUITMENT OPTIONS",
+      titleWidth: 720,
       title: "Search options for different roles",
     },
     {
@@ -247,6 +251,7 @@ export const page: PageContent = {
         },
       ],
       eyebrow: "TALENT SPECIALISATIONS",
+      titleWidth: 720,
       title: "From AI engineers to business leaders",
       lead: ["Recruit professionals across technical, specialist and business functions."],
     },
@@ -281,6 +286,7 @@ export const page: PageContent = {
         },
       ],
       eyebrow: "OUR RECRUITMENT PROCESS",
+      titleWidth: 720,
       title: "From hiring brief to your next great hire",
       id: "how",
     },
@@ -360,6 +366,7 @@ export const page: PageContent = {
         },
       ],
       eyebrow: "EMPLOY · MANAGE",
+      titleWidth: 720,
       title: "Hiring is just the beginning",
       lead: ["Access additional services to employ, organise and manage your team."],
     },
@@ -367,7 +374,9 @@ export const page: PageContent = {
       type: "statement",
       tone: "cream",
       eyebrow: "RECRUITMENT EXPERIENCES",
+      titleWidth: 940,
       title: "Great hires make a difference",
+      leadWidth: 760,
       lead: ["See how businesses find the right people through Cavaliers OS."],
     },
     {
@@ -447,6 +456,18 @@ export const page: PageContent = {
     {
       type: "split",
       tone: "cream",
+      details: [
+        {
+          icon: '<circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0"/><path d="m16 11 2 2 4-4"/>',
+          title: "Specialist recruiters",
+          text: "People who understand the roles they hire for.",
+        },
+        {
+          icon: '<path d="m8 8-5 4 5 4M16 8l5 4-5 4M14 4l-4 16"/>',
+          title: "Structured process",
+          text: "Sourcing, screening, shortlisting and interviews.",
+        },
+      ],
       title: "Start your talent search",
       lead: [
         "Share the role, skills and timeline. Our recruiters will review your brief within one business day.",

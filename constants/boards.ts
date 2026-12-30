@@ -82,7 +82,7 @@ export const jobsPage = {
 export const companiesPage = {
   eyebrow: "12 COMPANIES HIRING NOW",
   title: "Explore companies",
-  sub: "See the team before you apply",
+  sub: "See the team before you apply.",
   intro:
     "A job ad tells you the title. Here you see the office, the people and the pay first, so the only surprise on day one is how good the coffee is.",
   searchPlaceholder: "Search by company, industry or city",

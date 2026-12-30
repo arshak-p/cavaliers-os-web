@@ -87,6 +87,7 @@ export const page: PageContent = {
           text: "Different reviewers apply different standards to the same role.",
         },
       ],
+      titleWidth: 720,
       title: "The problem isn’t too few applicants",
     },
     {
@@ -176,6 +177,7 @@ export const page: PageContent = {
           text: "Track time to shortlist and quality of hire.",
         },
       ],
+      titleWidth: 720,
       title: "Screening you can check and explain",
     },
     {

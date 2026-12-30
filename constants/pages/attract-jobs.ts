@@ -51,6 +51,7 @@ export const page: PageContent = {
           top: "60px",
           label: "New applicants",
           value: "+38 this week",
+          sub: "Product Designer role",
         },
         {
           tone: "dark",
@@ -66,7 +67,9 @@ export const page: PageContent = {
       type: "statement",
       tone: "white",
       eyebrow: "HIRING STARTS WITH THE RIGHT APPLICANTS",
+      titleWidth: 940,
       title: "Most applications don’t fit the role",
+      leadWidth: 760,
       lead: [
         "Too many irrelevant applications. Too few qualified candidates. Too much time spent sorting through CVs.",
         "Cavaliers OS helps you reach relevant professionals and organise your applicants from the start.",
@@ -123,6 +126,7 @@ export const page: PageContent = {
         },
       ],
       eyebrow: "JOBS & TALENT PLATFORM",
+      titleWidth: 720,
       title: "What’s included when you post",
     },
     {
@@ -147,6 +151,7 @@ export const page: PageContent = {
         },
       ],
       eyebrow: "THREE SIMPLE STEPS",
+      titleWidth: 720,
       title: "From job posting to your next hire",
       id: "how",
     },
@@ -193,6 +198,7 @@ export const page: PageContent = {
         },
       ],
       eyebrow: "TALENT ACROSS DIFFERENT PROFESSIONS",
+      titleWidth: 860,
       title: "Find people with the skills you need",
       align: "center",
     },
@@ -237,11 +243,14 @@ export const page: PageContent = {
         },
       ],
       eyebrow: "FLEXIBLE OPTIONS FOR EVERY HIRING NEED",
+      titleWidth: 860,
       title: "Choose how you want to advertise",
       align: "center",
     },
     {
       type: "note",
+      inside: true,
+      plain: "center",
       text: "Available features and fees depend on the selected plan and launch availability.",
     },
     {
@@ -296,6 +305,7 @@ export const page: PageContent = {
       type: "table",
       tone: "white",
       eyebrow: "CHOOSE THE RIGHT APPROACH",
+      titleWidth: 720,
       title: "Prefer to hire yourself or get help?",
       head: ["", "Job Advertising", "Talent Search"],
       rows: [

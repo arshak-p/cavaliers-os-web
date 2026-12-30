@@ -87,6 +87,7 @@ export const page: PageContent = {
           text: "Two rounds included until you’re happy.",
         },
       ],
+      titleWidth: 720,
       title: "How it works",
     },
     {
@@ -126,6 +127,7 @@ export const page: PageContent = {
           text: "PDF and DOCX.",
         },
       ],
+      titleWidth: 720,
       title: "What’s included",
     },
     {
@@ -191,6 +193,7 @@ export const page: PageContent = {
           },
         },
       ],
+      titleWidth: 860,
       title: "CV writing packages",
       align: "center",
       id: "pricing",

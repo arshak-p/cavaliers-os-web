@@ -101,6 +101,7 @@ export const page: PageContent = {
           text: "Which roles did you apply to? Who replied? When should you follow up?",
         },
       ],
+      titleWidth: 720,
       title: "Job hunting is a full-time job",
     },
     {
@@ -146,11 +147,13 @@ export const page: PageContent = {
           span: 6,
         },
       ],
+      titleWidth: 720,
       title: "Your whole job search, run from one place",
     },
     {
       type: "pipeline",
       tone: "cream",
+      titleWidth: 860,
       title: "Every application, one pipeline",
       lead: ["Move from saved to signed with reminders at every step."],
       align: "center",
@@ -169,6 +172,7 @@ export const page: PageContent = {
     {
       type: "capabilities",
       tone: "white",
+      titleWidth: 720,
       title: "160 capabilities. One connected product",
       lead: ["For candidates, employers and administrators. Pick a category to explore."],
       tabs: [
@@ -483,6 +487,9 @@ export const page: PageContent = {
     },
     {
       type: "aiPlans",
+      footer: {
+        note: "Monthly allowances reset every month, including on yearly plans. Browsing jobs, viewing saved jobs and updating an application’s status never use AI credits.",
+      },
       tone: "white",
       eyebrow: "JOB SEARCH OS PRICING",
       title: "Find the right plan for your job search",
@@ -1065,6 +1072,7 @@ export const page: PageContent = {
     },
     {
       type: "table",
+      compact: true,
       title: "Which features belong in each plan",
       lead: ["Every plan covers all seven categories. What changes is how much you can use."],
       tone: "white",
@@ -1178,6 +1186,7 @@ export const page: PageContent = {
     },
     {
       type: "table",
+      compact: true,
       title: "Pay monthly, or save 20% yearly",
       lead: ["Yearly plans keep the same monthly allowances, which reset every month."],
       tone: "white",
@@ -1191,6 +1200,9 @@ export const page: PageContent = {
     },
     {
       type: "allowances",
+      footer: {
+        links: [{ label: "See AI Career Agents pricing →", href: "/ai-pricing", start: true }],
+      },
       tone: "white",
       title: "How your plan works",
       lead: ["A few rules that keep Job Search OS fair and in your hands."],
@@ -1216,7 +1228,7 @@ export const page: PageContent = {
           text: "No plan promises interviews, job offers or employment. We help you search, prepare and stay organised.",
         },
       ],
-      note: "See AI Career Agents pricing →",
+      note: "An AI use is one completed AI action, such as a match or a tailored résumé suggestion. Ordinary browsing, viewing a saved job or updating an application status never uses AI credits.",
     },
     {
       type: "steps",
@@ -1243,10 +1255,12 @@ export const page: PageContent = {
           text: "Your dashboard goes live.",
         },
       ],
+      titleWidth: 720,
       title: "Onboarding takes minutes",
     },
     {
       type: "note",
+      inside: true,
       text: "Candidates and employers go through a short review. Registration does not mean automatic approval.",
     },
     {

@@ -88,6 +88,7 @@ export const page: PageContent = {
           text: "Access to managed and enterprise projects.",
         },
       ],
+      titleWidth: 720,
       title: "What changes once you’re verified",
     },
     {
@@ -115,10 +116,12 @@ export const page: PageContent = {
           text: "A short conversation with a practitioner.",
         },
       ],
+      titleWidth: 720,
       title: "The verification process",
     },
     {
       type: "note",
+      inside: true,
       text: "Verification reviews skills and history. It does not guarantee a minimum number of projects.",
     },
     {

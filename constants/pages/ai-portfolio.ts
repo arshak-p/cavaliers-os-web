@@ -44,6 +44,7 @@ export const page: PageContent = {
           top: "60px",
           label: "AI agent",
           value: "Ready when you are",
+          sub: "24/7",
         },
         {
           tone: "dark",
@@ -150,6 +151,7 @@ export const page: PageContent = {
           text: "Use your materials anywhere.",
         },
       ],
+      titleWidth: 720,
       title: "How it works",
     },
     {
@@ -361,6 +363,7 @@ export const page: PageContent = {
           },
         },
       ],
+      titleWidth: 720,
       title: "More AI career agents",
     },
     {

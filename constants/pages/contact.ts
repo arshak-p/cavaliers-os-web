@@ -26,6 +26,23 @@ export const page: PageContent = {
     {
       type: "split",
       tone: "white",
+      details: [
+        {
+          icon: '<path d="M13 2 4 14h7l-1 8 9-12h-7Z"/>',
+          title: "Email",
+          text: "hello@cavaliersos.com",
+        },
+        {
+          icon: '<path d="m2 9 10-5 10 5-10 5Z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"/>',
+          title: "Phone / WhatsApp",
+          text: "+234 800 000 0000",
+        },
+        {
+          icon: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M21.5 20a6.5 6.5 0 0 0-4-6"/>',
+          title: "Office hours",
+          text: "Monday to Friday, 9am–6pm WAT",
+        },
+      ],
       title: "Send us a message",
       lead: ["Tell us a little about what you need."],
       side: {
@@ -125,6 +142,7 @@ export const page: PageContent = {
           },
         },
       ],
+      titleWidth: 720,
       title: "Looking for something specific?",
     },
     {

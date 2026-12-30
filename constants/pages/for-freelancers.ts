@@ -266,6 +266,7 @@ export const page: PageContent = {
     },
     {
       type: "freelanceBoard",
+      spaced: true,
       eyebrow: "FIND WORK",
       titleBefore: "Find projects that fit your",
       titleMark: "skills",

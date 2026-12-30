@@ -275,9 +275,10 @@ export const page: PageContent = {
           text: "Goals, reviews and development connected to the work.",
         },
       ],
-      eyebrow: "WHAT THE PLATFORM COVERS",
+      eyebrow: "ONE PLATFORM. LESS ADMIN. BETTER TEAMWORK.",
       titleWidth: 900,
       title: "Everything your business needs to manage people and work",
+      leadWidth: 720,
       lead: [
         "From employee records to project delivery, keep your teams, operations and business priorities connected.",
       ],
@@ -290,6 +291,7 @@ export const page: PageContent = {
       eyebrow: "EXPLORE OUR WORKFORCE SOLUTIONS",
       titleWidth: 900,
       title: "What’s in the HR platform",
+      leadWidth: 720,
       lead: [
         "Explore the tools that help you manage employees, organise work and run everyday operations.",
       ],
@@ -649,6 +651,8 @@ export const page: PageContent = {
       type: "spotlight",
       tone: "cream",
       eyebrow: "PEOPLE MANAGEMENT",
+      chips: ["Employee Records", "Onboarding", "Attendance", "Leave", "Approvals"],
+      titleWidth: 600,
       title: "From their first day to every milestone after",
       lead: [
         "Make employee administration easier with connected records, onboarding, attendance and HR requests.",
@@ -806,6 +810,7 @@ export const page: PageContent = {
       type: "spotlight",
       tone: "white",
       eyebrow: "PROJECT & TASK MANAGEMENT",
+      titleWidth: 600,
       title: "From project plans to completed tasks",
       lead: ["Give every team a clearer way to organise projects, assign work and meet deadlines."],
       actions: [
@@ -1012,6 +1017,8 @@ export const page: PageContent = {
       type: "spotlight",
       tone: "cream",
       eyebrow: "PERFORMANCE MANAGEMENT",
+      chips: ["Goals & KPIs", "Employee Reviews", "Feedback", "Development Plans"],
+      titleWidth: 600,
       title: "Give every goal a clear direction",
       lead: [
         "Set expectations, track results and support employee development with structured performance management.",
@@ -1135,6 +1142,8 @@ export const page: PageContent = {
       type: "spotlight",
       tone: "white",
       eyebrow: "PAYROLL MANAGEMENT",
+      chips: ["Payroll", "Compensation", "Benefits", "Compliance", "Global Payments"],
+      titleWidth: 600,
       title: "Payroll and day-to-day operations",
       lead: [
         "Manage salaries, payslips, deductions and employee benefits from a connected workforce system.",
@@ -1287,8 +1296,9 @@ export const page: PageContent = {
     {
       type: "productTabs",
       tone: "cream",
-      eyebrow: "WORKSPACES BY ROLE",
+      eyebrow: "ONE PLATFORM. DIFFERENT WORKSPACES.",
       titleWidth: 900,
+      bare: true,
       title: "Give everyone the tools they need",
       align: "center",
       panes: [
@@ -1501,6 +1511,7 @@ export const page: PageContent = {
         },
       ],
       eyebrow: "HOW IT WORKS",
+      titleWidth: 720,
       title: "Get your people and work organised",
     },
     {
@@ -1590,10 +1601,12 @@ export const page: PageContent = {
         },
       ],
       eyebrow: "BUILT FOR MODERN TEAMS",
+      titleWidth: 720,
       title: "A better way to work, whatever your team looks like",
     },
     {
       type: "journey",
+      footer: { action: { label: "Explore Cavaliers OS", href: "/", variant: "outline" } },
       tone: "white",
       eyebrow: "FROM HIRING TO MANAGING YOUR WORKFORCE",
       titleWidth: 900,
@@ -1745,6 +1758,7 @@ export const page: PageContent = {
         "Discuss your organisation’s workforce needs.",
         "Understand the proposed implementation options.",
       ],
+      titleWidth: 560,
       title: "Find the right workforce solutions for your team",
       lead: ["Tell us about your organisation and what you want to manage better."],
       side: {

@@ -43,6 +43,7 @@ export const page: PageContent = {
           top: "60px",
           label: "Available now",
           value: "Data Specialists",
+          sub: "Verified profiles",
         },
         {
           tone: "dark",
@@ -104,6 +105,7 @@ export const page: PageContent = {
           text: "Experienced specialists in Data pipelines.",
         },
       ],
+      titleWidth: 720,
       title: "What you can hire for",
     },
     {

@@ -43,6 +43,7 @@ export const page: PageContent = {
           top: "60px",
           label: "This week",
           value: "3 posts scheduled",
+          sub: "Approved by you",
         },
         {
           tone: "dark",
@@ -91,6 +92,7 @@ export const page: PageContent = {
           text: "A plan you approve each month.",
         },
       ],
+      titleWidth: 720,
       title: "What we write",
     },
     {
@@ -118,6 +120,7 @@ export const page: PageContent = {
           text: "We track what resonates.",
         },
       ],
+      titleWidth: 720,
       title: "How it works",
     },
     {

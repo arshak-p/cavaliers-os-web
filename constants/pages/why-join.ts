@@ -40,6 +40,7 @@ export const page: PageContent = {
           top: "60px",
           label: "New match",
           value: "Product Designer · Remote",
+          sub: "Ember Learning",
         },
         {
           tone: "dark",
@@ -118,6 +119,7 @@ export const page: PageContent = {
           span: 6,
         },
       ],
+      titleWidth: 720,
       title: "Why professionals stay on Cavaliers OS",
       lead: ["Everything you need to get noticed, get hired and keep growing, in one place."],
     },
@@ -146,11 +148,13 @@ export const page: PageContent = {
           text: "Receive roles, projects and introductions that fit your goals.",
         },
       ],
+      titleWidth: 720,
       title: "How joining works",
       lead: ["Registration is free. Approval keeps the network trusted for everyone."],
     },
     {
       type: "note",
+      inside: true,
       text: "Registration does not mean automatic approval. Profiles are reviewed so employers can trust every match.",
     },
     {
@@ -214,6 +218,7 @@ export const page: PageContent = {
           },
         },
       ],
+      titleWidth: 720,
       title: "Tools to help you stand out",
     },
     {

@@ -98,6 +98,7 @@ export const page: PageContent = {
                   },
                 },
               ],
+              titleWidth: 860,
               title: "Job advertising plans",
               lead: ["Pay per post or save with a monthly plan."],
               align: "center",
@@ -110,6 +111,15 @@ export const page: PageContent = {
           blocks: [
             {
               type: "aiPlans",
+              footer: {
+                note: "Monthly allowances reset every month, including on yearly plans. Browsing jobs, viewing saved jobs and updating an application’s status never use AI credits.",
+                links: [
+                  {
+                    label: "See every Job Search OS feature and plan →",
+                    href: "/job-search-os#pricing",
+                  },
+                ],
+              },
               tone: "white",
               eyebrow: "JOB SEARCH OS PRICING",
               title: "Find the right plan for your job search",
@@ -270,6 +280,9 @@ export const page: PageContent = {
           blocks: [
             {
               type: "aiPlans",
+              footer: {
+                links: [{ label: "See plans for each AI category →", href: "/ai-pricing" }],
+              },
               tone: "white",
               eyebrow: "COMPLETE AI CAREER SUITE",
               title: "AI career agent plans",
@@ -383,6 +396,10 @@ export const page: PageContent = {
           blocks: [
             {
               type: "cards",
+              footer: {
+                note: "Per employee per month. 14-day free trial, no card required.",
+                center: true,
+              },
               tone: "white",
               columns: 3,
               layout: "grid",
@@ -451,6 +468,7 @@ export const page: PageContent = {
                   },
                 },
               ],
+              titleWidth: 860,
               title: "Platform pricing",
               lead: ["Pick individual products, or bundle the platform and save."],
               align: "center",
@@ -527,6 +545,7 @@ export const page: PageContent = {
                   },
                 },
               ],
+              titleWidth: 860,
               title: "Learn your way",
               lead: ["Individual project → specialisation library → complete subscription."],
               align: "center",
@@ -539,6 +558,7 @@ export const page: PageContent = {
     {
       type: "table",
       tone: "white",
+      titleWidth: 720,
       title: "Hiring services at a glance",
       head: ["Service", "Best for", "Pricing model", "Typical timeline"],
       rows: [

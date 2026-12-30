@@ -61,6 +61,7 @@ export const page: PageContent = {
           text: "Make hiring, employing and managing people simpler, faster and fairer.",
         },
       ],
+      titleWidth: 720,
       title: "What the mission means in practice",
     },
     {

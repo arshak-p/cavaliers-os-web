@@ -81,6 +81,7 @@ export const page: PageContent = {
           text: "Lead research, CRM hygiene and appointment setting.",
         },
       ],
+      titleWidth: 720,
       title: "Processes we run",
     },
     {

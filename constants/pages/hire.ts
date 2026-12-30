@@ -48,6 +48,7 @@ export const page: PageContent = {
           top: "60px",
           label: "Shortlist ready",
           value: "5 vetted candidates",
+          sub: "Reviewed against your brief",
         },
         {
           tone: "dark",
@@ -63,7 +64,9 @@ export const page: PageContent = {
       type: "statement",
       tone: "white",
       eyebrow: "THE CHALLENGE",
+      titleWidth: 940,
       title: "Why hiring takes so long, and how we shorten it",
+      leadWidth: 760,
       lead: [
         "Too many applications. Too few qualified candidates. Too much time spent searching and screening.",
         "Cavaliers OS helps you find, assess and hire professionals who meet your requirements.",
@@ -150,6 +153,7 @@ export const page: PageContent = {
         },
       ],
       eyebrow: "FLEXIBLE WAYS TO HIRE",
+      titleWidth: 860,
       title: "Whatever your hiring needs, we've got a solution",
       lead: [
         "From permanent employees to specialist teams, find the right hiring arrangement for your business.",
@@ -188,6 +192,7 @@ export const page: PageContent = {
         },
       ],
       eyebrow: "OUR HIRING PROCESS",
+      titleWidth: 720,
       title: "From your hiring brief to your next great hire",
       id: "how",
     },
@@ -243,6 +248,7 @@ export const page: PageContent = {
         },
       ],
       eyebrow: "AI · DATA · DEVELOPERS · ENGINEERING",
+      titleWidth: 860,
       title: "Build the team behind your next big idea",
       lead: ["Find the technical professionals your products, platforms and projects need."],
       align: "center",
@@ -251,6 +257,7 @@ export const page: PageContent = {
       type: "table",
       tone: "white",
       eyebrow: "TALENT SPECIALISATIONS",
+      titleWidth: 720,
       title: "From technical experts to business professionals",
       lead: ["Find professionals across the skills your organisation needs."],
       head: ["Category", "Professionals"],
@@ -307,6 +314,7 @@ export const page: PageContent = {
         },
       ],
       eyebrow: "TALENT SCREENING & ASSESSMENT",
+      titleWidth: 720,
       title: "We test how people work, not just what they know",
       lead: [
         "We look beyond the résumé to assess relevant skills, practical experience and role suitability.",
@@ -351,6 +359,7 @@ export const page: PageContent = {
         },
       ],
       eyebrow: "FREELANCERS · CONTRACTORS · INDEPENDENT PROFESSIONALS",
+      titleWidth: 720,
       title: "Not every project needs a full-time employee",
       lead: [
         "Find freelancers and independent professionals for short-term projects, specialised tasks and ongoing contracts.",
@@ -404,6 +413,7 @@ export const page: PageContent = {
         },
       ],
       eyebrow: "WAYS TO WORK WITH US",
+      titleWidth: 860,
       title: "Hire the way your business works",
       lead: ["Choose the arrangement that fits your needs, budget and team."],
       align: "center",
@@ -446,6 +456,7 @@ export const page: PageContent = {
         },
       ],
       eyebrow: "BUILT FOR BUSINESSES OF EVERY SIZE",
+      titleWidth: 720,
       title: "From your first hire to your next big team",
     },
     {
@@ -554,6 +565,7 @@ export const page: PageContent = {
         },
       ],
       eyebrow: "EMPLOY · MANAGE",
+      titleWidth: 860,
       title: "After the hire: contracts, payroll and onboarding",
       lead: ["Access additional services to employ, organise and manage your workforce."],
       align: "center",
@@ -565,6 +577,7 @@ export const page: PageContent = {
       layout: "grid",
       cards: [
         {
+          meta: { label: "Pricing", value: "Platform-based plans." },
           title: "Self-Service Hiring",
           plan: true,
           sub: "Search and hire independently",
@@ -582,6 +595,7 @@ export const page: PageContent = {
           },
         },
         {
+          meta: { label: "Pricing", value: "Based on recruitment requirements." },
           title: "Assisted Talent Search",
           plan: true,
           sub: "Let us handle the search",
@@ -599,6 +613,7 @@ export const page: PageContent = {
           },
         },
         {
+          meta: { label: "Pricing", value: "Custom quotation." },
           title: "Custom & Specialist Hiring",
           plan: true,
           sub: "For complex and specialist roles",
@@ -617,6 +632,7 @@ export const page: PageContent = {
         },
       ],
       eyebrow: "RECRUITMENT & HIRING OPTIONS",
+      titleWidth: 860,
       title: "Find the right plan for your hiring needs",
       align: "center",
       id: "pricing",
@@ -625,7 +641,9 @@ export const page: PageContent = {
       type: "statement",
       tone: "white",
       eyebrow: "RECRUITMENT EXPERIENCES",
+      titleWidth: 940,
       title: "Great hires make a difference",
+      leadWidth: 760,
       lead: ["See how businesses find the talent and expertise they need through Cavaliers OS."],
     },
     {
@@ -701,6 +719,18 @@ export const page: PageContent = {
     {
       type: "split",
       tone: "white",
+      details: [
+        {
+          icon: '<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>',
+          title: "Vetted shortlists",
+          text: "Candidates assessed against your brief.",
+        },
+        {
+          icon: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
+          title: "One partner",
+          text: "From hiring to EOR and workforce management.",
+        },
+      ],
       title: "Tell us who you need",
       lead: [
         "Share the role and we’ll come back with the right hiring route, from self-service to a full search.",

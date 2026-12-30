@@ -9,7 +9,8 @@ export const page: PageContent = {
   blocks: [
     {
       type: "hero",
-      variant: "center",
+      variant: "split",
+      statCards: true,
       crumbs: [
         {
           label: "Home",
@@ -72,6 +73,11 @@ export const page: PageContent = {
           note: "Free · Pro $9/mo · Custom",
           plans: {
             type: "aiPlans",
+            footer: {
+              links: [
+                { label: "See all Résumé & job application AI features →", href: "/ai-resume" },
+              ],
+            },
             tone: "white",
             eyebrow: "RÉSUMÉ & JOB APPLICATION AI",
             title: "Better applications start with a better résumé",
@@ -250,6 +256,9 @@ export const page: PageContent = {
           note: "Free · Pro $9/mo · Custom",
           plans: {
             type: "aiPlans",
+            footer: {
+              links: [{ label: "See all LinkedIn & branding AI features →", href: "/ai-linkedin" }],
+            },
             tone: "white",
             eyebrow: "LINKEDIN & BRANDING AI",
             title: "Make a stronger impression before the first conversation",
@@ -424,6 +433,14 @@ export const page: PageContent = {
           note: "Free · Pro $9/mo · Custom",
           plans: {
             type: "aiPlans",
+            footer: {
+              links: [
+                {
+                  label: "See all Portfolio & career development AI features →",
+                  href: "/ai-portfolio",
+                },
+              ],
+            },
             tone: "white",
             eyebrow: "PORTFOLIO & CAREER DEVELOPMENT AI",
             title: "Give employers more than a list of skills",
@@ -598,6 +615,9 @@ export const page: PageContent = {
           note: "Free · Pro $9/mo · Custom",
           plans: {
             type: "aiPlans",
+            footer: {
+              links: [{ label: "See all AI interview support features →", href: "/ai-interview" }],
+            },
             tone: "white",
             eyebrow: "AI INTERVIEW SUPPORT",
             title: "Prepare for interviews with more confidence",
@@ -772,6 +792,9 @@ export const page: PageContent = {
           note: "Free · Pro $9/mo · Custom",
           plans: {
             type: "aiPlans",
+            footer: {
+              links: [{ label: "See all Freelancer AI agents features →", href: "/ai-freelancer" }],
+            },
             tone: "white",
             eyebrow: "FREELANCER AI AGENTS",
             title: "Spend less time preparing proposals and more time winning work",
@@ -946,6 +969,14 @@ export const page: PageContent = {
           note: "Free · Pro $9/mo · Custom",
           plans: {
             type: "aiPlans",
+            footer: {
+              links: [
+                {
+                  label: "See all Career readiness & planning AI features →",
+                  href: "/ai-career-planning",
+                },
+              ],
+            },
             tone: "white",
             eyebrow: "CAREER READINESS & PLANNING AI",
             title: "Make better career decisions with a clearer plan",
@@ -1225,6 +1256,9 @@ export const page: PageContent = {
     },
     {
       type: "aiTabs",
+      footer: {
+        note: "Pro and Complete Suite: 5 uses of each listed tool per monthly billing cycle. Premium / Custom usage is agreed separately.",
+      },
       tone: "cream",
       title: "Full features included in the Complete Suite",
       lead: ["Select a category to see its tools."],
@@ -1641,6 +1675,7 @@ export const page: PageContent = {
     },
     {
       type: "table",
+      compact: true,
       title: "Pay monthly, or save 20% yearly",
       lead: [
         "Yearly plans keep the same monthly allowances. Your uses reset each month rather than arriving all at once.",

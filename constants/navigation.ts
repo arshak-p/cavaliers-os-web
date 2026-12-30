@@ -791,3 +791,90 @@ export const drawerLinks: NavLink[] = [
     href: "/login",
   },
 ];
+
+// The design's Home page words its menu differently from every other page
+const homeColumnLinks: Record<string, [string, string][]> = {
+  Discover: [
+    ["Find Jobs", "/jobs"],
+    ["AI Job Search OS", "/job-search-os"],
+    ["Internship Marketplace", "/internships"],
+    ["Freelance Opportunities", "/freelance-jobs"],
+  ],
+  Hire: [
+    ["Talent Search & Recruitment", "/talent-search"],
+    ["Specialist AI Talent", "/specialist-ai"],
+    ["Talent & Freelancer Marketplace", "/hire-marketplace"],
+    ["Dedicated Technical Teams", "/embedded-teams"],
+  ],
+  Employ: [
+    ["Employer of Record (EOR)", "/eor"],
+    ["Global Payroll & Payments", "/hr-payroll"],
+    ["Workforce Outsourcing", "/outsourcing"],
+    ["Business Process Outsourcing", "/bpo"],
+  ],
+  Manage: [
+    ["HRIS & Employee Management", "/hr-employee"],
+    ["Payroll & Benefits", "/hr-payroll"],
+    ["Time, Attendance & Leave", "/hr-time"],
+    ["Performance Management", "/hr-performance"],
+  ],
+  Build: [
+    ["AI Career Support Agents", "/ai-agents"],
+    ["Human Career Services", "/career-coaching"],
+    ["Job Placement & Readiness", "/training"],
+    ["Industry-Ready Projects", "/projects"],
+  ],
+};
+
+export const homeSolutionsMenu: typeof solutionsMenu = {
+  columns: solutionsMenu.columns.map((col) => ({
+    ...col,
+    links: homeColumnLinks[col.title]?.map(([label, href]) => ({ label, href })) ?? col.links,
+  })),
+  footer: { ...solutionsMenu.footer, sub: "Tell us the problem — we’ll map the right solution." },
+};
+
+export const homeEmployersMenu: typeof employersMenu & { heading: string } = {
+  heading: "For employers & organisations",
+  items: [
+    ...employersMenu.items.slice(0, 2),
+    {
+      icon: "icon2",
+      title: "Hire AI & Tech Specialists",
+      description: "AI, data, software, cloud and security talent.",
+      href: "/specialist-ai",
+    },
+    {
+      icon: "icon5",
+      title: "Hire Freelancers",
+      description: "Project-based and contract professionals.",
+      href: "/hire-marketplace",
+    },
+    {
+      icon: "icon2",
+      title: "Request Dedicated Teams",
+      description: "A full technical team, built for you.",
+      href: "/embedded-teams",
+    },
+    {
+      icon: "icon3",
+      title: "Employer of Record",
+      description: "Hire across borders without a local entity.",
+      href: "/eor",
+    },
+    {
+      icon: "icon3",
+      title: "Managed Workforce & Outsourcing",
+      description: "We run the people side for you.",
+      href: "/outsourcing",
+    },
+    ...employersMenu.items.slice(-1),
+  ],
+  promo: { ...employersMenu.promo, title: "Share a brief and get a vetted shortlist" },
+};
+
+export const homeProfessionalsMenu: typeof professionalsMenu & { heading: string } = {
+  ...professionalsMenu,
+  heading: "For professionals & freelancers",
+  promo: { ...professionalsMenu.promo, title: "Show employers what you can do" },
+};

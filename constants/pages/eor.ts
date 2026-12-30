@@ -42,6 +42,7 @@ export const page: PageContent = {
           top: "60px",
           label: "Countries",
           value: "Nigeria · Kenya · Ghana",
+          sub: "Subject to confirmation",
         },
         {
           tone: "dark",
@@ -57,7 +58,9 @@ export const page: PageContent = {
       type: "statement",
       tone: "white",
       eyebrow: "GLOBAL EMPLOYMENT MADE SIMPLER",
+      titleWidth: 940,
       title: "You choose the person, we handle the employment",
+      leadWidth: 760,
       lead: [
         "An Employer of Record (EOR) legally employs professionals on your behalf in countries where you don't have a local entity.",
         "You manage the work. The EOR handles the agreed employment and administrative responsibilities.",
@@ -107,6 +110,7 @@ export const page: PageContent = {
         },
       ],
       eyebrow: "THE CHALLENGE",
+      titleWidth: 720,
       title: "Hiring internationally shouldn't be complicated",
     },
     {
@@ -173,6 +177,7 @@ export const page: PageContent = {
         },
       ],
       eyebrow: "WHAT WE HANDLE",
+      titleWidth: 720,
       title: "What we handle as your employer of record",
     },
     {
@@ -201,6 +206,7 @@ export const page: PageContent = {
         },
       ],
       eyebrow: "OUR EOR PROCESS",
+      titleWidth: 720,
       title: "From hiring plans to international employment",
       id: "how",
     },
@@ -208,6 +214,7 @@ export const page: PageContent = {
       type: "table",
       tone: "white",
       eyebrow: "CHOOSE THE RIGHT EMPLOYMENT MODEL",
+      titleWidth: 720,
       title: "Your own local entity or an employer of record",
       head: ["What You Need", "Your Own Local Entity", "Employer of Record"],
       rows: [
@@ -222,6 +229,7 @@ export const page: PageContent = {
     },
     {
       type: "cards",
+      backdrop: true,
       tone: "cream",
       columns: 2,
       layout: "grid",
@@ -238,11 +246,14 @@ export const page: PageContent = {
         },
       ],
       eyebrow: "GLOBAL EMPLOYMENT",
+      titleWidth: 720,
       title: "Build your team beyond borders",
       lead: ["Explore employment arrangements across supported African and international markets."],
     },
     {
       type: "note",
+      inside: true,
+      plain: "left",
       text: "Country availability is subject to confirmation.",
     },
     {
@@ -283,6 +294,7 @@ export const page: PageContent = {
         },
       ],
       eyebrow: "BUILT FOR BUSINESSES GROWING GLOBALLY",
+      titleWidth: 720,
       title: "Grow your team without extra admin",
     },
     {
@@ -440,6 +452,18 @@ export const page: PageContent = {
     {
       type: "split",
       tone: "white",
+      details: [
+        {
+          icon: '<path d="M9 4a3 3 0 0 0-3 3 3 3 0 0 0-2 5 3 3 0 0 0 2 5 3 3 0 0 0 6 1V5a2 2 0 0 0-3-1Z"/><path d="M15 4a3 3 0 0 1 3 3 3 3 0 0 1 2 5 3 3 0 0 1-2 5 3 3 0 0 1-6 1"/>',
+          title: "Local contracts",
+          text: "Compliant employment agreements in each market.",
+        },
+        {
+          icon: '<rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/>',
+          title: "Payroll & benefits",
+          text: "Salaries, statutory contributions and benefits handled.",
+        },
+      ],
       title: "Request an EOR quote",
       lead: [
         "Tell us where you’re hiring and we’ll come back with an employment proposal and cost estimate.",

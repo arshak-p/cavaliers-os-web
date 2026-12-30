@@ -257,6 +257,7 @@ export const page: PageContent = {
       eyebrow: "THE VALUE",
       titleWidth: 900,
       title: "Keep everyone working on the same priorities",
+      leadWidth: 720,
       lead: [
         "Bring project plans, team responsibilities and everyday work together so everyone stays focused on what needs to get done.",
       ],
@@ -267,6 +268,7 @@ export const page: PageContent = {
       type: "spotlight",
       tone: "white",
       eyebrow: "PROJECT MANAGEMENT",
+      titleWidth: 600,
       title: "From the first plan to the final deliverable",
       lead: [
         "Give project managers a clearer way to organise work, coordinate resources and keep deliverables moving.",
@@ -413,6 +415,7 @@ export const page: PageContent = {
       type: "spotlight",
       tone: "cream",
       eyebrow: "TASK MANAGEMENT",
+      titleWidth: 600,
       title: "Make it clear what needs to be done, who owns it and when it's due",
       lead: [
         "Turn project plans into manageable tasks with clear priorities, responsibilities and deadlines.",
@@ -603,6 +606,7 @@ export const page: PageContent = {
       type: "spotlight",
       tone: "white",
       eyebrow: "TEAM COLLABORATION & WORKSPACES",
+      titleWidth: 600,
       title: "Keep the conversation close to the work",
       lead: [
         "Give teams a shared place to collaborate, exchange information and stay informed without losing important updates across multiple channels.",
@@ -728,6 +732,7 @@ export const page: PageContent = {
       type: "spotlight",
       tone: "cream",
       eyebrow: "TIME TRACKING & TEAM WORKLOAD",
+      titleWidth: 600,
       title: "Understand where your team's time goes",
       lead: [
         "Get a clearer picture of how work is distributed, how time is spent and where your team may need additional support.",
@@ -857,6 +862,7 @@ export const page: PageContent = {
       eyebrow: "CONNECTED PEOPLE & WORK MANAGEMENT",
       titleWidth: 900,
       title: "Your projects shouldn't be disconnected from your people",
+      leadWidth: 720,
       lead: [
         "Bring employee information, team responsibilities and project activities closer together with the wider Cavaliers OS WORK ecosystem.",
       ],
@@ -906,10 +912,12 @@ export const page: PageContent = {
     },
     {
       type: "productTabs",
+      bare: true,
       tone: "cream",
       eyebrow: "BUILT FOR THE WAY YOUR TEAMS WORK",
       titleWidth: 900,
       title: "A workspace that fits your work, not the other way around",
+      leadWidth: 720,
       lead: [
         "From internal operations to client delivery, organise work around the needs of your team.",
       ],
@@ -1227,6 +1235,7 @@ export const page: PageContent = {
         "Discuss your team's workflows and challenges.",
         "Understand the proposed setup and implementation options.",
       ],
+      titleWidth: 560,
       title: "See how Cavaliers OS can help your team work better",
       lead: [
         "Explore a more connected way to organise projects, manage responsibilities and deliver work.",

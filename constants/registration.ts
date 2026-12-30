@@ -53,7 +53,7 @@ export const registration = {
   step3: {
     title: "Create your account",
     talentLead:
-      "One account for your career, opportunities and any organisation workspaces you join later",
+      "One account for your career, opportunities and any organisation workspaces you join later.",
     orgLead:
       "You’ll become the Organisation Owner, subject to organisation verification and approval. You can invite your team once your workspace is set up.",
   },

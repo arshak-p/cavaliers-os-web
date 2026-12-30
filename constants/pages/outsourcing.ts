@@ -46,6 +46,7 @@ export const page: PageContent = {
           top: "60px",
           label: "Managed team",
           value: "6 specialists",
+          sub: "Customer support · Ops",
         },
         {
           tone: "dark",
@@ -131,6 +132,7 @@ export const page: PageContent = {
         },
       ],
       eyebrow: "WHAT WE DO",
+      titleWidth: 860,
       title: "Why companies outsource with us",
       lead: [
         "From daily operations to specialist projects, get the people and support your business needs.",
@@ -139,6 +141,7 @@ export const page: PageContent = {
     },
     {
       type: "cards",
+      backdrop: true,
       tone: "cream",
       columns: 2,
       layout: "grid",
@@ -197,6 +200,7 @@ export const page: PageContent = {
         },
       ],
       eyebrow: "OUR CAPABILITIES",
+      titleWidth: 720,
       title: "Work we can take on",
     },
     {
@@ -231,6 +235,7 @@ export const page: PageContent = {
         },
       ],
       eyebrow: "OUR PROCESS",
+      titleWidth: 720,
       title: "From your requirements to getting work done",
       id: "how",
     },
@@ -286,6 +291,7 @@ export const page: PageContent = {
         },
       ],
       eyebrow: "FLEXIBLE WAYS TO OUTSOURCE",
+      titleWidth: 860,
       title: "Choose how you want to work with us",
       align: "center",
     },
@@ -322,6 +328,7 @@ export const page: PageContent = {
         },
       ],
       eyebrow: "BUILT FOR BUSINESSES OF EVERY SIZE",
+      titleWidth: 720,
       title: "More capacity for your growing business",
     },
     {
@@ -416,6 +423,7 @@ export const page: PageContent = {
         },
       ],
       eyebrow: "THE BENEFITS",
+      titleWidth: 720,
       title: "More capacity without more managers",
     },
     {
@@ -470,6 +478,7 @@ export const page: PageContent = {
         },
       ],
       eyebrow: "FLEXIBLE ENGAGEMENT OPTIONS",
+      titleWidth: 860,
       title: "Outsourcing that fits your business",
       lead: ["Get a proposal based on your scope, team size, expertise and level of support."],
       align: "center",
@@ -556,6 +565,18 @@ export const page: PageContent = {
     {
       type: "split",
       tone: "cream",
+      details: [
+        {
+          icon: '<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/>',
+          title: "Flexible models",
+          text: "Staff augmentation, managed teams, BPO or projects.",
+        },
+        {
+          icon: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
+          title: "Clear delivery",
+          text: "Agreed scopes, reporting and service levels.",
+        },
+      ],
       title: "Get an outsourcing proposal",
       lead: [
         "Tell us about the function, workload and team size. We’ll recommend an engagement model.",

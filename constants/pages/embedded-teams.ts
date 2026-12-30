@@ -81,6 +81,7 @@ export const page: PageContent = {
           text: "Senior talent at a sustainable cost.",
         },
       ],
+      titleWidth: 720,
       title: "Why embedded teams work",
     },
     {
@@ -108,6 +109,7 @@ export const page: PageContent = {
           text: "Regular reporting and reviews.",
         },
       ],
+      titleWidth: 720,
       title: "From brief to team",
     },
     {

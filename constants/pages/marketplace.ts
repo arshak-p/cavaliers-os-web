@@ -457,7 +457,7 @@ export const page: PageContent = {
                       {
                         t: "p",
                         c: "fl-sub",
-                        k: ["Browse, choose and hire directly"],
+                        k: ["Browse, choose and hire directly."],
                       },
                       {
                         t: "p",
@@ -555,7 +555,7 @@ export const page: PageContent = {
                       {
                         t: "p",
                         c: "fl-sub",
-                        k: ["Brief us and we run the work"],
+                        k: ["Brief us. We run the work."],
                       },
                       {
                         t: "p",

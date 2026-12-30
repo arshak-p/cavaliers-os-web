@@ -158,6 +158,7 @@ export const page: PageContent = {
           text: "Use your materials anywhere.",
         },
       ],
+      titleWidth: 720,
       title: "How it works",
     },
     {
@@ -373,6 +374,7 @@ export const page: PageContent = {
           },
         },
       ],
+      titleWidth: 720,
       title: "More AI career agents",
     },
     {

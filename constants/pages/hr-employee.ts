@@ -253,6 +253,7 @@ export const page: PageContent = {
       eyebrow: "BUILT INTO ONE PLATFORM",
       titleWidth: 900,
       title: "How employee management connects to the rest of HR",
+      leadWidth: 720,
       lead: [
         "Give HR teams a simpler way to organise employee information, manage processes and support the people behind your business.",
       ],
@@ -265,6 +266,7 @@ export const page: PageContent = {
       eyebrow: "EXPLORE OUR HRIS FEATURES",
       titleWidth: 900,
       title: "Employee records HR can trust",
+      leadWidth: 720,
       lead: [
         "From employee information to everyday requests, manage the work that keeps your people operations running.",
       ],
@@ -612,6 +614,7 @@ export const page: PageContent = {
       type: "spotlight",
       tone: "cream",
       eyebrow: "EMPLOYEE DIRECTORY & PROFILES",
+      titleWidth: 600,
       title: "Your entire workforce, organised and easy to find",
       lead: [
         "Give HR teams one place to find employee information, review employment records and manage important documents.",
@@ -801,6 +804,14 @@ export const page: PageContent = {
       type: "spotlight",
       tone: "white",
       eyebrow: "ORGANISATION & TEAM MANAGEMENT",
+      chips: [
+        "Departments & Teams",
+        "Roles & Positions",
+        "Reporting Relationships",
+        "Organisation Chart",
+        "Access & Permissions",
+      ],
+      titleWidth: 600,
       title: "A clearer view of how your organisation is structured",
       lead: [
         "Keep departments, positions and reporting relationships organised as your business grows.",
@@ -950,10 +961,18 @@ export const page: PageContent = {
     },
     {
       type: "journey",
+      footer: {
+        action: {
+          label: "Explore Onboarding & Offboarding",
+          href: "/hr-onboarding",
+          variant: "outline",
+        },
+      },
       tone: "cream",
       eyebrow: "EMPLOYEE LIFECYCLE MANAGEMENT",
       titleWidth: 900,
       title: "From the first day to the next career milestone",
+      leadWidth: 720,
       lead: [
         "Make onboarding, employment changes and offboarding easier to manage with a connected employee record.",
       ],
@@ -1185,6 +1204,7 @@ export const page: PageContent = {
       eyebrow: "CONNECTED WORKFORCE MANAGEMENT",
       titleWidth: 900,
       title: "Employee records linked to projects and payroll",
+      leadWidth: 720,
       lead: [
         "Your employee records are only part of the picture. Bring HR information closer to attendance, payroll, projects and performance through the wider Cavaliers OS WORK ecosystem.",
       ],
@@ -1240,10 +1260,19 @@ export const page: PageContent = {
     },
     {
       type: "productTabs",
+      footer: {
+        action: {
+          label: "Explore Employee Self-Service",
+          href: "/hr-self-service",
+          variant: "outline",
+        },
+      },
       tone: "white",
       eyebrow: "WORKSPACES FOR EVERY ROLE",
       titleWidth: 900,
+      bare: true,
       title: "Tools for HR teams and their employees",
+      leadWidth: 720,
       lead: [
         "Give HR teams, managers and employees access to the information and processes they need without unnecessary back-and-forth.",
       ],
@@ -1547,6 +1576,7 @@ export const page: PageContent = {
         "Discuss your organisation’s workforce needs.",
         "Understand the proposed implementation options.",
       ],
+      titleWidth: 560,
       title: "Let's make managing your people easier",
       lead: ["Tell us about your organisation and the HR challenges you'd like to solve."],
       side: {

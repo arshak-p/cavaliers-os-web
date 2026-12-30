@@ -168,6 +168,7 @@ export const page: PageContent = {
       eyebrow: "THE VALUE",
       titleWidth: 900,
       title: "Your HR team has better things to do than answer the same questions",
+      leadWidth: 720,
       lead: [
         "Give employees direct access to everyday HR services while reducing administrative work and keeping managers in control.",
       ],
@@ -178,6 +179,7 @@ export const page: PageContent = {
       type: "spotlight",
       tone: "white",
       eyebrow: "EMPLOYEE SELF-SERVICE PORTAL",
+      titleWidth: 600,
       title: "Everything your employees need, right where they need it",
       lead: [
         "Give employees a personal workspace to access important information, manage requests and stay connected to their work life.",
@@ -370,6 +372,7 @@ export const page: PageContent = {
       type: "spotlight",
       tone: "cream",
       eyebrow: "MANAGER WORKSPACE",
+      titleWidth: 600,
       title: "Give managers a clearer view of their teams",
       lead: [
         "Bring team information, employee availability, requests and responsibilities together so managers can focus on leading their people.",
@@ -564,6 +567,7 @@ export const page: PageContent = {
       type: "spotlight",
       tone: "white",
       eyebrow: "HR ADMINISTRATOR WORKSPACE",
+      titleWidth: 600,
       title: "One place to keep your people operations moving",
       lead: [
         "Manage employee information, HR requests, approvals and workforce activities with greater visibility and control.",
@@ -792,6 +796,7 @@ export const page: PageContent = {
       eyebrow: "CONNECTED WORKFORCE MANAGEMENT",
       titleWidth: 900,
       title: "One workspace, connected to the rest of your business",
+      leadWidth: 720,
       lead: [
         "Bring everyday employee services together with the HR and workforce tools your organisation relies on.",
       ],
@@ -929,6 +934,7 @@ export const page: PageContent = {
         "Discuss your organisation's workforce needs.",
         "Understand the proposed implementation options.",
       ],
+      titleWidth: 560,
       title: "See how Cavaliers OS can work for your team",
       lead: [
         "Discover how connected employee, manager and HR workspaces can simplify everyday people operations.",

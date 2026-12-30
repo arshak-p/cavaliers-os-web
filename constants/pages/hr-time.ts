@@ -292,9 +292,10 @@ export const page: PageContent = {
           text: "Reduce manual records and repetitive processes.",
         },
       ],
-      eyebrow: "TIME AND ATTENDANCE",
+      eyebrow: "LESS ADMIN. MORE VISIBILITY.",
       titleWidth: 900,
       title: "Attendance and leave that tracks itself",
+      leadWidth: 720,
       lead: [
         "Give HR teams and managers a simpler way to manage working hours, employee availability and time-off requests without spreadsheets or manual follow-ups.",
       ],
@@ -307,6 +308,7 @@ export const page: PageContent = {
       eyebrow: "EXPLORE THE SOLUTIONS",
       titleWidth: 900,
       title: "Time, attendance and leave in one place",
+      leadWidth: 720,
       lead: [
         "From daily attendance to planned time off, keep employee schedules and time records organised.",
       ],
@@ -664,6 +666,7 @@ export const page: PageContent = {
       type: "spotlight",
       tone: "cream",
       eyebrow: "ATTENDANCE MANAGEMENT",
+      titleWidth: 600,
       title: "Know who's working without chasing attendance records",
       lead: [
         "Get a clearer picture of employee attendance, work hours and exceptions from one organised workspace.",
@@ -900,6 +903,7 @@ export const page: PageContent = {
       type: "spotlight",
       tone: "white",
       eyebrow: "LEAVE MANAGEMENT",
+      titleWidth: 600,
       title: "Time off should be easy to request and easier to manage",
       lead: [
         "Put employees in control of their leave requests while giving managers the information they need to plan ahead.",
@@ -1026,6 +1030,7 @@ export const page: PageContent = {
       type: "spotlight",
       tone: "cream",
       eyebrow: "WORK SCHEDULES",
+      titleWidth: 600,
       title: "A better way to plan work around your people",
       lead: [
         "Keep shifts, working days and team availability organised so everyone knows when they're expected to work.",
@@ -1306,6 +1311,14 @@ export const page: PageContent = {
       type: "spotlight",
       tone: "white",
       eyebrow: "EMPLOYEE SELF-SERVICE",
+      chips: [
+        "Clock In & Out",
+        "Attendance History",
+        "Request Time Off",
+        "Leave Balances",
+        "Work Schedules",
+      ],
+      titleWidth: 600,
       title: "Give employees more control over their workday",
       lead: [
         "Let employees manage routine attendance and leave activities without depending on HR for every update.",
@@ -1519,6 +1532,7 @@ export const page: PageContent = {
       eyebrow: "CONNECTED WORKFORCE OPERATIONS",
       titleWidth: 900,
       title: "Attendance and leave data that works across your business",
+      leadWidth: 720,
       lead: [
         "Bring employee time information closer to the HR and workforce processes that depend on it.",
       ],
@@ -1680,6 +1694,7 @@ export const page: PageContent = {
         "Discuss your organisation’s workforce needs.",
         "Understand the proposed implementation options.",
       ],
+      titleWidth: 560,
       title: "See time and attendance with your team",
       lead: [
         "Tell us about your organisation and the attendance or leave processes you'd like to improve.",

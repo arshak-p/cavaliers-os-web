@@ -44,6 +44,7 @@ export const page: PageContent = {
           top: "60px",
           label: "Matched",
           value: "Shortlist ready",
+          sub: "48-hour target",
         },
         {
           tone: "dark",
@@ -92,6 +93,7 @@ export const page: PageContent = {
           text: "Agencies can also list services and win work.",
         },
       ],
+      titleWidth: 720,
       title: "Why teams choose Cavaliers OS",
     },
     {
@@ -119,6 +121,7 @@ export const page: PageContent = {
           text: "Contracts, milestones and secure payments.",
         },
       ],
+      titleWidth: 720,
       title: "Getting started",
     },
     {

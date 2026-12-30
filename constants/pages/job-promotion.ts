@@ -69,6 +69,7 @@ export const page: PageContent = {
           text: "Without data, you can’t tell which channels bring good applicants.",
         },
       ],
+      titleWidth: 720,
       title: "Posting a job isn’t the same as being seen",
     },
     {
@@ -114,6 +115,7 @@ export const page: PageContent = {
           span: 6,
         },
       ],
+      titleWidth: 720,
       title: "Where your job gets promoted",
     },
     {
@@ -141,6 +143,7 @@ export const page: PageContent = {
           text: "See who viewed and applied, and adjust.",
         },
       ],
+      titleWidth: 720,
       title: "Launch a promotion in minutes",
     },
     {
@@ -210,6 +213,7 @@ export const page: PageContent = {
           },
         },
       ],
+      titleWidth: 860,
       title: "Promotion packages",
       align: "center",
       id: "pricing",

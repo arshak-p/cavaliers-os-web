@@ -42,6 +42,7 @@ export const page: PageContent = {
           top: "60px",
           label: "Categories",
           value: "10 role families",
+          sub: "From AI to finance",
         },
         {
           tone: "dark",
@@ -57,6 +58,7 @@ export const page: PageContent = {
       type: "glance",
       tone: "white",
       eyebrow: "OUTSOURCING MADE SIMPLE",
+      titleWidth: 720,
       title: "Choose how much help you need",
       items: [
         {
@@ -238,11 +240,13 @@ export const page: PageContent = {
         },
       ],
       eyebrow: "OUR TALENT CATEGORIES",
+      titleWidth: 720,
       title: "From AI engineers to business support teams",
       lead: ["Find professionals across technical, operational and creative functions."],
     },
     {
       type: "cards",
+      backdrop: true,
       tone: "white",
       columns: 2,
       layout: "grid",
@@ -277,6 +281,7 @@ export const page: PageContent = {
         },
       ],
       eyebrow: "WAYS TO WORK WITH US",
+      titleWidth: 720,
       title: "Hire one person, a team or a whole function",
     },
     {
@@ -310,6 +315,7 @@ export const page: PageContent = {
         },
       ],
       eyebrow: "OUR PROCESS",
+      titleWidth: 720,
       title: "How a role goes from brief to hire",
       id: "how",
     },
@@ -346,6 +352,7 @@ export const page: PageContent = {
         },
       ],
       eyebrow: "BUILT FOR BUSINESSES OF EVERY SIZE",
+      titleWidth: 720,
       title: "Get the support your business needs",
     },
     {
@@ -440,6 +447,7 @@ export const page: PageContent = {
         },
       ],
       eyebrow: "THE BENEFITS",
+      titleWidth: 720,
       title: "Add capacity without stretching your team",
     },
     {
@@ -521,6 +529,18 @@ export const page: PageContent = {
     {
       type: "split",
       tone: "white",
+      details: [
+        {
+          icon: '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/>',
+          title: "Staff augmentation",
+          text: "Specialists who work under your management.",
+        },
+        {
+          icon: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M21.5 20a6.5 6.5 0 0 0-4-6"/>',
+          title: "Managed teams",
+          text: "Dedicated professionals with coordination and reporting.",
+        },
+      ],
       title: "Don’t see the role you need?",
       lead: [
         "One professional, a specialist team or an entire business function. Tell us what you need.",

@@ -43,6 +43,7 @@ export const page: PageContent = {
           top: "60px",
           label: "Task available",
           value: "Evaluate finance answers",
+          sub: "$28/hr",
         },
         {
           tone: "dark",
@@ -91,6 +92,7 @@ export const page: PageContent = {
           text: "Work in African and global languages.",
         },
       ],
+      titleWidth: 720,
       title: "Types of AI work",
     },
     {
@@ -118,6 +120,7 @@ export const page: PageContent = {
           text: "Weekly payouts for approved work.",
         },
       ],
+      titleWidth: 720,
       title: "How it works",
     },
     {
