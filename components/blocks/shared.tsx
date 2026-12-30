@@ -14,14 +14,16 @@ export const PageIcon = ({
   name,
   size = 26,
   className,
+  strokeWidth,
 }: {
   name?: string;
   size?: number;
   className?: string;
+  strokeWidth?: number;
 }) => {
   const shapes = name ? pageIconShapes[name] : undefined;
   if (!shapes) return null;
-  return <ShapeIcon shapes={shapes} size={size} className={className} />;
+  return <ShapeIcon shapes={shapes} size={size} className={className} strokeWidth={strokeWidth} />;
 };
 
 // Bold markers (**text**) in body copy
@@ -101,7 +103,7 @@ export const BlockHead = ({
         row && "flex flex-wrap items-end justify-between gap-10",
         className,
         // phones use a tighter gap under a section heading
-        /\bmb-1[24]\b/.test(className ?? "") && "max-[700px]:mb-10",
+        !center && /\bmb-1[24]\b/.test(className ?? "") && "max-[700px]:mb-10",
       )}
     >
       {/* one column of the row: the label stays with its heading */}
@@ -117,7 +119,7 @@ export const BlockHead = ({
             tone={dark ? "cream" : "green"}
             className={cn(
               "text-title",
-              center ? "mx-auto max-w-[var(--title-w,860px)]" : "max-w-[720px]",
+              center ? "mx-auto max-w-[var(--title-w,860px)]" : "max-w-[var(--title-w,720px)]",
             )}
           />
         )}
@@ -125,6 +127,7 @@ export const BlockHead = ({
       {header.lead?.map((l, i) => (
         <p
           key={i}
+          style={header.leadWidth ? { maxWidth: header.leadWidth } : undefined}
           className={cn(
             "text-lead mb-0",
             row ? "mt-0 max-w-[460px]" : "mt-[18px] max-w-[640px]",

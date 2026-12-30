@@ -105,7 +105,7 @@ function SubmitButton({ label, busy }: { label: string; busy: boolean }) {
     <button
       type="submit"
       disabled={busy}
-      className="bg-green flex w-full cursor-pointer items-center justify-between rounded-full px-5 py-[15px] text-base font-semibold text-white transition-[transform,translate,scale,rotate,box-shadow] hover:-translate-y-px hover:shadow-[0_14px_30px_-14px_rgba(11,82,36,0.8)] disabled:pointer-events-none"
+      className="go-shine bg-green relative flex w-full cursor-pointer items-center justify-between overflow-hidden rounded-full px-5 py-[15px] text-base font-semibold text-white transition-[transform,translate,scale,rotate,box-shadow] hover:-translate-y-px hover:shadow-[0_14px_30px_-14px_rgba(11,82,36,0.8)] disabled:pointer-events-none"
     >
       <span>{busy ? `${label}…` : label}</span>
       <Arrow />
@@ -257,7 +257,8 @@ function LoginForm({
           Welcome back
         </h1>
         <p className="text-muted mt-2.5 mb-6 text-[15.5px] leading-[1.55]">
-          Log in to your Cavaliers OS account for your personal and organisation workspaces
+          Log in to your Cavaliers OS account. One account for your personal and organisation
+          workspaces.
         </p>
         <AuthField
           id="li-email"
@@ -342,7 +343,7 @@ function SignUpForm({
           Create your account
         </h1>
         <p className="text-muted mt-2.5 mb-6 text-[15.5px] leading-[1.55]">
-          One account for your career, opportunities and any organisation workspaces you join later
+          One account for your career, opportunities and any organisation workspaces you join later.
         </p>
         <div
           role="radiogroup"

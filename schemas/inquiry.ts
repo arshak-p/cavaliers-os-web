@@ -19,10 +19,10 @@ export function validateInquiry(
   const errors: InquiryErrors = {};
   for (const field of spec.rows.flat()) {
     const value = (values[field.name] ?? "").trim();
-    if (needed(field) && !value) errors[field.name] = "Please complete this field";
+    if (needed(field) && !value) errors[field.name] = "Please complete this field.";
     else if (value && field.kind === "email" && !EMAIL.test(value))
-      errors[field.name] = "Enter a valid email address";
+      errors[field.name] = "Please enter a valid email address.";
   }
-  if (spec.consent && !consent) errors.consent = "Please agree to be contacted";
+  if (spec.consent && !consent) errors.consent = "Please agree to be contacted.";
   return errors;
 }

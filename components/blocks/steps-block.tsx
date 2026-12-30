@@ -19,17 +19,19 @@ export const StepsBlock = ({ block }: { block: StepsData }) => {
     <>
       <BlockHead header={block} tone={block.tone} className="mb-14" withActions />
       <div className="relative">
-        <div
-          aria-hidden="true"
-          className="bg-line absolute top-[27px] right-0 left-0 hidden h-0.5 min-[701px]:block"
-        >
-          <span data-draw className="bg-yellow block h-full" />
-        </div>
+        {!block.columns && (
+          <div
+            aria-hidden="true"
+            className="bg-line absolute top-[27px] right-0 left-0 hidden h-0.5 min-[701px]:block"
+          >
+            <span data-draw className="bg-yellow block h-full" />
+          </div>
+        )}
         <Reveal
           stagger
           className={cn(
             "relative grid gap-5",
-            cols[block.steps.length] ?? "min-[701px]:grid-cols-4",
+            cols[block.columns ?? block.steps.length] ?? "min-[701px]:grid-cols-4",
           )}
         >
           {block.steps.map((s) => (

@@ -1,4 +1,7 @@
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Heading } from "@/components/ui/heading";
@@ -6,6 +9,8 @@ import { Icon } from "@/components/ui/icon";
 import { LogoMark } from "@/components/ui/logo-mark";
 import {
   footerAbout,
+  footerAlt,
+  footerAltPages,
   footerBottom,
   footerBrand,
   footerColumns,
@@ -24,7 +29,8 @@ const columnLink =
 // Black footer: CTA, about, facts, link columns, wordmark, legal. Home leads straight into the
 // about block and closes with its own brand statement.
 export const SiteFooter = ({ home = false }: { home?: boolean }) => {
-  const columns = home ? footerHome.columns : footerColumns;
+  const alt = footerAltPages.includes(usePathname() ?? "");
+  const columns = home ? footerHome.columns : alt ? footerAlt.columns : footerColumns;
   return (
     <footer
       className={cn(
@@ -93,7 +99,7 @@ export const SiteFooter = ({ home = false }: { home?: boolean }) => {
             </p>
           </div>
           <dl className="m-0 grid gap-x-5 gap-y-1 text-[15.5px] leading-normal min-[861px]:grid-cols-[150px_1fr] min-[861px]:gap-y-3.5">
-            {footerWhat.facts.map((f) => (
+            {(alt ? footerAlt.facts : footerWhat.facts).map((f) => (
               <div key={f.key} className="contents">
                 <dt className="mt-2.5 font-semibold text-white min-[861px]:mt-0">{f.key}</dt>
                 <dd className="m-0 text-[#BDBDBD]">

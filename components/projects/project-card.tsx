@@ -19,7 +19,7 @@ export const ProjectCard = ({ project }: { project: Project }) => {
         <small>
           &lt;&gt; {project.area} · {project.spec}
         </small>
-        <b>{project.title}</b>
+        <b>{thumb.title}</b>
         <p>{project.summary}</p>
         <div className="ip-meta">
           <span>Industry: {project.industry}</span>

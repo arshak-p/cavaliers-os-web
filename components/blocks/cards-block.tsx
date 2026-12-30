@@ -89,8 +89,10 @@ function PlanCard({ card }: { card: CardItem }) {
       {card.text && (
         <p
           className={cn(
-            "m-0 mt-3 min-h-[46px] text-[15px]",
-            option ? "leading-[1.6]" : "leading-[1.55]",
+            "m-0 min-h-[46px] text-[15px]",
+            option ? "mt-3.5 leading-[1.6]" : "mt-3 leading-[1.55]",
+            // a choice card with no button still keeps the space the button sits under
+            option && !card.action && "mb-7",
             dark ? "text-[#C9D6C3]" : "text-muted",
           )}
         >
@@ -113,12 +115,20 @@ function PlanCard({ card }: { card: CardItem }) {
           ))}
         </ul>
       )}
+      {card.meta && (
+        <div className="bg-cream mt-[18px] mb-1.5 flex flex-col gap-0.5 rounded-2xl px-4 py-3.5">
+          <small className="text-sage text-[11.5px] tracking-[0.1em] uppercase">
+            {card.meta.label}
+          </small>
+          <b className="text-green text-[15px]">{card.meta.value}</b>
+        </div>
+      )}
       {card.action && (
         // the button sits at the bottom, never closer than 26px to the text
-        <div className={cn("flex flex-col pt-[26px]", option && "mt-auto")}>
+        <div className={cn("flex flex-col", option ? "mt-auto pt-7" : "pt-[26px]")}>
           <Button
             href={card.action.href}
-            variant={card.action.variant}
+            variant={option ? "outline" : card.action.variant}
             className={cn(
               "justify-between",
               option && "btn-option w-full gap-2.5 text-left text-[14.5px] whitespace-normal",
@@ -153,6 +163,7 @@ function BasicCard({
             ? "border-[#EEE9D6] bg-[#FBF9F1]"
             : "bg-white",
         "hover:border-green",
+        card.dark && "card-dk",
         // bento cards also turn green themselves and lift a shadow
         bento && "hover:bg-green hover:shadow-[0_30px_60px_-30px_rgba(11,82,36,.6)]",
       )}
@@ -166,20 +177,7 @@ function BasicCard({
       />
       {(card.kicker || card.icon) && (
         <div className="mb-[22px] flex items-center justify-between">
-          {card.icon ? (
-            <PageIcon
-              name={card.icon}
-              className={cn(
-                "transition-colors duration-500 group-hover:-translate-y-0.5",
-                onGreen
-                  ? "text-yellow group-hover:text-green"
-                  : "text-sage group-hover:text-yellow",
-              )}
-            />
-          ) : (
-            <span />
-          )}
-          {card.kicker && (
+          {card.kicker ? (
             <span
               className={cn(
                 "text-[13px] font-semibold tracking-[0.06em] transition-colors",
@@ -190,6 +188,17 @@ function BasicCard({
             >
               {card.kicker}
             </span>
+          ) : null}
+          {card.icon && (
+            <PageIcon
+              name={card.icon}
+              className={cn(
+                "transition-colors duration-500 group-hover:-translate-y-0.5",
+                onGreen
+                  ? "text-yellow group-hover:text-green"
+                  : "text-sage group-hover:text-yellow",
+              )}
+            />
           )}
         </div>
       )}
@@ -244,7 +253,13 @@ function BasicCard({
         </p>
       )}
       {card.list && (
-        <ul className="m-0 mt-[18px] list-none p-0">
+        <ul
+          className={cn(
+            "m-0 mt-[18px] list-none p-0",
+            // the design spaces the lists further apart on its numbered icon cards
+            card.kicker && card.icon && "grid gap-[9px]",
+          )}
+        >
           {card.list.map((li) => (
             <li
               key={li}
@@ -301,7 +316,7 @@ const spanClass: Record<number, string> = {
 // A bento card that is mostly picture
 function PhotoCard({ card, src }: { card: CardItem; src: string }) {
   return (
-    <div className="group relative flex h-full min-h-[300px] items-end overflow-hidden rounded-[22px] text-white">
+    <div className="group border-line relative flex h-full min-h-[300px] items-end overflow-hidden rounded-[22px] border text-white transition-colors hover:border-[#B9C7B2]">
       <div
         data-ph
         className="absolute inset-0 after:absolute after:inset-0 after:bg-[linear-gradient(180deg,rgba(11,82,36,.05),rgba(11,82,36,.85))]"
@@ -330,8 +345,14 @@ export const CardsBlock = ({ block }: { block: CardsData }) => {
   const grid = (
     <Reveal
       stagger
+      balance={bento ? "bento" : "grid"}
       className={cn(
         "grid gap-5",
+        block.narrow && "mx-auto max-w-[980px]",
+        // the pair with the green card spaces its lists wider
+        block.cards.some((c) => c.dark) && "[&_li]:my-[4.5px]",
+        // the design's two-card grids stand on a green ground, which shows in the gap and corners
+        block.backdrop && "bg-[radial-gradient(140%_100%_at_50%_100%,#8DAF79,#55834C_50%,#2F5F2C)]",
         bento ? "md:grid-cols-2 lg:grid-cols-6" : columnClass[block.columns],
       )}
     >

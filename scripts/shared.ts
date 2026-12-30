@@ -20,7 +20,9 @@ const TYPES: Record<string, string> = {
 
 export function serveReference(): Promise<Server> {
   const server = createServer((req, res) => {
-    const file = path.join(REF_DIR, decodeURIComponent((req.url ?? "/").split("?")[0]));
+    const url = decodeURIComponent((req.url ?? "/").split("?")[0]);
+    // a bare address is the home page
+    const file = path.join(REF_DIR, url === "/" ? "index.html" : url);
     if (!file.startsWith(REF_DIR) || !existsSync(file)) {
       res.writeHead(404).end();
       return;

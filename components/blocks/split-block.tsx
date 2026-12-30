@@ -14,15 +14,17 @@ function Side({ block, slug }: { block: SplitData; slug: string }) {
   if (side.kind === "faq") return <FaqList items={side.items} />;
   if (side.kind === "chipGroups") {
     return (
-      <Reveal stagger className="flex flex-col gap-4">
+      <Reveal stagger>
         {side.groups.map((g) => (
-          <div key={g.title} className="border-line rounded-[22px] border bg-white p-6">
-            <h3 className="text-green m-0 text-[20px] font-semibold">{g.title}</h3>
-            <div className="mt-3.5 flex flex-wrap gap-2">
+          <div key={g.title} className="border-line border-b py-7 first:pt-0">
+            <h3 className="text-green m-0 text-[22px] font-semibold tracking-[-0.02em]">
+              {g.title}
+            </h3>
+            <div className="mt-[18px] flex flex-wrap gap-[7px]">
               {g.chips.map((c) => (
                 <span
                   key={c}
-                  className="bg-cream text-green rounded-full px-4 py-2 text-[14.5px] font-medium"
+                  className="border-line rounded-[22px] border bg-white px-4 py-2.5 text-[15px] leading-[1.2] text-[#2e3b30]"
                 >
                   {c}
                 </span>
@@ -130,6 +132,28 @@ export const SplitBlock = ({ block, slug }: { block: SplitData; slug: string }) 
               </svg>
             </span>
             {point}
+          </div>
+        ))}
+        {block.details?.map((d) => (
+          <div key={d.title} className="mt-[22px] flex items-start gap-3.5">
+            <span className="mic bg-white">
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.9"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+                dangerouslySetInnerHTML={{ __html: d.icon }}
+              />
+            </span>
+            <div>
+              <b className="text-green">{d.title}</b>
+              <p className="text-muted mt-1 mb-0 leading-[1.55]">{d.text}</p>
+            </div>
           </div>
         ))}
         {block.image && (

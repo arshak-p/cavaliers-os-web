@@ -5,14 +5,15 @@ interface FieldProps {
   label: string;
   hint?: string;
   error?: string;
-  required?: boolean;
+  // shown after the label in plain grey
+  optional?: boolean;
   className?: string;
   // A single input, select or textarea
   children: ReactElement<{ id?: string; "aria-invalid"?: boolean; "aria-describedby"?: string }>;
 }
 
 // Label, hint and error message around one control, with the accessibility attributes handled once
-export const Field = ({ label, hint, error, required, className, children }: FieldProps) => {
+export const Field = ({ label, hint, error, optional, className, children }: FieldProps) => {
   const id = useId();
   const hintId = `${id}-hint`;
   const errorId = `${id}-error`;
@@ -29,12 +30,7 @@ export const Field = ({ label, hint, error, required, className, children }: Fie
     <div className={cn("flex flex-col gap-2", className)}>
       <label htmlFor={id} className="text-green text-sm font-semibold">
         {label}
-        {required && (
-          <span className="text-yellow" aria-hidden="true">
-            {" "}
-            *
-          </span>
-        )}
+        {optional && <span className="text-muted font-normal"> (optional)</span>}
       </label>
       {control}
       {hint && !error && (

@@ -14,7 +14,7 @@ export const metadata: Metadata = pageMetadata({
 export default function GetStartedPage() {
   return (
     <div data-template="registration">
-      <section className="relative overflow-hidden pt-[150px] pb-20">
+      <section className="relative overflow-hidden pt-[120px] pb-20 min-[701px]:pt-[150px]">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -top-40 -right-[180px] size-[900px] rounded-full bg-[radial-gradient(circle,rgba(237,172,38,.2),rgba(237,172,38,0)_65%)]"
@@ -22,7 +22,7 @@ export default function GetStartedPage() {
         <Container>
           <div className="relative grid items-stretch gap-14 lg:grid-cols-[1.1fr_.9fr]">
             <RegistrationFlow />
-            <div className="relative hidden min-h-[640px] lg:block">
+            <div className="relative min-h-[640px]">
               <div className="absolute inset-y-0 right-0 w-[86%] overflow-hidden rounded-[32px] bg-[#cfdcc9]">
                 <Image
                   src="/assets/images/people/p3.jpg"

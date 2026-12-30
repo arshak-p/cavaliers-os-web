@@ -1,3 +1,4 @@
+import { AfterBlock } from "./after-block";
 import { BlockHead } from "./shared";
 import { Container } from "@/components/layout/container";
 import { cn } from "@/lib/utils";
@@ -67,6 +68,15 @@ function padTop(block: PageBlock, prev: PageBlock | undefined): string {
 }
 
 function renderBody(block: PageBlock, slug: string) {
+  return (
+    <>
+      {renderContent(block, slug)}
+      {"footer" in block && block.footer && <AfterBlock after={block.footer} />}
+    </>
+  );
+}
+
+function renderContent(block: PageBlock, slug: string) {
   switch (block.type) {
     case "cards":
       return <CardsBlock block={block} />;
@@ -163,7 +173,7 @@ export const PageRenderer = async ({ page }: { page: PageContent }) => {
         const key = `${block.type}-${i}`;
         if (block.type === "hero") return <HeroBlock key={key} block={block} slug={page.slug} />;
         if (block.type === "marquee") return <MarqueeStrip key={key} block={block} />;
-        if (block.type === "note") return <Note key={key} block={block} />;
+        if (block.type === "note") return block.inside ? null : <Note key={key} block={block} />;
         if (block.type === "layout")
           return (
             <div key={key} data-board className="contents">
@@ -177,6 +187,7 @@ export const PageRenderer = async ({ page }: { page: PageContent }) => {
             </div>
           );
         const prev = page.blocks[i - 1];
+        const next = page.blocks[i + 1];
         const tone = toneOf(block);
         const id = "id" in block ? block.id : undefined;
         const pad = "pad" in block ? block.pad : undefined;
@@ -191,7 +202,10 @@ export const PageRenderer = async ({ page }: { page: PageContent }) => {
               padTop(block, prev),
             )}
           >
-            <Container>{renderBody(block, page.slug)}</Container>
+            <Container>
+              {renderBody(block, page.slug)}
+              {next?.type === "note" && next.inside && <Note block={next} />}
+            </Container>
           </section>
         );
       })}

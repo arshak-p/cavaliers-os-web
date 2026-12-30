@@ -20,6 +20,8 @@ export type OverviewSection =
 
 export interface Project {
   slug: string;
+  // the projects shown under this one, in the design's order
+  related: string[];
   title: string;
   // Short line for catalogue cards
   summary: string;

@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { Fragment } from "react";
 import { HERO_PANELS } from "@/constants/hero-panels";
 import { MockApp } from "@/components/product/mock-app";
 import { Chip } from "@/components/ui/chip";
@@ -40,6 +41,7 @@ function Float({ f }: { f: HeroFloat }) {
               {f.value}
             </div>
           )}
+          {f.sub && <div className="text-muted mt-1.5 text-[13.5px]">{f.sub}</div>}
         </div>
       </div>
       {f.progress !== undefined && (
@@ -70,6 +72,8 @@ export const HeroBlock = ({ block, slug }: { block: HeroData; slug: string }) =>
     <section
       className={cn(
         "relative overflow-hidden pt-[120px] pb-12 min-[701px]:pt-[150px] min-[701px]:pb-16",
+        // the hero with price boxes sits a little higher
+        block.statCards && "pt-[118px] pb-10 min-[701px]:pt-[140px] min-[701px]:pb-10",
         dark ? "bg-green" : "bg-white",
         center && "text-center",
       )}
@@ -102,13 +106,14 @@ export const HeroBlock = ({ block, slug }: { block: HeroData; slug: string }) =>
             <nav
               aria-label="Breadcrumb"
               className={cn(
-                "mb-[26px] flex flex-wrap items-center gap-2 text-sm",
+                "mb-[26px] flex items-center gap-2 text-sm",
                 dark ? "text-[#C9D6C3]" : "text-muted",
                 center && "justify-center",
               )}
             >
               {block.crumbs.map((c, i) => (
-                <span key={c.label} className="flex items-center gap-2">
+                // one row as in the design: on a phone the names wrap, not the row
+                <Fragment key={c.label}>
                   {i > 0 && <span aria-hidden="true">/</span>}
                   {c.href ? (
                     <Link href={c.href} className="hover:text-green">
@@ -119,7 +124,7 @@ export const HeroBlock = ({ block, slug }: { block: HeroData; slug: string }) =>
                       {c.label}
                     </b>
                   )}
-                </span>
+                </Fragment>
               ))}
             </nav>
           )}
@@ -147,7 +152,22 @@ export const HeroBlock = ({ block, slug }: { block: HeroData; slug: string }) =>
             <RichText text={block.lead} />
           </p>
           <Actions actions={block.actions} center={center} />
-          {block.stats && (
+          {block.stats && block.statCards && (
+            <dl className="m-0 mt-[34px] flex flex-wrap gap-3">
+              {block.stats.map((st) => (
+                <div
+                  key={st.label}
+                  className="text-muted flex min-w-[150px] flex-[1_1_40%] flex-col gap-0.5 rounded-[18px] border border-[#EEE9D6] bg-[#F8F5E9] px-[18px] py-3.5 text-[13.5px] min-[701px]:flex-[0_1_auto]"
+                >
+                  <dt className="text-green text-2xl font-semibold tracking-[-0.02em]">
+                    {st.value}
+                  </dt>
+                  <dd className="m-0">{st.label}</dd>
+                </div>
+              ))}
+            </dl>
+          )}
+          {block.stats && !block.statCards && (
             <dl
               className={cn("m-0 mt-9 flex flex-wrap gap-x-10 gap-y-4", center && "justify-center")}
             >
@@ -204,7 +224,7 @@ export const HeroBlock = ({ block, slug }: { block: HeroData; slug: string }) =>
           </div>
         )}
         {block.mock && !center && (
-          <div className="relative min-w-0">
+          <div className="relative min-h-[440px] min-w-0 min-[1001px]:min-h-[520px]">
             <div
               aria-hidden="true"
               className="absolute -inset-x-10 -inset-y-[30px] -z-10 bg-[radial-gradient(closest-side,rgba(237,172,38,.22),transparent)]"
@@ -213,9 +233,13 @@ export const HeroBlock = ({ block, slug }: { block: HeroData; slug: string }) =>
           </div>
         )}
         {block.strip && (
-          <div className="mt-16 grid h-[360px] grid-cols-[1.4fr_1fr_1fr] gap-4 max-md:hidden">
+          <div className="mt-16 grid h-[220px] gap-4 md:h-[360px] md:grid-cols-[1.4fr_1fr_1fr]">
             {block.strip.map((src) => (
-              <div key={src} className="relative overflow-hidden rounded-[28px] bg-[#cfdcc9]">
+              <div
+                key={src}
+                // a phone shows the first photo only
+                className="relative overflow-hidden rounded-[28px] bg-[#cfdcc9] max-md:not-first:hidden"
+              >
                 <Image src={src} alt="" fill sizes="480px" className="object-cover" />
               </div>
             ))}

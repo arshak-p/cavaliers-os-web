@@ -5,6 +5,7 @@ import { MockApp } from "@/components/product/mock-app";
 import { Button } from "@/components/ui/button";
 import { Eyebrow } from "@/components/ui/eyebrow";
 import { Heading } from "@/components/ui/heading";
+import { Chip } from "@/components/ui/chip";
 import { cn } from "@/lib/utils";
 import type { BandBlock, EcosystemBlock, MissionBlock, SpotlightBlock } from "@/types/page";
 import { Actions, BlockHead, PageIcon } from "./shared";
@@ -40,20 +41,30 @@ export const Spotlight = ({ block }: { block: SpotlightBlock }) => {
     <div className="grid items-center gap-16 min-[1001px]:grid-cols-[1fr_1.05fr]">
       <div className={cn("min-w-0", block.flip && "min-[1001px]:order-2")}>
         <BlockHead stacked header={block} tone={block.tone} />
-        <Reveal
-          stagger
-          className={cn("mt-7 grid gap-3.5", block.columns === 2 && "sm:grid-cols-2")}
-        >
-          {block.features.map((f) => (
-            <div key={f.title} className="flex items-start gap-3">
-              <Tick icon={f.icon} />
-              <div>
-                <b className="text-green block text-[15.5px] font-semibold">{f.title}</b>
-                <p className="text-muted mt-[3px] mb-0 text-sm leading-[1.55]">{f.text}</p>
+        {block.chips && (
+          <div className="mt-[26px] flex flex-wrap gap-2.5">
+            {block.chips.map((c) => (
+              <Chip key={c}>{c}</Chip>
+            ))}
+          </div>
+        )}
+        {block.features.length > 0 && (
+          <Reveal
+            stagger
+            data-balance="grid"
+            className={cn("mt-7 grid gap-3.5", block.columns === 2 && "sm:grid-cols-2")}
+          >
+            {block.features.map((f) => (
+              <div key={f.title} className="flex items-start gap-3">
+                <Tick icon={f.icon} />
+                <div>
+                  <b className="text-green block text-[15.5px] font-semibold">{f.title}</b>
+                  <p className="text-muted mt-[3px] mb-0 text-sm leading-[1.55]">{f.text}</p>
+                </div>
               </div>
-            </div>
-          ))}
-        </Reveal>
+            ))}
+          </Reveal>
+        )}
         {block.points?.map((p) => (
           <div key={p} className="text-ink mt-[18px] flex items-center gap-3 text-[15.5px]">
             <Tick />
@@ -77,7 +88,7 @@ export const Ecosystem = ({ block }: { block: EcosystemBlock }) => {
   return (
     <>
       <BlockHead header={block} tone={block.tone} className="mb-12" />
-      <div className="grid items-center gap-8 min-[1001px]:grid-cols-[240px_1fr]">
+      <div className="grid items-center gap-[30px] min-[1001px]:grid-cols-[240px_1fr]">
         <Reveal>
           <div className="mx-auto flex aspect-square w-[200px] flex-col items-center justify-center rounded-full bg-[radial-gradient(circle_at_30%_30%,#1d6b37,#0b5224)] text-white shadow-[0_0_0_14px_rgba(11,82,36,.08),0_0_0_30px_rgba(11,82,36,.04)] lg:w-full">
             <span className="bg-yellow mb-2.5 size-10 rounded-xl" aria-hidden="true" />
@@ -87,9 +98,12 @@ export const Ecosystem = ({ block }: { block: EcosystemBlock }) => {
         </Reveal>
         <Reveal
           stagger
+          balance="grid"
           className={cn(
-            "grid gap-3.5 sm:grid-cols-2",
-            block.columns === 6 ? "lg:grid-cols-3" : "lg:grid-cols-2",
+            "grid gap-3.5",
+            block.nodes.length % 4 === 0 || block.nodes.length === 2
+              ? "grid-cols-2"
+              : "min-[601px]:grid-cols-2 min-[1001px]:grid-cols-3",
           )}
         >
           {block.nodes.map((n) => (
@@ -141,7 +155,7 @@ export const Mission = ({ block }: { block: MissionBlock }) => {
       <div>
         {block.eyebrow && <Eyebrow>{block.eyebrow}</Eyebrow>}
         <Heading as="h2" lines={[block.title]} accent={false} tone="green" className="text-title" />
-        <p className="text-green mt-[26px] mb-0 text-[clamp(22px,2.4vw,30px)] leading-[1.35] tracking-[-0.01em]">
+        <p className="text-green mt-[26px] mb-0 text-[30px] leading-[1.35] tracking-[-0.01em]">
           {block.text}
         </p>
       </div>

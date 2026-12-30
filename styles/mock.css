@@ -900,3 +900,10 @@
   outline: 2px dashed var(--g);
   outline-offset: -2px;
 }
+
+.mock-amt {
+  margin-left: auto;
+  color: var(--g);
+  font-size: 12.5px;
+  white-space: nowrap;
+}

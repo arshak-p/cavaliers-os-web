@@ -152,7 +152,7 @@ export const FreelanceBoard = ({
   };
 
   return (
-    <section className="sec" id={block.id} style={{ paddingTop: 0 }}>
+    <section className="sec" id={block.id} style={block.spaced ? undefined : { paddingTop: 0 }}>
       <div className="wrap">
         <div className="fl-c">
           <div className="eyb">{block.eyebrow}</div>

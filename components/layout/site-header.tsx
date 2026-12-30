@@ -16,7 +16,7 @@ type MenuKey = "sol" | "emp" | "pro" | "res";
 
 const megaById: Record<
   MenuKey,
-  (props: { isCurrent: (href: string) => boolean }) => React.ReactElement
+  (props: { isCurrent: (href: string) => boolean; home?: boolean }) => React.ReactElement
 > = {
   sol: SolutionsMega,
   emp: EmployersMega,
@@ -225,7 +225,7 @@ export const SiteHeader = () => {
                   : "invisible -translate-y-3 scale-[0.985] opacity-0",
               )}
             >
-              <Panel key={String(on)} isCurrent={isCurrent} />
+              <Panel key={String(on)} isCurrent={isCurrent} home={pathname === "/"} />
             </div>
           );
         })}

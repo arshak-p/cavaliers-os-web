@@ -51,7 +51,7 @@ body:has(.auth-bg) {
   --e: cubic-bezier(0.77, 0, 0.18, 1);
   position: relative;
   width: min(1040px, 100%);
-  min-height: 640px;
+  min-height: 670px;
   border-radius: 34px;
   background: #fff;
   overflow: hidden;

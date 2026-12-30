@@ -1,3 +1,4 @@
+import { boardsApi } from "@/lib/api/endpoints/boards";
 import { internshipsApi } from "@/lib/api/endpoints/internships";
 import { talentApi } from "@/lib/api/endpoints/talent";
 import type { DirectoryItem, DirectorySpec } from "@/types/directory";
@@ -31,5 +32,6 @@ async function loadItems(source: DirectorySpec["source"]): Promise<DirectoryItem
 // Server wrapper: reads records through the service and hands them to the interactive list
 export const DirectoryBlock = async ({ spec }: { spec: DirectorySpec }) => {
   const items = await loadItems(spec.source);
-  return <Directory spec={spec} items={items} />;
+  const jobs = spec.source === "internships" ? [] : await boardsApi.listFinderJobs();
+  return <Directory spec={spec} items={items} jobs={jobs} />;
 };

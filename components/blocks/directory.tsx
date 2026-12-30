@@ -1,17 +1,19 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { MatchDialog } from "@/components/boards/talent-finder";
 import { Avatar } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { ArrowUpRight } from "@/components/ui/icon";
 import { Modal } from "@/components/ui/modal";
 import { useToast } from "@/components/ui/toast";
 import { cn } from "@/lib/utils";
-import type { DirectoryItem, DirectorySpec } from "@/types/directory";
+import type { FinderJob, FinderTalent } from "@/types/board";
+import type { DirectoryItem, DirectorySpec, TalentProfile } from "@/types/directory";
 import { SelectMenu } from "@/components/ui/select-menu";
 
 const pillClass =
-  "border-line text-green cursor-pointer rounded-full border bg-white px-[18px] py-2.5 text-[14.5px] font-medium pill-fill";
+  "border-line text-green cursor-pointer rounded-[20px] border-[1.5px] bg-transparent px-4 py-[9px] text-sm leading-[1.2] font-medium pill-fill";
 
 function Tags({ tags }: { tags: string[] }) {
   return (
@@ -28,10 +30,35 @@ function Tags({ tags }: { tags: string[] }) {
   );
 }
 
-function Card({ item, onOpen }: { item: DirectoryItem; onOpen: () => void }) {
+// What the match dialog needs to score a profile against a job
+const toFinderTalent = (t: TalentProfile): FinderTalent => ({
+  id: t.id,
+  name: t.name,
+  image: null,
+  role: t.role,
+  location: t.location,
+  skills: t.skills,
+  rate: Number(t.rate.replace(/\D/g, "")),
+  rating: 0,
+  jobsDone: 0,
+  available: /now/i.test(t.availability),
+  vetted: true,
+  level: t.level,
+  bio: t.bio,
+});
+
+function Card({
+  item,
+  onOpen,
+  onMatch,
+}: {
+  item: DirectoryItem;
+  onOpen: () => void;
+  onMatch: () => void;
+}) {
   const { talent: t, internship: i } = item;
   return (
-    <article className="border-line flex flex-col gap-3.5 rounded-[22px] border bg-white p-6">
+    <article className="card-rail border-line flex flex-col gap-3.5 rounded-3xl border bg-white p-6">
       {t && (
         <>
           <div className="flex items-center gap-3.5">
@@ -50,15 +77,20 @@ function Card({ item, onOpen }: { item: DirectoryItem; onOpen: () => void }) {
             </span>
             <span>{t.engagement}</span>
           </div>
-          <Button variant="outline" size="sm" onClick={onOpen} className="justify-between">
-            View profile
-          </Button>
+          <div className="ft-acts">
+            <button type="button" className="ft-b1" onClick={onOpen}>
+              View profile
+            </button>
+            <button type="button" className="ft-b2" onClick={onMatch}>
+              Match to a job
+            </button>
+          </div>
         </>
       )}
       {i && (
         <>
           <div className="flex items-center justify-between">
-            <span className="bg-cream text-green rounded-full px-3 py-1 text-xs font-semibold">
+            <span className="bg-cream text-green rounded-full px-3 py-[5px] text-[13px] font-semibold">
               {i.category}
             </span>
             <span className="text-muted text-[13px]">{i.duration}</span>
@@ -128,7 +160,7 @@ function Detail({
   if (!i) return null;
   return (
     <div>
-      <span className="bg-cream text-green rounded-full px-3 py-1 text-xs font-semibold">
+      <span className="bg-cream text-green rounded-full px-3 py-[5px] text-[13px] font-semibold">
         {i.category}
       </span>
       <h2 className="text-green mt-3.5 mb-0 text-2xl font-semibold">{i.title}</h2>
@@ -158,8 +190,17 @@ function Detail({
 }
 
 // Searchable, filterable list with a detail dialog
-export const Directory = ({ spec, items }: { spec: DirectorySpec; items: DirectoryItem[] }) => {
+export const Directory = ({
+  spec,
+  items,
+  jobs,
+}: {
+  spec: DirectorySpec;
+  items: DirectoryItem[];
+  jobs: FinderJob[];
+}) => {
   const { toast } = useToast();
+  const [match, setMatch] = useState<FinderTalent | null>(null);
   const [query, setQuery] = useState("");
   const [pill, setPill] = useState("");
   const [selects, setSelects] = useState<Record<string, string>>({});
@@ -176,8 +217,8 @@ export const Directory = ({ spec, items }: { spec: DirectorySpec; items: Directo
 
   return (
     <div>
-      <div className="mb-5 flex flex-wrap gap-3">
-        <label className="border-line flex min-w-[260px] flex-1 items-center gap-2.5 rounded-full border bg-white px-5 py-3">
+      <div className="mb-7 flex flex-wrap gap-3">
+        <label className="border-line focus-within:border-green flex h-14 min-w-[240px] flex-1 items-center gap-3 rounded-full border-[1.5px] bg-white px-5">
           <span className="sr-only">Search</span>
           <input
             type="search"
@@ -204,7 +245,7 @@ export const Directory = ({ spec, items }: { spec: DirectorySpec; items: Directo
           </SelectMenu>
         ))}
       </div>
-      <div className="mb-5 flex flex-wrap gap-2.5" role="group" aria-label="Category">
+      <div className="mb-6 flex flex-wrap gap-2" role="group" aria-label="Category">
         {spec.pills.map((p) => {
           const value = p === "All" ? "" : p;
           const on = pill === value;
@@ -214,14 +255,14 @@ export const Directory = ({ spec, items }: { spec: DirectorySpec; items: Directo
               type="button"
               aria-pressed={on}
               onClick={() => setPill(value)}
-              className={cn(pillClass, on && "bg-green border-green text-cream")}
+              className={cn(pillClass, on && "bg-green border-green text-white after:hidden")}
             >
               {p}
             </button>
           );
         })}
       </div>
-      <p className="text-muted mb-6" aria-live="polite">
+      <p className="text-muted mb-[18px] text-[15px]" aria-live="polite">
         <b className="text-green">{shown.length}</b> {spec.count}
       </p>
       {shown.length ? (
@@ -230,7 +271,12 @@ export const Directory = ({ spec, items }: { spec: DirectorySpec; items: Directo
           className="tcards-in grid gap-5 sm:grid-cols-2 lg:grid-cols-3"
         >
           {shown.map((it) => (
-            <Card key={it.id} item={it} onOpen={() => setOpen(it)} />
+            <Card
+              key={it.id}
+              item={it}
+              onOpen={() => setOpen(it)}
+              onMatch={() => it.talent && setMatch(toFinderTalent(it.talent))}
+            />
           ))}
         </div>
       ) : (
@@ -238,6 +284,18 @@ export const Directory = ({ spec, items }: { spec: DirectorySpec; items: Directo
           {spec.empty}
         </p>
       )}
+      <div data-board>
+        <Modal
+          open={match !== null}
+          onOpenChange={(o) => !o && setMatch(null)}
+          title={match?.name ?? "Freelancer"}
+          hideTitle
+        >
+          {match && (
+            <MatchDialog talent={match} jobs={jobs} preset={null} onClose={() => setMatch(null)} />
+          )}
+        </Modal>
+      </div>
       <Modal
         open={open !== null}
         onOpenChange={(o) => !o && setOpen(null)}

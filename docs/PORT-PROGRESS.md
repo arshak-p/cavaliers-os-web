@@ -163,3 +163,17 @@ Home and /hr phone scores, and their accessibility, were re-run after the last c
 | verification                             | 2/5 off: §2 -87, §3 -10                                                      | 2/5 off: §2 -87, §3 -10                                                                                                                                                                                                           | 1/5 off: §2 -132                                                                                                                                                                                                                               |
 | what-is-cavaliers-os                     | matches                                                                      | matches                                                                                                                                                                                                                           | 1/6 off: §3 +27                                                                                                                                                                                                                                |
 | why-join                                 | 1/7 off: §2 -86                                                              | 1/7 off: §2 -109                                                                                                                                                                                                                  | 2/7 off: §2 -132, §4 +26                                                                                                                                                                                                                       |
+
+## Fix round 4 (audit, desktop, tablet, phone)
+
+Done: footer full stops, CTA size, form points, optional labels, option card buttons and price boxes, HR chips, section labels, filter pills, tray tabs, hover and magnet effects, page-by-page layout fixes, green ground behind two-card grids (as the design computes it), missing footnotes, links, buttons and payroll figures.
+
+Not done: photo restore (the photos were replaced on purpose).
+
+Differences kept:
+
+- The home page menu in the design has older wording than every other page; the site uses one menu.
+- `63+` and `NaN+` appear only in the design while its counters run.
+- Phone: the five-node diagram is one column, as the design computes it.
+
+Checks: lint, typecheck, 352 unit tests, 34 browser tests, build all pass.

@@ -90,6 +90,9 @@ export const Stats = ({ block }: { block: StatsBlock }) => {
           </div>
         ))}
       </Reveal>
+      {block.footnote && (
+        <p className="mt-[22px] mb-0 text-[13px] text-[#A9BBA4]">{block.footnote}</p>
+      )}
     </>
   );
 };
@@ -97,7 +100,16 @@ export const Stats = ({ block }: { block: StatsBlock }) => {
 export const DataTable = ({ block }: { block: TableBlock }) => {
   return (
     <>
-      <BlockHead header={block} tone={block.tone} className="mb-14" withActions />
+      {block.compact ? (
+        <BlockHead
+          stacked
+          header={block}
+          tone={block.tone}
+          className="mb-[30px] max-w-[760px] [&_p]:mt-3"
+        />
+      ) : (
+        <BlockHead header={block} tone={block.tone} className="mb-14" withActions />
+      )}
       <Reveal className="border-line overflow-x-auto rounded-3xl border bg-white">
         <table className="w-full border-collapse text-[15px]">
           <thead>
@@ -201,8 +213,26 @@ export const Pipeline = ({ block }: { block: PipelineBlock }) => {
 };
 
 export const Note = ({ block }: { block: NoteData }) => {
+  // a small italic line under the cards instead of the yellow box
+  if (block.plain) {
+    return (
+      <p
+        className={cn(
+          "text-muted mt-6 mb-0 w-full text-[13.5px] italic",
+          block.plain === "center" && "text-center",
+        )}
+      >
+        {block.text}
+      </p>
+    );
+  }
   return (
-    <div className="mx-auto mt-[30px] w-[min(var(--w),calc(100%-48px))]">
+    <div
+      className={cn(
+        "mx-auto mt-[30px]",
+        block.inside ? "w-full" : "w-[min(var(--w),calc(100%-48px))]",
+      )}
+    >
       <p className="border-yellow/40 bg-yellow/12 m-0 flex items-start gap-2.5 rounded-2xl border px-5 py-4 text-[14.5px] leading-[1.55] text-[#4a4a2a]">
         {block.text}
       </p>

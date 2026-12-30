@@ -76,7 +76,7 @@
   --text-big: clamp(38px, 4.4vw, 64px);
   --text-big--line-height: 1.04;
   --text-big--letter-spacing: -0.035em;
-  --text-cta: clamp(38px, 5vw, 72px);
+  --text-cta: clamp(40px, 5.2vw, 72px);
   --text-cta--line-height: 1.02;
   --text-cta--letter-spacing: -0.04em;
   --text-eyebrow: 12.5px;

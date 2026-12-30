@@ -92,6 +92,7 @@
   font-weight: 600;
   transition:
     transform 0.35s var(--ease),
+    translate 0.35s var(--ease),
     box-shadow 0.35s;
 }
 .btn::before {
@@ -833,4 +834,78 @@ main {
     transform 0.3s,
     box-shadow 0.3s;
   will-change: transform;
+}
+
+/* log in button: a gold light passes across it */
+.go-shine::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    transparent 30%,
+    rgba(237, 172, 38, 0.45) 50%,
+    transparent 70%
+  );
+  transform: translateX(-100%);
+  transition: transform 0.8s;
+}
+.go-shine:hover::before {
+  transform: translateX(100%);
+}
+.go-shine > * {
+  position: relative;
+}
+
+/* the design's green card on a light section */
+.card-dk {
+  background: #0b5224;
+  border-color: transparent;
+}
+.card-dk h3,
+.card-dk h3 ~ p:first-of-type {
+  color: #f8f5e9;
+}
+.card-dk p,
+.card-dk ul li {
+  color: #c9d6c3;
+}
+.card-dk ul li {
+  color: #e4ebdf;
+}
+.card-dk > div:first-of-type,
+.card-dk > div:first-of-type * {
+  color: #edac26;
+}
+.card-dk ul svg {
+  color: #55834c;
+}
+
+/* directory cards: a gold rail grows down the side and the name steps in */
+.card-rail {
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.35s;
+}
+.card-rail::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 4px;
+  background: #edac26;
+  transform: scaleY(0);
+  transform-origin: 50% 0;
+  transition: transform 0.5s cubic-bezier(0.65, 0, 0.35, 1);
+}
+.card-rail:hover {
+  border-color: #b9c7b2;
+}
+.card-rail:hover::before {
+  transform: scaleY(1);
+}
+.card-rail h3 {
+  transition: transform 0.5s cubic-bezier(0.65, 0, 0.35, 1);
+}
+.card-rail:hover h3 {
+  transform: translateX(6px);
 }

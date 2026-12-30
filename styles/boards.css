@@ -3984,7 +3984,6 @@ body.jb-stuck #nav {
 }
 .jb-col:hover {
   border-color: #0b5224;
-  transform: translateY(-2px);
 }
 .jb-col b {
   display: block;
@@ -5191,4 +5190,9 @@ section.ft [hidden] {
   main b {
     overflow-wrap: anywhere;
   }
+}
+
+/* the glass card rule above would otherwise swallow this hover */
+section.ft .ft-c .ft-b1:hover {
+  background: #f4f1e4;
 }

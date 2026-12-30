@@ -110,7 +110,7 @@ export default function ComponentsPage() {
 
       <Block title="Forms">
         <div className="grid max-w-[640px] gap-5">
-          <Field label="Work email" required hint="We never share it">
+          <Field label="Work email" hint="We never share it">
             <Input type="email" placeholder="you@company.com" />
           </Field>
           <Field label="Email with error" error="Enter a valid email address">

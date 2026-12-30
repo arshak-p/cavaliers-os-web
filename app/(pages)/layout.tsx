@@ -1,4 +1,5 @@
 import { BackToTop } from "@/components/animations/back-to-top";
+import { BalanceGrids } from "@/components/animations/balance-grids";
 import { CardTilt } from "@/components/animations/card-tilt";
 import { PageLoader } from "@/components/animations/page-loader";
 import { PageVeil } from "@/components/animations/page-veil";
@@ -18,6 +19,7 @@ export default function MarketingLayout({ children }: { children: React.ReactNod
       <ScrollProgress />
       <SmoothScroll />
       <CardTilt />
+      <BalanceGrids />
       <PageVeil />
       <ScrollEffects />
       <a

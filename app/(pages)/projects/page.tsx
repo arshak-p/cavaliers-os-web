@@ -200,6 +200,20 @@ export default async function ProjectsPage() {
           <Reveal stagger className="ip-live">
             {live.items.map((i) => (
               <div key={i.num} className="ip-lv4">
+                <span>
+                  <svg
+                    width="22"
+                    height="22"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="#0B5224"
+                    strokeWidth="1.9"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                    dangerouslySetInnerHTML={{ __html: i.icon }}
+                  />
+                </span>
                 <em>{i.num}</em>
                 <b>{i.title}</b>
                 <p>{i.body}</p>

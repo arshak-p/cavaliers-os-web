@@ -134,8 +134,8 @@ export const InquiryForm = ({ spec, page }: { spec: FormSpec; page: string }) =>
               <Field
                 key={f.name}
                 className="mb-4"
-                label={f.label + (f.optional ? " (optional)" : "")}
-                required={f.required && !f.optional}
+                label={f.label}
+                optional={f.optional}
                 error={errors[f.name]}
               >
                 <Control

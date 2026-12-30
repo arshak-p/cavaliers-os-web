@@ -19,9 +19,20 @@ export interface TextLink {
 export type Tone = "white" | "cream" | "green";
 
 // Optional heading group shared by most blocks
+export interface AfterContent {
+  note?: string;
+  // the note sits centred under price cards
+  center?: boolean;
+  links?: { label: string; href: string; start?: boolean }[];
+  action?: Action;
+}
+
 export interface BlockHeader {
+  footer?: AfterContent;
   // widest a centred heading may run, when it differs from 860px
   titleWidth?: number;
+  // the intro under the title, where the design makes it wider than usual
+  leadWidth?: number;
   // where the design sets its own space above or below a section
   pad?: { top?: 0 | 110; bottom?: 64 };
   // keeps the full top padding where the design has an anchor between two sections
@@ -43,6 +54,8 @@ export interface HeroFloat {
   bottom?: string;
   label?: string;
   value?: string;
+  // smaller line under the value
+  sub?: string;
   progress?: number;
   ring?: number;
   rows?: { title: string; sub: string; score: string }[];
@@ -62,6 +75,8 @@ export interface HeroBlock {
   floats?: HeroFloat[];
   strip?: string[];
   stats?: { value: string; label: string }[];
+  // stats drawn as boxes
+  statCards?: boolean;
   // Product preview shown beside the headline on workforce pages
   mock?: MockApp;
 }
@@ -72,6 +87,8 @@ export interface MarqueeBlock {
 }
 
 export interface CardItem {
+  // the "Pricing" box above the button
+  meta?: { label: string; value: string };
   // Key into the page icon set
   icon?: string;
   num?: string;
@@ -83,6 +100,8 @@ export interface CardItem {
   price?: { amount: string; yearly?: string; note: string };
   tag?: string;
   featured?: boolean;
+  // green card on a light section
+  dark?: boolean;
   // Small role tags under the title
   chips?: string[];
   // Cream card instead of white
@@ -98,6 +117,9 @@ export interface CardItem {
 }
 
 export interface CardsBlock extends BlockHeader {
+  // a pair of cards held to the middle of the page
+  narrow?: boolean;
+  backdrop?: boolean;
   type: "cards";
   tone: Tone;
   columns: 2 | 3 | 4;
@@ -108,6 +130,8 @@ export interface CardsBlock extends BlockHeader {
 }
 
 export interface StepsBlock extends BlockHeader {
+  // set when the steps wrap into rows, which drops the joining line
+  columns?: number;
   type: "steps";
   tone: Tone;
   steps: { num: string; title: string; text: string }[];
@@ -148,6 +172,8 @@ export interface SplitBlock extends BlockHeader {
   image?: string;
   // ticked lines under the intro text
   points?: string[];
+  // icon, title and a line of text, shown under the intro beside a form
+  details?: { icon: string; title: string; text: string }[];
   side?: SplitSide;
 }
 
@@ -169,6 +195,7 @@ export interface StatementBlock extends BlockHeader {
 }
 
 export interface StatsBlock extends BlockHeader {
+  footnote?: string;
   type: "stats";
   tone: Tone;
   items: { value: string; label: string; text: string }[];
@@ -177,6 +204,8 @@ export interface StatsBlock extends BlockHeader {
 export interface TableBlock extends BlockHeader {
   type: "table";
   tone: Tone;
+  // the narrower heading used on the AI pricing pages
+  compact?: boolean;
   head: string[];
   rows: string[][];
 }
@@ -344,11 +373,18 @@ export interface TalentShowcaseBlock extends BlockHeader {
   type: "talentShowcase";
   tone: Tone;
   // Profiles come from the talent service by id; the rest is shown only on this block
-  people: { id: string; timezone: string; verifications: string[]; links: string[] }[];
+  people: {
+    id: string;
+    icon?: string;
+    timezone: string;
+    verifications: string[];
+    links: string[];
+  }[];
   footnote?: string;
 }
 
 export interface SpotlightBlock extends BlockHeader {
+  chips?: string[];
   type: "spotlight";
   tone: Tone;
   features: { icon: string; title: string; text: string }[];
@@ -360,6 +396,8 @@ export interface SpotlightBlock extends BlockHeader {
 }
 
 export interface ProductTabsBlock extends BlockHeader {
+  // panels sit straight on the section, with no white card
+  bare?: boolean;
   type: "productTabs";
   id?: string;
   tone: Tone;
@@ -427,6 +465,7 @@ export interface TiersBlock extends BlockHeader {
       selected: string;
       suffix: string;
       action: Action;
+      note?: string;
     };
   }[];
   note: string;
@@ -435,6 +474,10 @@ export interface TiersBlock extends BlockHeader {
 export interface NoteBlock {
   type: "note";
   text: string;
+  // sits at the foot of the section above, on its background
+  inside?: boolean;
+  // plain italic line with no box
+  plain?: "left" | "center";
 }
 
 // One element in a stored layout tree
@@ -460,6 +503,8 @@ export interface LayoutBlock {
 
 // The searchable freelance project board with its For You, All Jobs and Saved Jobs tabs
 export interface FreelanceBoardBlock {
+  // keeps the top space the design has here
+  spaced?: boolean;
   type: "freelanceBoard";
   id?: string;
   eyebrow: string;

@@ -5,6 +5,9 @@ import { ArrowUpRight, Icon } from "@/components/ui/icon";
 import { cn } from "@/lib/utils";
 import {
   employersMenu,
+  homeEmployersMenu,
+  homeProfessionalsMenu,
+  homeSolutionsMenu,
   professionalsMenu,
   resourcesMenu,
   solutionsMenu,
@@ -28,8 +31,18 @@ function IconTile({ name, className }: { name: string; className?: string }) {
   );
 }
 
-export const SolutionsMega = ({ isCurrent }: { isCurrent: (href: string) => boolean }) => {
-  const { columns, footer } = solutionsMenu;
+interface MegaProps {
+  isCurrent: (href: string) => boolean;
+  // Home page wording
+  home?: boolean;
+}
+
+function PanelHeading({ text }: { text: string }) {
+  return <div className="text-muted col-span-full mb-1.5 px-[15px] text-[13px]">{text}</div>;
+}
+
+export const SolutionsMega = ({ isCurrent, home }: MegaProps) => {
+  const { columns, footer } = home ? homeSolutionsMenu : solutionsMenu;
   return (
     <>
       <div className="mega-in grid grid-cols-6 gap-1.5">
@@ -118,24 +131,28 @@ function ItemLink({ item, current }: { item: MegaItem; current: boolean }) {
   );
 }
 
-export const EmployersMega = ({ isCurrent }: { isCurrent: (href: string) => boolean }) => {
+export const EmployersMega = ({ isCurrent, home }: MegaProps) => {
+  const menu = home ? homeEmployersMenu : employersMenu;
   return (
     <div className="mega-in flex gap-[18px]">
       <div className="grid flex-1 grid-cols-2 content-start p-1.5">
-        {employersMenu.items.map((it) => (
+        {home && <PanelHeading text={homeEmployersMenu.heading} />}
+        {menu.items.map((it) => (
           <ItemLink key={it.href} item={it} current={isCurrent(it.href)} />
         ))}
       </div>
-      <Promo promo={employersMenu.promo} />
+      <Promo promo={menu.promo} />
     </div>
   );
 };
 
-export const ProfessionalsMega = ({ isCurrent }: { isCurrent: (href: string) => boolean }) => {
+export const ProfessionalsMega = ({ isCurrent, home }: MegaProps) => {
+  const menu = home ? homeProfessionalsMenu : professionalsMenu;
   return (
     <div className="mega-in flex gap-[18px]">
       <div className="grid flex-1 grid-cols-4 gap-4 p-3.5">
-        {professionalsMenu.groups.map((g) => (
+        {home && <PanelHeading text={homeProfessionalsMenu.heading} />}
+        {menu.groups.map((g) => (
           <div key={g.title} className="group">
             <div className="text-green mb-3 flex items-center gap-2.5 text-[15px] font-semibold">
               <IconTile name={g.icon} className="size-9" />
@@ -158,12 +175,12 @@ export const ProfessionalsMega = ({ isCurrent }: { isCurrent: (href: string) => 
           </div>
         ))}
       </div>
-      <Promo promo={professionalsMenu.promo} />
+      <Promo promo={menu.promo} />
     </div>
   );
 };
 
-export const ResourcesMega = ({ isCurrent }: { isCurrent: (href: string) => boolean }) => {
+export const ResourcesMega = ({ isCurrent }: MegaProps) => {
   return (
     <div className="mega-in grid grid-cols-4 p-1.5">
       {resourcesMenu.items.map((it) => (

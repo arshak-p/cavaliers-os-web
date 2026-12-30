@@ -136,8 +136,14 @@ export const MockWidgetView = ({ w }: { w: MockWidget }) => {
               <div className="mock-rt">
                 <b>{r.title}</b>
                 <small>{r.sub}</small>
+                {r.progress !== undefined && (
+                  <div className="mock-track mock-track-sm">
+                    <i style={{ width: `${r.progress}%` }} />
+                  </div>
+                )}
               </div>
               {r.pill && <Pill p={r.pill} />}
+              {r.amount && <b className="mock-amt">{r.amount}</b>}
             </div>
           ))}
         </div>
@@ -364,6 +370,17 @@ export const MockWidgetView = ({ w }: { w: MockWidget }) => {
             <small>{w.get.label}</small>
             <b>{w.get.value}</b>
           </div>
+          {w.lines && (
+            <div className="mock-lines">
+              {w.lines.map((l) => (
+                <div key={l.label} className="mock-ln">
+                  <span>{l.label}</span>
+                  <b>{l.value}</b>
+                </div>
+              ))}
+            </div>
+          )}
+          {w.note && <small>{w.note}</small>}
         </div>
       );
     case "progress":

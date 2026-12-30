@@ -35,8 +35,8 @@ async function findProject(slug: string): Promise<Project | null> {
 }
 
 // Other projects in the same area, for the "More... projects" row
-async function listRelatedProjects(project: Project, limit = 3): Promise<Project[]> {
-  return projects.filter((p) => p.area === project.area && p.slug !== project.slug).slice(0, limit);
+async function listRelatedProjects(project: Project): Promise<Project[]> {
+  return project.related.flatMap((slug) => projects.filter((p) => p.slug === slug));
 }
 
 function getProjectSlugs(): string[] {

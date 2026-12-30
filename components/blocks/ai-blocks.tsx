@@ -1,5 +1,6 @@
 "use client";
 
+import { AfterBlock } from "./after-block";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
@@ -29,8 +30,9 @@ export const ToolGrid = ({ block }: { block: ToolGridBlock }) => {
           >
             <PageIcon
               name={t.icon}
-              size={22}
-              className="text-sage group-hover:text-yellow flex-none"
+              size={15}
+              strokeWidth={2.6}
+              className="text-green group-hover:text-yellow flex-none"
             />
             <span>{t.label}</span>
           </li>
@@ -179,7 +181,12 @@ export const AiPicker = ({ block }: { block: AiPickerBlock }) => {
 
   return (
     <>
-      <BlockHead stacked header={block} tone={block.tone} className="mb-10" />
+      <BlockHead
+        stacked
+        header={block}
+        tone={block.tone}
+        className="mb-[30px] max-w-[760px] [&_p]:mt-3"
+      />
       <div className="grid gap-3.5 min-[1001px]:grid-cols-3">
         {block.picks.map((p) => {
           const on = p.id === active;
@@ -217,6 +224,7 @@ export const AiPicker = ({ block }: { block: AiPickerBlock }) => {
       {current?.plans && (
         <div id="plans" className="mt-14">
           <AiPlans block={current.plans} />
+          {current.plans.footer && <AfterBlock after={current.plans.footer} />}
         </div>
       )}
     </>
@@ -229,7 +237,12 @@ export const AiTabs = ({ block }: { block: AiTabsBlock }) => {
   const tab = block.tabs.find((t) => t.id === active);
   return (
     <>
-      <BlockHead stacked header={block} tone={block.tone} className="mb-8" />
+      <BlockHead
+        stacked
+        header={block}
+        tone={block.tone}
+        className="mb-[30px] max-w-[760px] [&_p]:mt-3"
+      />
       <div role="tablist" className="mb-8 flex flex-wrap gap-2">
         {block.tabs.map((t) => (
           <button
@@ -252,7 +265,7 @@ export const AiTabs = ({ block }: { block: AiTabsBlock }) => {
       {tab && (
         <div role="tabpanel" className="border-line rounded-[26px] border bg-white p-7">
           <div className="mb-5 flex items-center justify-between">
-            <b className="text-green text-[20px] font-semibold">{tab.title}</b>
+            <b className="text-green text-[19px] font-semibold">{tab.title}</b>
             <span className="text-sage text-sm font-semibold">{tab.count}</span>
           </div>
           <div className="grid gap-x-6 gap-y-3 sm:grid-cols-2 lg:grid-cols-3">
@@ -273,12 +286,17 @@ export const AiTabs = ({ block }: { block: AiTabsBlock }) => {
 export const Allowances = ({ block }: { block: AllowancesBlock }) => {
   return (
     <>
-      <BlockHead stacked header={block} tone={block.tone} className="mb-10" />
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <BlockHead
+        stacked
+        header={block}
+        tone={block.tone}
+        className="mb-[30px] max-w-[760px] [&_p]:mt-3"
+      />
+      <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
         {block.items.map((it) => (
-          <div key={it.num} className="border-line rounded-[22px] border bg-white p-6">
-            <span className="text-sage text-sm font-semibold">{it.num}</span>
-            <b className="text-green mt-2 block text-[18px] font-semibold">{it.title}</b>
+          <div key={it.num} className="border-line rounded-[22px] border bg-white p-[22px]">
+            <span className="text-[13px] font-semibold text-[#8a7a4a]">{it.num}</span>
+            <b className="text-green mt-2.5 block text-[17px] font-semibold">{it.title}</b>
             <p className="text-muted m-0 mt-2 text-[14.5px] leading-[1.55]">{it.text}</p>
           </div>
         ))}

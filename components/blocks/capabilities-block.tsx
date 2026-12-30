@@ -9,10 +9,16 @@ import { BlockHead, PageIcon } from "./shared";
 export const CapabilitiesBlock = ({ block }: { block: Data }) => {
   const [active, setActive] = useState(0);
   const tab = block.tabs[active];
+  // capabilities are numbered straight through every tab
+  const before = block.tabs.slice(0, active).reduce((n, t) => n + t.items.length, 0);
   return (
     <>
       <BlockHead header={block} tone={block.tone} className="mb-9" />
-      <div role="tablist" aria-label="Capability categories" className="mb-9 flex flex-wrap gap-2">
+      <div
+        role="tablist"
+        aria-label="Capability categories"
+        className="bg-cream border-line mb-9 inline-flex flex-wrap gap-1 rounded-[30px] border p-1.5"
+      >
         {block.tabs.map((t, i) => (
           <button
             key={t.label}
@@ -21,8 +27,8 @@ export const CapabilitiesBlock = ({ block }: { block: Data }) => {
             aria-selected={i === active}
             onClick={() => setActive(i)}
             className={cn(
-              "cursor-pointer rounded-full border px-[18px] py-2.5 text-[14.5px] font-medium transition-[background,color] duration-350",
-              i === active ? "bg-green border-green text-white" : "border-line text-green bg-white",
+              "cursor-pointer rounded-3xl px-5 py-3 text-[15px] whitespace-nowrap transition-[background,color] duration-350",
+              i === active ? "bg-green font-semibold text-white" : "text-green font-medium",
             )}
           >
             {t.label}
@@ -33,9 +39,9 @@ export const CapabilitiesBlock = ({ block }: { block: Data }) => {
         <div
           key={tab.label}
           role="tabpanel"
-          className="tpanel-in grid items-start gap-10 lg:grid-cols-[.8fr_1.2fr]"
+          className="tpanel-in grid items-start gap-10 min-[701px]:grid-cols-[.8fr_1.2fr]"
         >
-          <div className="bg-green text-cream rounded-[26px] p-8 lg:sticky lg:top-[120px]">
+          <div className="bg-green text-cream rounded-[26px] p-8 min-[701px]:sticky min-[701px]:top-[120px]">
             <PageIcon name={tab.icon} size={30} className="text-yellow" />
             <h3 className="mt-4 mb-0 text-[26px] font-semibold">{tab.title}</h3>
             <p className="mt-3 mb-0 leading-[1.6] text-[#C9D6C3]">{tab.text}</p>
@@ -48,7 +54,7 @@ export const CapabilitiesBlock = ({ block }: { block: Data }) => {
                 className="border-line text-green flex items-center gap-2.5 rounded-full border bg-white py-2 pr-4 pl-2 text-[14.5px]"
               >
                 <i className="bg-cream text-sage grid min-w-7 place-items-center rounded-full px-1.5 py-1 text-[11px] font-semibold not-italic">
-                  {String(i + 1).padStart(2, "0")}
+                  {String(before + i + 1).padStart(2, "0")}
                 </i>
                 {it}
               </li>

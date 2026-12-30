@@ -17,7 +17,14 @@ export type MockWidget =
   | { kind: "kpis"; items: { label: string; value: string; delta: string }[] }
   | {
       kind: "list";
-      rows: (MockAvatar & { title: string; sub: string; pill: MockPill | null })[];
+      rows: (MockAvatar & {
+        title: string;
+        sub: string;
+        pill: MockPill | null;
+        // figure at the end of the row, with a small bar when it is a share
+        amount?: string;
+        progress?: number;
+      })[];
     }
   | { kind: "stages"; steps: { label: string; state: "done" | "on" | "todo" }[] }
   | { kind: "lines"; rows: { label: string; value: string; total: boolean }[] }
@@ -74,6 +81,8 @@ export type MockWidget =
       rate: string;
       rateNote: string;
       get: { label: string; value: string };
+      lines?: { label: string; value: string }[];
+      note?: string;
     }
   | { kind: "progress"; label: string; percent: number; value: string }
   | ({ kind: "profile"; name: string; sub: string } & MockAvatar)

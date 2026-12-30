@@ -30,7 +30,14 @@ export const ProductTabs = ({ block }: { block: ProductTabsBlock }) => {
         </RadixTabs.List>
         {block.panes.map((p, i) => (
           <RadixTabs.Content key={p.tab} value={String(i)} className="outline-none">
-            <div className="wkin-40 border-line grid items-center gap-8 rounded-[32px] border bg-white p-6 min-[1001px]:grid-cols-[1fr_1.1fr] min-[1001px]:gap-10 min-[1001px]:p-10">
+            <div
+              className={cn(
+                "wkin-40 grid items-center gap-10",
+                block.bare
+                  ? "min-[1001px]:grid-cols-[.8fr_1.2fr]"
+                  : "border-line rounded-[32px] border bg-white p-6 min-[1001px]:grid-cols-[1fr_1.1fr] min-[1001px]:p-10",
+              )}
+            >
               <div className="min-w-0">
                 <div className="mb-2.5 text-[12.5px] font-semibold tracking-[0.12em] text-[#c88d14] uppercase">
                   {p.num}
@@ -254,6 +261,7 @@ function Packages({ tier }: { tier: Tier }) {
           >
             {builder.action.label}
           </Button>
+          {builder.note && <small className="text-muted text-[12px]">{builder.note}</small>}
         </div>
       )}
     </>
