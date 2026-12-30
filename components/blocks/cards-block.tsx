@@ -257,7 +257,7 @@ function BasicCard({
           className={cn(
             "m-0 mt-[18px] list-none p-0",
             // the design spaces the lists further apart on its numbered icon cards
-            card.kicker && card.icon && "grid gap-[9px]",
+            card.kicker && card.icon && "grid",
           )}
         >
           {card.list.map((li) => (

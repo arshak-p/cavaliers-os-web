@@ -51,9 +51,9 @@ export const CapabilitiesBlock = ({ block }: { block: Data }) => {
             {tab.items.map((it, i) => (
               <li
                 key={it}
-                className="border-line text-green flex items-center gap-2.5 rounded-full border bg-white py-2 pr-4 pl-2 text-[14.5px]"
+                className="border-line hover:border-green flex items-center gap-2.5 rounded-2xl border bg-white px-4 py-3 text-[14.5px] text-[#2e3b30] transition-colors"
               >
-                <i className="bg-cream text-sage grid min-w-7 place-items-center rounded-full px-1.5 py-1 text-[11px] font-semibold not-italic">
+                <i className="text-sage min-w-6 text-xs font-semibold not-italic">
                   {String(before + i + 1).padStart(2, "0")}
                 </i>
                 {it}

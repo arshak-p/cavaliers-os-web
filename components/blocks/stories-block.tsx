@@ -36,7 +36,7 @@ export const Stories = ({ block }: { block: Data }) => {
                   <dt className="text-green text-[34px] font-semibold tracking-[-0.03em]">
                     {st.value}
                   </dt>
-                  <dd className="text-muted m-0 text-[13.33px] leading-normal">{st.label}</dd>
+                  <dd className="text-muted m-0 text-[13.33px] leading-[normal]">{st.label}</dd>
                 </div>
               ))}
             </dl>

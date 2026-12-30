@@ -31,7 +31,6 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
             strokeLinecap="round"
             strokeLinejoin="round"
             aria-hidden="true"
-            className="rotate-180"
           >
             <path d="M7 17 17 7M8 7h9v9" />
           </svg>{" "}

@@ -117,9 +117,20 @@ export const Ecosystem = ({ block }: { block: EcosystemBlock }) => {
               </span>
               <b className="text-green block text-base">{n.title}</b>
               <p className="text-muted mt-[5px] mb-0 text-[13.5px] leading-[1.5]">{n.text}</p>
-              <span className="text-green absolute top-[22px] right-[22px]" aria-hidden="true">
-                →
-              </span>
+              <svg
+                width="14"
+                height="14"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="#0B5224"
+                strokeWidth="2.2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+                className="absolute top-[22px] right-[22px]"
+              >
+                <path d="M7 17 17 7M8 7h9v9" />
+              </svg>
             </Link>
           ))}
         </Reveal>

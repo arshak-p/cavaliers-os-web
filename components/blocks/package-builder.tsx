@@ -37,17 +37,19 @@ export const PackageBuilder = ({ block, slug }: { block: PackageBuilderBlock; sl
   }
 
   return (
-    <div className="bg-cream border-line grid grid-cols-1 gap-10 rounded-[32px] border p-5 *:min-w-0 sm:p-8 lg:grid-cols-[1.3fr_.7fr] lg:p-12">
+    <div className="grid grid-cols-1 items-start gap-10 *:min-w-0 min-[901px]:grid-cols-[1.4fr_1fr]">
       <div>
-        <p className="text-sage m-0 text-[12.5px] font-semibold tracking-[0.14em] uppercase">
+        <p className="text-sage before:bg-yellow m-0 mb-[18px] flex items-center gap-2.5 text-[12.5px] font-semibold tracking-[0.14em] uppercase before:h-0.5 before:w-[22px] before:rounded-full before:content-['']">
           {block.eyebrow}
         </p>
-        <h2 className="text-green text-title mt-3 mb-0">{block.title}</h2>
-        <p className="text-lead text-muted mt-4 mb-0 max-w-[600px]">{block.lead}</p>
+        <h2 className="text-green text-title m-0">{block.title}</h2>
+        <p className="text-lead text-muted mt-3 mb-0 max-w-[640px]">{block.lead}</p>
 
-        <fieldset className="m-0 mt-8 border-0 p-0">
-          <legend className="text-green mb-3 text-sm font-semibold">{block.typeLabel}</legend>
-          <div className="flex flex-wrap gap-2.5">
+        <fieldset className="m-0 mt-6 border-0 p-0">
+          <legend className="text-green mb-2.5 text-[13.5px] font-semibold">
+            {block.typeLabel}
+          </legend>
+          <div className="flex flex-wrap gap-2">
             {block.types.map((t) => (
               <button
                 key={t.label}
@@ -55,10 +57,10 @@ export const PackageBuilder = ({ block, slug }: { block: PackageBuilderBlock; sl
                 aria-pressed={type === t.label}
                 onClick={() => setType(t.label)}
                 className={cn(
-                  "cursor-pointer rounded-full border px-5 py-2.5 text-[15px] font-medium transition-colors",
+                  "cursor-pointer rounded-full border-[1.5px] px-[18px] py-[11px] text-[14.5px] font-semibold transition-colors",
                   type === t.label
                     ? "bg-green border-green text-white"
-                    : "border-line text-green bg-white",
+                    : "border-line bg-white text-[#2f3d31]",
                 )}
               >
                 {t.label}
@@ -67,8 +69,8 @@ export const PackageBuilder = ({ block, slug }: { block: PackageBuilderBlock; sl
           </div>
         </fieldset>
 
-        <div className="mt-7">
-          <label htmlFor="pkg-size" className="text-green mb-3 block text-sm font-semibold">
+        <div className="mt-6 max-w-[280px]">
+          <label htmlFor="pkg-size" className="text-green mb-2.5 block text-[13.5px] font-semibold">
             {block.sizeLabel}
           </label>
           <SelectMenu
@@ -83,17 +85,19 @@ export const PackageBuilder = ({ block, slug }: { block: PackageBuilderBlock; sl
           </SelectMenu>
         </div>
 
-        <fieldset className="m-0 mt-7 border-0 p-0">
-          <legend className="text-green mb-3 text-sm font-semibold">{block.solutionsLabel}</legend>
-          <div className="grid gap-2.5 sm:grid-cols-2">
+        <fieldset className="m-0 mt-6 border-0 p-0">
+          <legend className="text-green mb-2.5 text-[13.5px] font-semibold">
+            {block.solutionsLabel}
+          </legend>
+          <div className="grid gap-2 min-[561px]:grid-cols-2">
             {block.solutions.map((s) => {
               const on = picked.includes(s.label);
               return (
                 <label
                   key={s.label}
                   className={cn(
-                    "flex cursor-pointer items-center gap-3 rounded-2xl border bg-white px-4 py-3 text-[15px]",
-                    on ? "border-green text-green" : "border-line text-ink",
+                    "flex cursor-pointer items-center gap-2.5 rounded-[14px] border bg-white px-3.5 py-3 text-[14.5px] text-[#2f3d31]",
+                    on ? "border-green" : "border-line",
                   )}
                 >
                   <input
@@ -105,7 +109,7 @@ export const PackageBuilder = ({ block, slug }: { block: PackageBuilderBlock; sl
                   <span
                     aria-hidden="true"
                     className={cn(
-                      "grid size-5 flex-none place-items-center rounded-md border",
+                      "grid size-[22px] flex-none place-items-center rounded-[7px] border-[1.5px]",
                       on ? "bg-green border-green text-white" : "border-line",
                     )}
                   >
@@ -132,7 +136,7 @@ export const PackageBuilder = ({ block, slug }: { block: PackageBuilderBlock; sl
         </fieldset>
       </div>
 
-      <div className="bg-green text-cream h-fit rounded-[26px] p-7 lg:sticky lg:top-[120px]">
+      <div className="bg-green text-cream h-fit rounded-3xl p-[26px] min-[901px]:sticky min-[901px]:top-[110px]">
         <small className="text-yellow text-xs font-semibold tracking-[0.1em] uppercase">
           {block.summary.title}
         </small>

@@ -13,7 +13,7 @@ import type { DirectoryItem, DirectorySpec, TalentProfile } from "@/types/direct
 import { SelectMenu } from "@/components/ui/select-menu";
 
 const pillClass =
-  "border-line text-green cursor-pointer rounded-[20px] border-[1.5px] bg-transparent px-4 py-[9px] text-sm leading-[1.2] font-medium pill-fill";
+  "border-line text-green cursor-pointer rounded-[20px] border-[1.5px] bg-transparent px-4 py-[9px] min-h-[38px] text-sm leading-[1.2] font-medium pill-fill";
 
 function Tags({ tags }: { tags: string[] }) {
   return (
