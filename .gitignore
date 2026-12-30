@@ -44,3 +44,6 @@ playwright-report/
 
 # design comparison output
 /compare/
+
+# local copy of the design, not part of the site
+/reference/
