@@ -11,7 +11,6 @@ Where each effect lives. Timings follow the approved design.
 | Back to top button                                         | `components/animations/back-to-top.tsx`                                    |
 | Green curtain between pages                                | `components/animations/page-veil.tsx`                                      |
 | First visit loader                                         | `components/animations/page-loader.tsx`                                    |
-| Magnetic buttons                                           | `components/animations/magnetic.tsx`, `hooks/use-magnetic.ts`              |
 | Header hide on scroll, mega menus, page dim, mobile drawer | `components/layout/site-header.tsx`, `mega-menus.tsx`, `mobile-drawer.tsx` |
 | Toast and dialog                                           | `components/ui/toast.tsx`, `modal.tsx`                                     |
 | Footer wordmark letters                                    | `components/layout/footer-wordmark.tsx`                                    |
@@ -28,12 +27,11 @@ Where each effect lives. Timings follow the approved design.
 
 ## Hover and pointer
 
-| Effect                               | Where                                                           |
-| ------------------------------------ | --------------------------------------------------------------- |
-| Card tilt                            | `components/animations/card-tilt.tsx`, `lib/is-card.ts`         |
-| Card light                           | `components/animations/spotlight.tsx`, `hooks/use-spotlight.ts` |
-| Green rise on cards, chips and pills | `styles/effects.css`                                            |
-| Home hero light and floating cards   | `components/animations/scroll-effects.tsx`                      |
+| Effect                               | Where                                                   |
+| ------------------------------------ | ------------------------------------------------------- |
+| Card tilt                            | `components/animations/card-tilt.tsx`, `lib/is-card.ts` |
+| Green rise on cards, chips and pills | `styles/effects.css`                                    |
+| Home hero light and floating cards   | `components/animations/scroll-effects.tsx`              |
 
 ## Sections
 

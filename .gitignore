@@ -48,3 +48,8 @@ playwright-report/
 
 # local copy of the design, not part of the site
 /reference/
+
+# editors
+.vscode/
+.idea/
+*.swp
