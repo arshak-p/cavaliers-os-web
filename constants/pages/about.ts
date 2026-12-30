@@ -83,6 +83,7 @@ export const page: PageContent = {
     },
     {
       type: "cards",
+      headGap: true,
       backdrop: true,
       tone: "white",
       columns: 2,

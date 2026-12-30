@@ -136,7 +136,7 @@ export const ProjectDetail = ({ project }: { project: Project }) => {
         </Tabs.Root>
 
         <div className="instr">
-          <div className="bg-green text-yellow grid size-[52px] flex-none place-items-center rounded-full text-lg font-semibold">
+          <div className="text-cream grid size-[52px] flex-none place-items-center rounded-full bg-linear-135 from-[#0B5224] to-[#55834C] text-[17px] font-semibold">
             {project.instructor.initials}
           </div>
           <div>

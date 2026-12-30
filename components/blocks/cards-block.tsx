@@ -257,7 +257,7 @@ function BasicCard({
           className={cn(
             "m-0 mt-[18px] list-none p-0",
             // the design spaces the lists further apart on its numbered icon cards
-            card.kicker && card.icon && "grid",
+            card.kicker && card.icon && "grid gap-[9px]",
           )}
         >
           {card.list.map((li) => (
@@ -375,6 +375,8 @@ export const CardsBlock = ({ block }: { block: CardsData }) => {
   return (
     <>
       <BlockHead header={block} tone={block.tone} className="mb-14" withActions />
+      {/* the design keeps the room of an empty heading above these cards */}
+      {block.headGap && <div className="mb-14 max-[700px]:mb-10" />}
       {block.billing ? <BillingScope>{grid}</BillingScope> : grid}
     </>
   );

@@ -7,17 +7,24 @@ interface AvatarProps {
   src?: string;
   size?: number;
   className?: string;
+  // flat background in place of the green gradient
+  colour?: string;
 }
 
 // Round avatar: photo when available, otherwise the person's initials on green
-export const Avatar = ({ name, src, size = 40, className }: AvatarProps) => {
+export const Avatar = ({ name, src, size = 40, className, colour }: AvatarProps) => {
   return (
     <span
       className={cn(
-        "bg-green text-cream relative inline-flex shrink-0 items-center justify-center overflow-hidden rounded-full font-semibold",
+        "text-cream relative inline-flex shrink-0 items-center justify-center overflow-hidden rounded-full bg-linear-135 from-[#0B5224] to-[#55834C] font-semibold",
         className,
       )}
-      style={{ width: size, height: size, fontSize: size * 0.38 }}
+      style={{
+        width: size,
+        height: size,
+        fontSize: size * 0.33,
+        ...(colour && { background: colour }),
+      }}
       title={name}
     >
       {src ? (
@@ -26,39 +33,5 @@ export const Avatar = ({ name, src, size = 40, className }: AvatarProps) => {
         <span aria-label={name}>{initials(name)}</span>
       )}
     </span>
-  );
-};
-
-// Overlapping row of avatars with an optional "+N" overflow
-export const AvatarStack = ({
-  people,
-  size = 36,
-  max = 4,
-}: {
-  people: { name: string; src?: string }[];
-  size?: number;
-  max?: number;
-}) => {
-  const shown = people.slice(0, max);
-  const extra = people.length - shown.length;
-  return (
-    <div className="flex items-center" role="group" aria-label={`${people.length} people`}>
-      {shown.map((p, i) => (
-        <Avatar
-          key={p.name}
-          {...p}
-          size={size}
-          className={cn("border-2 border-white", i > 0 && "-ml-2.5")}
-        />
-      ))}
-      {extra > 0 && (
-        <span
-          className="bg-cream text-green -ml-2.5 inline-flex items-center justify-center rounded-full border-2 border-white text-xs font-semibold"
-          style={{ width: size, height: size }}
-        >
-          +{extra}
-        </span>
-      )}
-    </div>
   );
 };

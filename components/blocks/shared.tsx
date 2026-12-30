@@ -1,6 +1,4 @@
 import type { CSSProperties } from "react";
-import Link from "next/link";
-import type { ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 import { Eyebrow } from "@/components/ui/eyebrow";
 import { Heading } from "@/components/ui/heading";
@@ -109,7 +107,11 @@ export const BlockHead = ({
       {/* one column of the row: the label stays with its heading */}
       <div>
         {header.eyebrow && (
-          <Eyebrow className={dark ? "text-yellow" : undefined}>{header.eyebrow}</Eyebrow>
+          <Eyebrow
+            className={cn(as === "h2" && "flex", center && "justify-center", dark && "text-yellow")}
+          >
+            {header.eyebrow}
+          </Eyebrow>
         )}
         {header.title && (
           <Heading
@@ -140,16 +142,5 @@ export const BlockHead = ({
       ))}
       {withActions && header.actions && <Actions actions={header.actions} center={center} />}
     </div>
-  );
-};
-
-export const TextLinkArrow = ({ href, children }: { href: string; children: ReactNode }) => {
-  return (
-    <Link
-      href={href}
-      className="text-green border-yellow mt-[22px] inline-flex items-center gap-2 border-b-[1.5px] pb-[3px] text-[15px] font-semibold"
-    >
-      {children}
-    </Link>
   );
 };

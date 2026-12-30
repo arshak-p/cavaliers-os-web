@@ -149,12 +149,14 @@ export const Ecosystem = ({ block }: { block: EcosystemBlock }) => {
 // Heading with buttons in a rounded panel
 export const Band = ({ block }: { block: BandBlock }) => {
   return (
-    <Reveal className="border-line flex flex-col items-start justify-between gap-10 rounded-[32px] border bg-white px-6 py-10 md:flex-row md:items-center md:px-[50px] md:py-11">
+    <Reveal className="border-line flex flex-col items-start justify-between gap-10 rounded-[32px] border bg-white px-[50px] py-11 min-[1001px]:flex-row min-[1001px]:items-center">
       <div>
         <BlockHead stacked header={block} tone="white" />
         {block.note && <p className="text-muted mt-[18px] mb-0 text-[13px]">{block.note}</p>}
       </div>
-      {block.actions && <Actions actions={block.actions} className="mt-0 shrink-0" />}
+      {block.actions && (
+        <Actions actions={block.actions} className="mt-[34px] shrink-0 min-[1001px]:mt-0" />
+      )}
     </Reveal>
   );
 };
@@ -162,7 +164,7 @@ export const Band = ({ block }: { block: BandBlock }) => {
 // Mission statement with a picture
 export const Mission = ({ block }: { block: MissionBlock }) => {
   return (
-    <div className="grid items-center gap-10 min-[1001px]:grid-cols-[1.1fr_.9fr] min-[1001px]:gap-[60px]">
+    <div className="grid items-center gap-[60px] min-[1001px]:grid-cols-[1.1fr_.9fr] min-[1001px]:gap-[60px]">
       <div>
         {block.eyebrow && <Eyebrow>{block.eyebrow}</Eyebrow>}
         <Heading as="h2" lines={[block.title]} accent={false} tone="green" className="text-title" />
@@ -170,7 +172,7 @@ export const Mission = ({ block }: { block: MissionBlock }) => {
           {block.text}
         </p>
       </div>
-      <Reveal className="relative h-[320px] overflow-hidden rounded-[30px] sm:h-[420px]">
+      <Reveal className="relative h-[420px] overflow-hidden rounded-[30px]">
         <Image
           src={block.image}
           alt=""

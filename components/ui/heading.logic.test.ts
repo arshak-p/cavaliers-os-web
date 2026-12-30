@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { findFullStops, splitWords } from "./heading.logic";
+import { splitWords } from "./heading.logic";
 
 describe("splitWords", () => {
   it("separates words and spaces", () => {
@@ -28,14 +28,5 @@ describe("splitWords accent markers", () => {
       "team",
       "today",
     ]);
-  });
-});
-
-describe("findFullStops", () => {
-  it("flags lines that end with a full stop", () => {
-    expect(findFullStops(["Good heading", "Bad heading."])).toEqual(["Bad heading."]);
-  });
-  it("allows question marks and commas", () => {
-    expect(findFullStops(["What is it?", "One, two"])).toEqual([]);
   });
 });

@@ -1073,6 +1073,7 @@ export const page: PageContent = {
     {
       type: "table",
       compact: true,
+      note: "An AI use is one completed AI action, such as a match or a tailored résumé suggestion. Ordinary browsing, viewing a saved job or updating an application status never uses AI credits.",
       title: "Which features belong in each plan",
       lead: ["Every plan covers all seven categories. What changes is how much you can use."],
       tone: "white",
@@ -1228,7 +1229,6 @@ export const page: PageContent = {
           text: "No plan promises interviews, job offers or employment. We help you search, prepare and stay organised.",
         },
       ],
-      note: "An AI use is one completed AI action, such as a match or a tailored résumé suggestion. Ordinary browsing, viewing a saved job or updating an application status never uses AI credits.",
     },
     {
       type: "steps",

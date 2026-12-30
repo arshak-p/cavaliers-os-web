@@ -219,12 +219,8 @@
   color: #5b6b5d;
   font-size: 14.5px;
 }
-.aip-md .ft .aip-b {
-  margin: 0;
-}
 @media (max-width: 1000px) {
-  .aip-g,
-  .aip-pks {
+  .aip-g {
     grid-template-columns: minmax(0, 1fr);
   }
 }

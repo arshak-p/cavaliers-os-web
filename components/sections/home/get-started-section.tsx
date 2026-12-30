@@ -160,7 +160,7 @@ export const GetStartedSection = ({ content }: { content: FormContent }) => {
           <p className="text-muted m-0 mt-1.5 mb-5 text-[15px] leading-[19px]">{copy.sub}</p>
 
           <div className="home-fields grid gap-[17px] [&_label]:leading-[18px]">
-            <Field label="What do you need?" error={errors.need?.message}>
+            <Field label="What do you need? *" error={errors.need?.message}>
               <Select
                 placeholder={audience === "candidate" ? "Select what you need" : "Select a service"}
                 options={copy.options.map((o) => ({ value: o, label: o }))}
@@ -168,14 +168,14 @@ export const GetStartedSection = ({ content }: { content: FormContent }) => {
               />
             </Field>
             <div className="grid gap-3.5 sm:grid-cols-2">
-              <Field label="Full name" error={errors.name?.message}>
+              <Field label="Full name *" error={errors.name?.message}>
                 <Input
                   placeholder="Enter your full name"
                   autoComplete="name"
                   {...register("name")}
                 />
               </Field>
-              <Field label={copy.emailLabel} error={errors.email?.message}>
+              <Field label={`${copy.emailLabel} *`} error={errors.email?.message}>
                 <Input
                   type="email"
                   placeholder={copy.emailPlaceholder}
@@ -185,7 +185,7 @@ export const GetStartedSection = ({ content }: { content: FormContent }) => {
               </Field>
             </div>
             {audience === "employer" && (
-              <Field label="Company name" error={errors.company?.message}>
+              <Field label="Company name *" error={errors.company?.message}>
                 <Input
                   placeholder="Your company name"
                   autoComplete="organization"

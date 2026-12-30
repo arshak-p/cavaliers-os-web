@@ -745,10 +745,6 @@
   font-size: 17px;
   line-height: 1.6;
 }
-.ip-rel {
-  grid-template-columns: repeat(3, 1fr);
-  margin-top: 30px;
-}
 @media (max-width: 1150px) {
   .ip-cards {
     grid-template-columns: 1fr 1fr;
@@ -784,8 +780,7 @@
   .ip-live,
   .ip-steps,
   .ip-show,
-  .ip-lg,
-  .ip-rel {
+  .ip-lg {
     grid-template-columns: 1fr;
   }
   .ip-hc {

@@ -133,7 +133,9 @@ export const DataTable = ({ block }: { block: TableBlock }) => {
                     key={j}
                     className={cn(
                       "border-line border-b px-[18px] py-4 text-left last-of-type:border-b",
-                      j === 0 ? "font-medium text-[#2E3B30]" : "text-muted",
+                      j !== 0 && "text-muted",
+                      j === 0 &&
+                        (block.compact ? "text-green font-semibold" : "font-medium text-[#2E3B30]"),
                     )}
                   >
                     {c}
@@ -144,6 +146,9 @@ export const DataTable = ({ block }: { block: TableBlock }) => {
           </tbody>
         </table>
       </Reveal>
+      {block.note && (
+        <p className="text-muted mt-[18px] mb-0 text-[13.5px] leading-[1.55]">{block.note}</p>
+      )}
     </>
   );
 };
@@ -174,7 +179,7 @@ export const Jobs = ({ block }: { block: JobsBlock }) => {
                 ))}
               </div>
             </div>
-            <span className="btn btn-outline btn-sm" aria-hidden="true">
+            <span className="btn btn-outline btn-sm shrink-0" aria-hidden="true">
               Apply
               <span className="btn-i">
                 <ArrowUpRight className="text-white" />

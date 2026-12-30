@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { Button } from "@/components/ui/button";
 import { useToast } from "@/components/ui/toast";
 import { cn } from "@/lib/utils";
 import { leadsApi } from "@/lib/api/endpoints/leads";
@@ -39,7 +38,7 @@ export const PackageBuilder = ({ block, slug }: { block: PackageBuilderBlock; sl
   return (
     <div className="grid grid-cols-1 items-start gap-10 *:min-w-0 min-[901px]:grid-cols-[1.4fr_1fr]">
       <div>
-        <p className="text-sage before:bg-yellow m-0 mb-[18px] flex items-center gap-2.5 text-[12.5px] font-semibold tracking-[0.14em] uppercase before:h-0.5 before:w-[22px] before:rounded-full before:content-['']">
+        <p className="text-sage before:bg-yellow m-0 mt-[7px] mb-[18px] flex items-center gap-2.5 text-[12.5px] font-semibold tracking-[0.14em] uppercase before:h-0.5 before:w-[22px] before:rounded-full before:content-['']">
           {block.eyebrow}
         </p>
         <h2 className="text-green text-title m-0">{block.title}</h2>
@@ -140,26 +139,23 @@ export const PackageBuilder = ({ block, slug }: { block: PackageBuilderBlock; sl
         <small className="text-yellow text-xs font-semibold tracking-[0.1em] uppercase">
           {block.summary.title}
         </small>
-        <b className="mt-2 block text-[20px] font-semibold">
+        <b className="mt-2 block text-[22px] leading-[1.25]">
           {type} · {size} job seekers
         </b>
-        <span className="mt-1 block text-sm text-[#C9D6C3]" aria-live="polite">
+        <span className="mt-1.5 block text-sm text-[#C9D6C3]" aria-live="polite">
           {picked.length} solutions selected
         </span>
-        <ul className="m-0 mt-4 grid list-none gap-1.5 p-0 text-[14.5px]">
+        <ul className="m-0 mt-4 grid list-none gap-2 p-0 text-sm">
           {picked.map((p) => (
-            <li key={p}>{p}</li>
+            <li key={p} className="before:text-yellow before:mr-2 before:content-['✓']">
+              {p}
+            </li>
           ))}
         </ul>
-        <Button
-          variant="yellow"
-          className="mt-6 w-full justify-between"
-          onClick={request}
-          disabled={sending}
-        >
+        <button type="button" className="aip-b y" onClick={request} disabled={sending}>
           {block.summary.submit}
-        </Button>
-        <p className="mt-3 mb-0 text-[13px] text-[#C9D6C3]">{block.summary.note}</p>
+        </button>
+        <p className="mt-3 mb-0 text-[12.5px] text-[#C9D6C3]">{block.summary.note}</p>
       </div>
     </div>
   );

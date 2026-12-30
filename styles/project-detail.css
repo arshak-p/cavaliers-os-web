@@ -20,13 +20,6 @@
   border-radius: 22px;
   background: #fff;
 }
-.pcard > h3,
-.pcard > p,
-.pcard > .cchips,
-.pcard > .pc-foot {
-  margin-left: 12px;
-  margin-right: 12px;
-}
 .pd {
   padding: 150px 0 90px;
 }
@@ -87,6 +80,9 @@
   border-top: 1px solid #e4dfc9;
   border-bottom: 1px solid #e4dfc9;
   font-size: 14.5px;
+  color: #5b6b5d;
+}
+.pd-meta svg {
   color: #5b6b5d;
 }
 .pd-meta span {
@@ -356,7 +352,6 @@
     position: static;
   }
 }
-.wk-fi2 .ck,
 .wk-pt .ck {
   width: 26px;
   height: 26px;

@@ -13,7 +13,7 @@ export const CapabilitiesBlock = ({ block }: { block: Data }) => {
   const before = block.tabs.slice(0, active).reduce((n, t) => n + t.items.length, 0);
   return (
     <>
-      <BlockHead header={block} tone={block.tone} className="mb-9" />
+      <BlockHead header={block} tone={block.tone} className="mb-14" />
       <div
         role="tablist"
         aria-label="Capability categories"

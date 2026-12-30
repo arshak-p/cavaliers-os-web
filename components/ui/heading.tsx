@@ -1,6 +1,6 @@
 import { SplitReveal } from "@/components/animations/split-reveal";
 import { cn } from "@/lib/utils";
-import { splitWords, warnOnFullStop } from "./heading.logic";
+import { splitWords } from "./heading.logic";
 
 interface HeadingProps {
   as?: "h1" | "h2" | "h3";
@@ -29,7 +29,6 @@ export const Heading = ({
   reveal = "scroll",
   className,
 }: HeadingProps) => {
-  warnOnFullStop(lines);
   const heading = (
     <Tag
       className={cn(

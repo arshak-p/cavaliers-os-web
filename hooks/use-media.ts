@@ -27,8 +27,3 @@ export function usePrefersReducedMotion(): boolean {
 export function usePointerFine(): boolean {
   return useMediaQuery("(pointer: fine)", false);
 }
-
-// Convenience: scroll and reveal animations are allowed
-export function useCanAnimate(): boolean {
-  return !usePrefersReducedMotion();
-}

@@ -127,6 +127,7 @@ export interface CardsBlock extends BlockHeader {
   cards: CardItem[];
   // Show a monthly/yearly switch that changes the plan prices
   billing?: boolean;
+  headGap?: boolean;
 }
 
 export interface StepsBlock extends BlockHeader {
@@ -206,6 +207,8 @@ export interface TableBlock extends BlockHeader {
   tone: Tone;
   // the narrower heading used on the AI pricing pages
   compact?: boolean;
+  // small print under the table
+  note?: string;
   head: string[];
   rows: string[][];
 }

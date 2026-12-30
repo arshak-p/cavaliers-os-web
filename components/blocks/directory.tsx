@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import { MatchDialog } from "@/components/boards/talent-finder";
 import { Avatar } from "@/components/ui/avatar";
+import { avatarColour } from "@/lib/format";
 import { Button } from "@/components/ui/button";
 import { ArrowUpRight } from "@/components/ui/icon";
 import { Modal } from "@/components/ui/modal";
@@ -62,22 +63,46 @@ function Card({
       {t && (
         <>
           <div className="flex items-center gap-3.5">
-            <Avatar name={t.name} size={52} />
+            <Avatar name={t.name} size={58} colour={avatarColour(t.name)} />
             <div>
-              <h3 className="text-green m-0 text-[19px] font-semibold">{t.name}</h3>
-              <div className="text-muted text-sm">{t.role}</div>
-              <span className="text-sage text-[12.5px] font-semibold">Verified · {t.location}</span>
+              <h3 className="text-green m-0 text-lg font-semibold">{t.name}</h3>
+              <div className="text-muted mt-0.5 text-sm">{t.role}</div>
+              <span className="text-sage inline-flex items-center gap-1 text-xs font-semibold">
+                <svg
+                  width="14"
+                  height="14"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2.6"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M20 6 9 17l-5-5" />
+                </svg>
+                Verified · {t.location}
+              </span>
             </div>
           </div>
-          <Tags tags={t.skills} />
-          <p className="text-muted m-0 text-sm leading-[1.55]">{t.bio}</p>
-          <div className="text-muted mt-auto flex justify-between text-sm">
+          <div className="mt-0.5 flex flex-wrap gap-1.5">
+            {t.skills.map((s) => (
+              <span
+                key={s}
+                className="bg-cream text-green rounded-[10px] px-2.5 py-[5px] text-[12.5px]"
+              >
+                {s}
+              </span>
+            ))}
+          </div>
+          <p className="text-muted m-0 mt-0.5 text-sm leading-[1.55]">{t.bio}</p>
+          <div className="text-muted border-line mt-auto flex items-center justify-between border-t pt-3.5 text-sm">
             <span>
               <b className="text-green">{t.rate}</b> · {t.availability}
             </span>
             <span>{t.engagement}</span>
           </div>
-          <div className="ft-acts">
+          <div className="ft-acts mt-0!">
             <button type="button" className="ft-b1" onClick={onOpen}>
               View profile
             </button>
@@ -90,16 +115,27 @@ function Card({
       {i && (
         <>
           <div className="flex items-center justify-between">
-            <span className="bg-cream text-green rounded-full px-3 py-[5px] text-[13px] font-semibold">
+            <span className="text-green rounded-[10px] bg-[rgba(237,172,38,0.18)] px-2.5 py-[5px] text-[13px] font-semibold">
               {i.category}
             </span>
             <span className="text-muted text-[13px]">{i.duration}</span>
           </div>
-          <h3 className="text-green m-0 text-xl font-semibold">{i.title}</h3>
-          <div className="text-muted -mt-2 text-sm">{i.organisation}</div>
-          <p className="text-muted m-0 text-[14.5px] leading-[1.55]">{i.description}</p>
-          <Tags tags={i.tags} />
-          <div className="mt-auto flex items-center justify-between text-sm">
+          <h3 className="text-green m-0 mt-0.5 text-xl font-semibold">{i.title}</h3>
+          <div className="text-muted -mt-2.5 text-sm">{i.organisation}</div>
+          <p className="text-muted m-0 -mt-1 flex-1 text-[14.5px] leading-[1.55]">
+            {i.description}
+          </p>
+          <div className="mt-0.5 flex flex-wrap gap-1.5">
+            {i.tags.map((s) => (
+              <span
+                key={s}
+                className="bg-cream text-green rounded-[10px] px-2.5 py-[5px] text-[12.5px]"
+              >
+                {s}
+              </span>
+            ))}
+          </div>
+          <div className="border-line mt-0.5 flex items-center justify-between border-t pt-3.5 text-sm">
             <span className="text-muted">{i.fee}</span>
             <button
               type="button"
@@ -220,6 +256,20 @@ export const Directory = ({
       <div className="mb-7 flex flex-wrap gap-3">
         <label className="border-line focus-within:border-green flex h-14 min-w-[240px] flex-1 items-center gap-3 rounded-full border-[1.5px] bg-white px-5">
           <span className="sr-only">Search</span>
+          <svg
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            aria-hidden="true"
+            className="text-muted flex-none"
+          >
+            <circle cx="11" cy="11" r="7" />
+            <path d="m20 20-3.5-3.5" />
+          </svg>
           <input
             type="search"
             value={query}
@@ -268,7 +318,7 @@ export const Directory = ({
       {shown.length ? (
         <div
           key={JSON.stringify([pill, selects, query])}
-          className="tcards-in grid gap-5 sm:grid-cols-2 lg:grid-cols-3"
+          className="tcards-in grid gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:[&>:last-child:nth-child(3n+1)]:col-start-2 sm:max-lg:[&>:last-child:nth-child(odd)]:col-span-2 sm:max-lg:[&>:last-child:nth-child(odd)]:w-[calc(50%-10px)] sm:max-lg:[&>:last-child:nth-child(odd)]:justify-self-center"
         >
           {shown.map((it) => (
             <Card

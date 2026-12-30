@@ -27,7 +27,7 @@ export const TalentShowcase = async ({ block }: { block: TalentShowcaseBlock }) 
         {people.map(({ extra, profile: t }) => (
           <article
             key={t.id}
-            className="border-line flex flex-col rounded-[22px] border bg-white p-[30px]"
+            className="border-line flex flex-col rounded-[22px] border bg-white px-[30px] py-8"
           >
             <div className="flex items-center gap-3.5">
               <Avatar name={t.name} size={52} />
@@ -102,14 +102,18 @@ export const TalentShowcase = async ({ block }: { block: TalentShowcaseBlock }) 
               ))}
             </div>
             <div className="mt-5 flex flex-col gap-2">
-              <Button href={`/freelancers/${t.id}`} size="sm" className="w-full justify-between">
+              <Button
+                href={`/freelancers/${t.id}`}
+                size="sm"
+                className="min-h-9! w-full justify-between py-0!"
+              >
                 View Profile
               </Button>
               <Button
                 href="/post-job"
                 variant="yellow"
                 size="sm"
-                className="w-full justify-between"
+                className="min-h-9! w-full justify-between py-0!"
               >
                 Match to a job
               </Button>

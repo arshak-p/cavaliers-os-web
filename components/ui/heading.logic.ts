@@ -18,16 +18,3 @@ export function splitWords(line: string): WordPart[] {
   });
   return parts;
 }
-
-// Content rule: headings never end a line with a full stop
-export function findFullStops(lines: string[]): string[] {
-  return lines.filter((line) => /\.\s*$/.test(line));
-}
-
-// Development-only reminder of the content rule
-export function warnOnFullStop(lines: string[]): void {
-  if (process.env.NODE_ENV === "production") return;
-  const bad = findFullStops(lines);
-  if (bad.length)
-    console.warn(`Heading content rule: no full stops in headings. Found: ${bad.join(" | ")}`);
-}
