@@ -260,16 +260,15 @@ export const ScrollEffects = () => {
 
     // The marquee leans with the scroll speed
     const rows = main.querySelectorAll(".fx-marquee");
+    const tilts = Array.from(rows, (row) => gsap.quickTo(row, "skewX", { duration: 0.4 }));
     const lean = rows.length
       ? ScrollTrigger.create({
           start: 0,
           end: "max",
-          onUpdate: (self) =>
-            gsap.to(rows, {
-              skewX: -gsap.utils.clamp(-14, 14, self.getVelocity() / 250),
-              duration: 0.4,
-              overwrite: "auto",
-            }),
+          onUpdate: (self) => {
+            const skew = -gsap.utils.clamp(-14, 14, self.getVelocity() / 250);
+            tilts.forEach((tilt) => tilt(skew));
+          },
         })
       : null;
 

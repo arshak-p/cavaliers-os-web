@@ -3,6 +3,7 @@ import { BalanceGrids } from "@/components/animations/balance-grids";
 import { CardTilt } from "@/components/animations/card-tilt";
 import { PageLoader } from "@/components/animations/page-loader";
 import { PageVeil } from "@/components/animations/page-veil";
+import { PauseOffscreen } from "@/components/animations/pause-offscreen";
 import { ScrollEffects } from "@/components/animations/scroll-effects";
 import { ScrollProgress } from "@/components/animations/scroll-progress";
 import { SmoothScroll } from "@/components/animations/smooth-scroll";
@@ -22,6 +23,7 @@ export default function MarketingLayout({ children }: { children: React.ReactNod
       <BalanceGrids />
       <PageVeil />
       <ScrollEffects />
+      <PauseOffscreen />
       <a
         href="#main"
         className="focus:bg-yellow focus:text-green sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[200] focus:rounded-full focus:px-5 focus:py-3 focus:font-semibold"

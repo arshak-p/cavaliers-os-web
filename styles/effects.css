@@ -909,3 +909,9 @@ main {
 .card-rail:hover h3 {
   transform: translateX(6px);
 }
+
+/* loops out of view stop until they are scrolled back to */
+.is-away,
+.is-away * {
+  animation-play-state: paused !important;
+}
