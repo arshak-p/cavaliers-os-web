@@ -14,7 +14,7 @@ freelancer dashboards. It is a frontend only, running on sample data until a bac
 
 ## Requirements
 
-Node.js 20.9 or newer and npm.
+Node.js 22.22.2 or newer and npm.
 
 ## Install and run
 
