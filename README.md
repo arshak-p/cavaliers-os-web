@@ -54,8 +54,8 @@ The browser tests build the site first. Run `npx playwright install chromium` on
 
 ## Environment variables
 
-For local work, create a file named `.env.local` with the variables below (the repository has a
-`.env.example` to copy). The site also runs without one.
+For local work, create a file named `.env.local` with the variables below. The site also runs
+without one.
 
 | Name                       | Needed            | Value                                              |
 | -------------------------- | ----------------- | -------------------------------------------------- |
