@@ -9,16 +9,23 @@ export const ScrollProgress = () => {
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
+    // the page height is measured when it changes, never while scrolling
+    let max = 0;
     const update = () => {
-      const max = document.documentElement.scrollHeight - window.innerHeight;
       el.style.transform = `scaleX(${max > 0 ? window.scrollY / max : 0})`;
     };
-    update();
+    const measure = () => {
+      max = document.documentElement.scrollHeight - window.innerHeight;
+      update();
+    };
+    const sizes = new ResizeObserver(measure);
+    sizes.observe(document.body);
     window.addEventListener("scroll", update, { passive: true });
-    window.addEventListener("resize", update);
+    window.addEventListener("resize", measure);
     return () => {
+      sizes.disconnect();
       window.removeEventListener("scroll", update);
-      window.removeEventListener("resize", update);
+      window.removeEventListener("resize", measure);
     };
   }, []);
 

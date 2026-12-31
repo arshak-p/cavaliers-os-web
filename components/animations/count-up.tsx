@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { getGsap } from "@/lib/gsap";
+import { onEnter } from "@/lib/on-enter";
 import { usePrefersReducedMotion } from "@/hooks/use-media";
 import { parseCountValue } from "@/lib/count-up";
 
@@ -22,12 +23,13 @@ export const CountUp = ({ value, className }: CountUpProps) => {
     if (!el || reduce || !parsed) return;
     const { gsap } = getGsap();
     const state = { v: 0 };
+    let stop = () => {};
     const ctx = gsap.context(() => {
-      gsap.to(state, {
+      const tween = gsap.to(state, {
+        paused: true,
         v: parsed.target,
         duration: 2,
         ease: "power3.out",
-        scrollTrigger: { trigger: el, start: "top 90%" },
         onUpdate: () => {
           el.textContent =
             parsed.prefix +
@@ -38,8 +40,10 @@ export const CountUp = ({ value, className }: CountUpProps) => {
             parsed.suffix;
         },
       });
+      stop = onEnter([el], { at: 0.9 }, () => tween.play());
     }, el);
     return () => {
+      stop();
       ctx.revert();
       el.textContent = value;
     };

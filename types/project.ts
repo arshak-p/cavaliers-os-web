@@ -16,6 +16,8 @@ export type OverviewSection =
       nodes: { step: string; name: string; key: boolean }[];
       ops: string[];
       caption: string;
+      // room for the steps on a phone, where the design lets them run wider than the text
+      phoneWidth?: number;
     };
 
 export interface Project {

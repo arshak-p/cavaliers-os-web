@@ -1,4 +1,5 @@
-import Link from "next/link";
+import Image from "next/image";
+import Link from "@/components/ui/link";
 import type { ButtonHTMLAttributes, CSSProperties, ReactNode } from "react";
 import { cn } from "@/lib/utils";
 import { DashIcon, type DashIconName } from "./icons";
@@ -104,8 +105,17 @@ export const Avatar = ({
 }) => {
   const style: CSSProperties | undefined = square ? { borderRadius: 12 } : undefined;
   if (image) {
-    // eslint-disable-next-line @next/next/no-img-element -- small static photos, sized by CSS
-    return <img className={cn("av", large && "lg")} src={image} alt="" style={style} />;
+    const box = large ? 64 : 40;
+    return (
+      <Image
+        className={cn("av", large && "lg")}
+        src={image}
+        alt=""
+        width={box}
+        height={box}
+        style={style}
+      />
+    );
   }
   return (
     <span className={cn("av", large && "lg")} style={style}>

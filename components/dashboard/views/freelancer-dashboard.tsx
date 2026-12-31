@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/ui/link";
 import { viewHref } from "@/constants/dashboard";
 import { DashIcon, type DashIconName } from "@/components/dashboard/icons";
 import { Avatar, BtLink, CardHead, CheckRow, StatCard } from "@/components/dashboard/parts";

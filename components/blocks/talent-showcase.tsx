@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/ui/link";
 import { Reveal } from "@/components/animations/reveal";
 import { Avatar } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";

@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useCallback, useLayoutEffect, useRef, useState, type PointerEvent } from "react";
+import { useMediaQuery } from "@/hooks/use-media";
 import { cn } from "@/lib/utils";
 import type { Testimonial } from "@/types/home";
 
@@ -136,6 +137,8 @@ export const TestimonialDeck = ({ items }: { items: Testimonial[] }) => {
   const desk = useRef<HTMLDivElement>(null);
   const [poses, setPoses] = useState<Pose[]>([]);
   const [dragging, setDragging] = useState<number | null>(null);
+  // one set of cards in the page: the list, swapped for the desk on a wide screen
+  const wide = useMediaQuery("(min-width: 768px)", false);
   const seed = useRef(1);
   const drag = useRef<{
     index: number;
@@ -187,7 +190,7 @@ export const TestimonialDeck = ({ items }: { items: Testimonial[] }) => {
       watcher.disconnect();
       cancelAnimationFrame(raf.current);
     };
-  }, [measure]);
+  }, [measure, wide]);
 
   function down(e: PointerEvent<HTMLLIElement>, index: number) {
     cancelAnimationFrame(raf.current);
@@ -250,7 +253,7 @@ export const TestimonialDeck = ({ items }: { items: Testimonial[] }) => {
   return (
     <div>
       <ul className="m-0 grid list-none gap-5 p-0 md:hidden">
-        {items.map((item) => (
+        {(wide ? [] : items).map((item) => (
           <li key={item.headline}>
             <Card item={item} />
           </li>
@@ -276,7 +279,7 @@ export const TestimonialDeck = ({ items }: { items: Testimonial[] }) => {
           </span>
         </div>
         <ul className="m-0 list-none p-0">
-          {items.map((item, i) => {
+          {(wide ? items : []).map((item, i) => {
             const pose = poses[i];
             return (
               <li

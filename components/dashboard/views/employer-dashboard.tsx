@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/ui/link";
 import { useRouter } from "next/navigation";
 import { viewHref } from "@/constants/dashboard";
 import { Avatar, BtLink, CardHead, Pill, StatCard } from "@/components/dashboard/parts";

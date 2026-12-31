@@ -3,6 +3,7 @@
 import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 import { getGsap } from "@/lib/gsap";
+import { onEnter } from "@/lib/on-enter";
 import { isCard } from "@/lib/is-card";
 import { usePrefersReducedMotion } from "@/hooks/use-media";
 
@@ -40,6 +41,11 @@ export const ScrollEffects = () => {
     const rest = { clearProps: "transition,transform,translate,rotate,scale,opacity,clipPath" };
     const calm = (targets: gsap.TweenTarget) => gsap.set(targets, { transition: "none" });
     const done = (targets: gsap.TweenTarget) => () => gsap.set(targets, rest);
+
+    // one-off entrances wait for their element to come into view
+    const stops: (() => void)[] = [];
+    const playAt = (el: Element, at: number, tween: gsap.core.Tween, offset = 0) =>
+      stops.push(onEnter([el], { at, offset }, () => tween.play()));
 
     const ctx = gsap.context(() => {
       const sections = Array.from(main.querySelectorAll("section"));
@@ -104,15 +110,16 @@ export const ScrollEffects = () => {
         main.querySelectorAll<HTMLElement>(selector).forEach((bar, i) => {
           if (!visible(bar)) return;
           calm(bar);
-          gsap.from(bar, {
+          const tween = gsap.from(bar, {
+            paused: true,
             [axis]: 0,
             transformOrigin: origin,
             duration: 1,
             ease: "expo.out",
             delay: (i % 8) * 0.05,
-            scrollTrigger: { trigger: bar.parentElement, start: "top 90%" },
             onComplete: done(bar),
           });
+          playAt(bar.parentElement ?? bar, 0.9, tween);
         });
       grow(".mock-col > i", "scaleY", "50% 100%");
       grow(".mock-track > i", "scaleX", "0 50%");
@@ -148,36 +155,43 @@ export const ScrollEffects = () => {
         ).filter((el) => visible(el) && !el.closest(OWN_MOTION));
         if (!copy.length) return;
         calm(copy);
-        gsap.from(copy, {
+        const tween = gsap.from(copy, {
+          paused: true,
           y: 28,
           opacity: 0,
           duration: 1,
           ease: "expo.out",
           stagger: 0.08,
-          scrollTrigger: { trigger: copy[0], start: "top 90%" },
           onComplete: done(copy),
         });
+        playAt(copy[0], 0.9, tween, 28);
       });
 
       // Cards rise and tip forward into place, in batches
       const cards = below.flatMap(findCards);
       if (cards.length) {
         calm(cards);
-        gsap.set(cards, { opacity: 0, y: 80, rotateX: -8, transformPerspective: 900 });
-        ScrollTrigger.batch(cards, {
-          start: "top 92%",
-          once: true,
-          onEnter: (batch) =>
-            gsap.to(batch, {
-              opacity: 1,
-              y: 0,
-              rotateX: 0,
-              duration: 1.1,
-              ease: "expo.out",
-              stagger: 0.09,
-              onComplete: done(batch),
+        // they stay flat while they wait: a 3D start would give every card its own layer
+        gsap.set(cards, { opacity: 0, y: 80 });
+        stops.push(
+          onEnter(cards, { at: 0.92, offset: 80 }, (batch) =>
+            ctx.add(() => {
+              gsap.fromTo(
+                batch,
+                { opacity: 0, y: 80, rotateX: -8, transformPerspective: 900 },
+                {
+                  opacity: 1,
+                  y: 0,
+                  rotateX: 0,
+                  duration: 1.1,
+                  ease: "expo.out",
+                  stagger: 0.09,
+                  onComplete: done(batch),
+                },
+              );
             }),
-        });
+          ),
+        );
       }
 
       // Pictures open from the centre, then drift slower than the page
@@ -187,13 +201,14 @@ export const ScrollEffects = () => {
           if (!frame || img.closest(OWN_MOTION) || !visible(frame) || frame.offsetWidth < 240)
             return;
           if (getComputedStyle(frame).overflow !== "hidden") return;
-          gsap.from(frame, {
+          const open = gsap.from(frame, {
+            paused: true,
             clipPath: "inset(18% 18% 18% 18% round 28px)",
             duration: 1.4,
             ease: "expo.out",
-            scrollTrigger: { trigger: frame, start: "top 88%" },
             onComplete: done(frame),
           });
+          playAt(frame, 0.88, open);
           gsap.fromTo(
             img,
             { yPercent: -6, scale: 1.14 },
@@ -276,7 +291,7 @@ export const ScrollEffects = () => {
     let timer = 0;
     const sizes = new ResizeObserver(() => {
       window.clearTimeout(timer);
-      timer = window.setTimeout(() => ScrollTrigger.refresh(), 200);
+      timer = window.setTimeout(() => ScrollTrigger.refresh(true), 200);
     });
     sizes.observe(main);
     // Web fonts and late images shift trigger points; without this a block can stay hidden
@@ -291,6 +306,7 @@ export const ScrollEffects = () => {
       lit?.removeEventListener("mousemove", onHeroMove);
       sizes.disconnect();
       lean?.kill();
+      stops.forEach((stop) => stop());
       ctx.revert();
     };
   }, [pathname, reduce]);

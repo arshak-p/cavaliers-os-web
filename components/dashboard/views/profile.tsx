@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/ui/link";
 import { Avatar, Bt, Chips, CheckRow, Pill, Progress } from "@/components/dashboard/parts";
 import { ModalTitle, useWorkspace } from "@/components/dashboard/workspace-provider";
 

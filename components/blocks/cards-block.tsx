@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { BillingScope, PlanPrice } from "./billing";
-import Link from "next/link";
+import Link from "@/components/ui/link";
 import { Reveal } from "@/components/animations/reveal";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -349,8 +349,6 @@ export const CardsBlock = ({ block }: { block: CardsData }) => {
       className={cn(
         "grid gap-5",
         block.narrow && "mx-auto max-w-[980px]",
-        // the pair with the green card spaces its lists wider
-        block.cards.some((c) => c.dark) && "[&_li]:my-[4.5px]",
         // the design's two-card grids stand on a green ground, which shows in the gap and corners
         block.backdrop && "bg-[radial-gradient(140%_100%_at_50%_100%,#8DAF79,#55834C_50%,#2F5F2C)]",
         bento ? "md:grid-cols-2 lg:grid-cols-6" : columnClass[block.columns],

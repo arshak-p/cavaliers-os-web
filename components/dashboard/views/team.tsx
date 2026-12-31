@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/ui/link";
 import { useState, type FormEvent } from "react";
 import { TEAM_ROLES, type TeamMember } from "@/constants/dashboard-copy";
 import { Bt, CheckRow, Pill } from "@/components/dashboard/parts";

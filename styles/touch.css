@@ -42,3 +42,16 @@
     height: 44px;
   }
 }
+
+/* phones skip drawing the sections that are far off screen; the height is remembered once seen.
+   Sections with a glow or ring that spills past their edge are left alone, or it would be cut */
+@media (max-width: 700px) and (pointer: coarse) {
+  main
+    section:nth-of-type(n + 3):not(
+      section section,
+      :has(.fx-orb, .pointer-events-none.rounded-full)
+    ) {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 900px;
+  }
+}

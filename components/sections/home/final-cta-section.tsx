@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/ui/link";
 import { ArrowUpRight } from "@/components/ui/icon";
 import { Heading } from "@/components/ui/heading";
 import { cn } from "@/lib/utils";

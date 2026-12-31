@@ -1,5 +1,5 @@
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/ui/link";
 import { Fragment } from "react";
 import { HERO_PANELS } from "@/constants/hero-panels";
 import { MockApp } from "@/components/product/mock-app";

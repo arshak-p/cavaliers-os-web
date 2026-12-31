@@ -1,4 +1,5 @@
-import Link from "next/link";
+import Image, { type ImageProps } from "next/image";
+import Link from "@/components/ui/link";
 import { createElement, type CSSProperties, type ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 import type { LayoutChild, LayoutNode } from "@/types/page";
@@ -107,10 +108,11 @@ export const LayoutRenderer = ({ node }: { node: LayoutNode }) => {
     );
   }
 
-  if (node.t === "img") {
-    // eslint-disable-next-line @next/next/no-img-element
-    return <img loading="lazy" alt="" {...propsOf(node)} />;
-  }
+  // the stored layouts only hold round faces, up to 240px, sized by their stylesheet
+  if (node.t === "img")
+    return (
+      <Image alt="" width={240} height={240} {...(propsOf(node) as Pick<ImageProps, "src">)} />
+    );
 
   const props = propsOf(node);
   return VOID.has(node.t) ? createElement(node.t, props) : createElement(node.t, props, ...kids);

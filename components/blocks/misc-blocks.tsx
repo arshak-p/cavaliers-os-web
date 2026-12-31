@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/ui/link";
 import { ArrowUpRight } from "@/components/ui/icon";
 import { Reveal } from "@/components/animations/reveal";
 import { Marquee } from "@/components/animations/marquee";
@@ -239,6 +239,23 @@ export const Note = ({ block }: { block: NoteData }) => {
       )}
     >
       <p className="border-yellow/40 bg-yellow/12 m-0 flex items-start gap-2.5 rounded-2xl border px-5 py-4 text-[14.5px] leading-[1.55] text-[#4a4a2a]">
+        {!block.inside && (
+          // allowed to shrink: on a phone the shield closes up to a small dot, as designed
+          <svg
+            aria-hidden="true"
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="#0B5224"
+            strokeWidth="1.9"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            <path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6Z" />
+            <path d="m9 12 2 2 4-4" />
+          </svg>
+        )}
         {block.text}
       </p>
     </div>

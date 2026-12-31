@@ -1,5 +1,5 @@
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/ui/link";
 import { Reveal } from "@/components/animations/reveal";
 import { MockApp } from "@/components/product/mock-app";
 import { Button } from "@/components/ui/button";

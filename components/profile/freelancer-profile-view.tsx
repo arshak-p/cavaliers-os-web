@@ -1,6 +1,7 @@
 "use client";
 
-import Link from "next/link";
+import Image from "next/image";
+import Link from "@/components/ui/link";
 import { useMemo, useState, type FormEvent } from "react";
 import { MatchDialog } from "@/components/boards/talent-finder";
 import { Modal } from "@/components/ui/modal";
@@ -51,8 +52,7 @@ function Check({ size = 12 }: { size?: number }) {
 
 function Photo({ p, className }: { p: FreelancerProfile; className?: string }) {
   if (p.image) {
-    // eslint-disable-next-line @next/next/no-img-element -- fixed-size avatar styled by profile.css
-    return <img src={p.image} alt={p.name} className={className} />;
+    return <Image src={p.image} alt={p.name} width={128} height={128} className={className} />;
   }
   return <span className="pf-in">{initials(p.name)}</span>;
 }

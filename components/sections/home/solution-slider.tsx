@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Link from "next/link";
+import Link from "@/components/ui/link";
 import { getGsap } from "@/lib/gsap";
 import { usePrefersReducedMotion, useMediaQuery } from "@/hooks/use-media";
 import { getLenis } from "@/components/animations/smooth-scroll";

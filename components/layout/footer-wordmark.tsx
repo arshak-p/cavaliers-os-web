@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { getGsap } from "@/lib/gsap";
+import { onEnter } from "@/lib/on-enter";
 import { usePrefersReducedMotion } from "@/hooks/use-media";
 
 // Giant footer wordmark
@@ -34,17 +35,22 @@ export const FooterWordmark = ({ text }: { text: string }) => {
     const el = ref.current;
     if (!el || reduce) return;
     const { gsap } = getGsap();
+    let stop = () => {};
     const ctx = gsap.context(() => {
-      gsap.from(el.querySelectorAll("span"), {
+      const tween = gsap.from(el.querySelectorAll("span"), {
+        paused: true,
         yPercent: 100,
         opacity: 0,
         stagger: 0.04,
         duration: 1.2,
         ease: "expo.out",
-        scrollTrigger: { trigger: el, start: "top 95%" },
       });
+      stop = onEnter([el], { at: 0.95 }, () => tween.play());
     }, el);
-    return () => ctx.revert();
+    return () => {
+      stop();
+      ctx.revert();
+    };
   }, [reduce]);
 
   return (

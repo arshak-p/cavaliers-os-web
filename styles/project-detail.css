@@ -396,3 +396,10 @@
   font-weight: 600;
   color: #0b5224;
 }
+
+/* phone: a few diagrams are wider than the column, spread evenly over both sides */
+@media (max-width: 700px) {
+  .arch-flow {
+    margin-inline: calc((100% - max(100%, var(--flow, 0px))) / 2);
+  }
+}

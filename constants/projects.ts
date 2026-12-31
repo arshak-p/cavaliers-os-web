@@ -662,6 +662,7 @@ export const projects: Project[] = [
         ],
         ops: ["GitHub", "Documentation", "Case study", "Live demo"],
         caption: "High-level architecture overview of the Computer Vision Inspection System.",
+        phoneWidth: 301,
       },
       {
         kind: "list",
@@ -1046,6 +1047,7 @@ export const projects: Project[] = [
         ],
         ops: ["GitHub", "Documentation", "Case study", "Live demo"],
         caption: "High-level architecture overview of the Enterprise Document Intelligence System.",
+        phoneWidth: 319,
       },
       {
         kind: "list",
@@ -1426,6 +1428,7 @@ export const projects: Project[] = [
         ],
         ops: ["GitHub", "Documentation", "Case study", "Live demo"],
         caption: "High-level architecture overview of the Full-Stack Job Board Platform.",
+        phoneWidth: 322,
       },
       {
         kind: "list",
@@ -2195,6 +2198,7 @@ export const projects: Project[] = [
         ],
         ops: ["GitHub", "Documentation", "Case study", "Live demo"],
         caption: "High-level architecture overview of the Security Log Monitoring & Alerting.",
+        phoneWidth: 306,
       },
       {
         kind: "list",

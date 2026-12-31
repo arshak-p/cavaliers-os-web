@@ -23,6 +23,7 @@ import { TrustSection } from "@/components/sections/home/trust-section";
 import { TrustedBySection } from "@/components/sections/home/trusted-by-section";
 import { VettingSection } from "@/components/sections/home/vetting-section";
 import { homeApi } from "@/lib/api/endpoints/home";
+import { defaultFilter, filterProblems } from "@/lib/problems";
 
 export const metadata: Metadata = pageMetadata({
   title: "Cavaliers OS | Hire the right people and manage your team in one place",
@@ -33,6 +34,12 @@ export const metadata: Metadata = pageMetadata({
 
 export default async function HomePage() {
   const content = await homeApi.getHomeContent();
+  const firstProblems = filterProblems(content.problems.items, {
+    audience: "employer",
+    filter: defaultFilter("employer"),
+    showAll: false,
+    search: "",
+  });
   return (
     <>
       <JsonLd data={organizationSchema} />
@@ -44,7 +51,7 @@ export default async function HomePage() {
       <HeroSection content={content.hero} />
       <TrustedBySection content={content.trusted} />
       <NeedsSection content={content.needs} />
-      <ProblemFinder content={content.problems} />
+      <ProblemFinder content={{ ...content.problems, items: firstProblems }} />
       <SolutionsSection content={content.solutions} />
       <NumbersSection content={content.numbers} />
       <TechTalentSection content={content.tech} />

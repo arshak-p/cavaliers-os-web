@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useState } from "react";
+import { useEffect, useId, useState } from "react";
 import { AudienceToggle } from "@/components/ui/audience-toggle";
 import { Button } from "@/components/ui/button";
 import { Disclosure } from "@/components/ui/disclosure";
@@ -27,6 +27,13 @@ const idOf = (p: ProblemItem) => `${p.group}-${p.num}`;
 
 export const ProblemFinder = ({ content }: { content: ProblemsContent }) => {
   const searchId = useId();
+  // the page arrives with the problems it opens on; the rest follow once it has loaded
+  const [items, setItems] = useState(content.items);
+  useEffect(() => {
+    void import("@/lib/api/endpoints/problems")
+      .then(({ problemsApi }) => problemsApi.getProblems())
+      .then(setItems);
+  }, []);
   const [audience, setAudience] = useState<Audience>("employer");
   const [filter, setFilter] = useState<ProblemFilter>("attract");
   const [showAll, setShowAll] = useState(false);
@@ -34,7 +41,7 @@ export const ProblemFinder = ({ content }: { content: ProblemsContent }) => {
   // null = "open the first match"; "" = the visitor closed everything on purpose
   const [open, setOpen] = useState<string | null>(null);
 
-  const results = filterProblems(content.items, { audience, filter, showAll, search });
+  const results = filterProblems(items, { audience, filter, showAll, search });
   const allowed = allowedGroups(audience, showAll);
   const current = open === null || (open !== "" && !results.some((r) => idOf(r) === open));
   const openValue = current ? (results[0] ? idOf(results[0]) : "") : open;

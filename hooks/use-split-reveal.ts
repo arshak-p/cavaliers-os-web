@@ -2,6 +2,7 @@
 
 import { useEffect, type RefObject } from "react";
 import { getGsap } from "@/lib/gsap";
+import { onEnter } from "@/lib/on-enter";
 import { usePrefersReducedMotion } from "./use-media";
 
 interface SplitRevealOptions {
@@ -22,17 +23,22 @@ export function useSplitReveal<T extends HTMLElement>(
     const words = el.querySelectorAll(".w > i");
     if (!words.length) return;
     const { gsap } = getGsap();
+    let stop = () => {};
     const ctx = gsap.context(() => {
-      gsap.from(words, {
+      const tween = gsap.from(words, {
+        paused: !immediate,
         yPercent: 110,
         rotate: 4,
         duration: 1.1,
         ease: "expo.out",
         stagger: 0.035,
         delay: immediate ? 0.35 : 0,
-        scrollTrigger: immediate ? undefined : { trigger: el, start: "top 88%" },
       });
+      if (!immediate) stop = onEnter([el], { at: 0.88 }, () => tween.play());
     }, el);
-    return () => ctx.revert();
+    return () => {
+      stop();
+      ctx.revert();
+    };
   }, [ref, reduce, immediate]);
 }

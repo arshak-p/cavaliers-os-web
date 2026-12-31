@@ -1,8 +1,8 @@
 "use client";
 
-import { Fragment } from "react";
+import { Fragment, type CSSProperties } from "react";
 import * as Tabs from "@/components/ui/tab-parts";
-import Link from "next/link";
+import Link from "@/components/ui/link";
 import { PageIcon } from "@/components/blocks/shared";
 import { Button } from "@/components/ui/button";
 import type { OverviewSection, Project } from "@/types/project";
@@ -45,7 +45,10 @@ function Section({ s }: { s: OverviewSection }) {
         <CheckList items={s.items} />
       ) : (
         <div className="arch">
-          <div className="arch-flow">
+          <div
+            className="arch-flow"
+            style={s.phoneWidth ? ({ "--flow": `${s.phoneWidth}px` } as CSSProperties) : undefined}
+          >
             {s.nodes.map((n, i) => (
               <Fragment key={n.name}>
                 <div className={n.key ? "arch-node k" : "arch-node"}>

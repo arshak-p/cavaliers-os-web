@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/ui/link";
 import { LogoMark } from "@/components/ui/logo-mark";
 import { ToastProvider } from "@/components/ui/toast";
 

@@ -1,6 +1,7 @@
 "use client";
 
-import Link from "next/link";
+import Image from "next/image";
+import Link from "@/components/ui/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { LogoMark } from "@/components/ui/logo-mark";
@@ -227,15 +228,13 @@ export const WorkspaceShell = ({ children }: { children: ReactNode }) => {
                 aria-label="Account menu"
                 onClick={() => setAccOpen((v) => !v)}
               >
-                {/* eslint-disable-next-line @next/next/no-img-element -- small static photo */}
-                <img className="ap-av" src={user.image} alt="" />
+                <Image className="ap-av" src={user.image} alt="" width={40} height={40} />
                 <DashIcon name="chevron" size={15} stroke="#0B5224" />
               </button>
               {accOpen ? (
                 <div className="ap-accm" role="menu">
                   <div className="ap-acch">
-                    {/* eslint-disable-next-line @next/next/no-img-element -- small static photo */}
-                    <img src={user.image} alt="" />
+                    <Image src={user.image} alt="" width={40} height={40} />
                     <span>
                       <b>{user.name}</b>
                       <small>{user.workspace}</small>

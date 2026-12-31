@@ -12,7 +12,14 @@ export const PauseOffscreen = () => {
       (entries) => entries.forEach((e) => e.target.classList.toggle("is-away", !e.isIntersecting)),
       { rootMargin: "200px 0px" },
     );
-    document.querySelectorAll("main section, footer").forEach((el) => watch.observe(el));
+    // only sections with a loop are watched: pausing one restyles everything inside it
+    const loops = (el: Element) =>
+      el
+        .getAnimations({ subtree: true })
+        .some((a) => a.effect?.getTiming().iterations === Infinity);
+    document.querySelectorAll("main section, footer").forEach((el) => {
+      if (loops(el)) watch.observe(el);
+    });
     return () => watch.disconnect();
   }, [pathname]);
 
